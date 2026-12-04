@@ -33,7 +33,7 @@ Extras: `output/MARSA-VIEWS-FOUR-YEARS-LATER.ar.srt` (Arabic subtitles), `output
 ## Claim register
 | On-screen / spoken claim | Source | Status |
 |---|---|---|
-| Makers District · Al Reem Island, Abu Dhabi | Official brochure page supplied; Property Finder listing (IMKAN, Makers District, Al Reem Island) | Verified for the community |
+| Marsa Views by IMKAN · Makers District · Al Reem Island, Abu Dhabi | Client confirmed project = Marsa Views by IMKAN, jurisdiction Abu Dhabi; official brochure page; Property Finder listing | Verified |
 | Waterfront promenade 1 km, climate-controlled | Brochure p.10: "Stretching 1 kilometer along the breathtaking waterfront… city's first climate-controlled promenade" | Verified (community feature) |
 | Prices from AED 1.75 million | Provided by the client in chat (not checked against an official price list) | **Client-supplied: confirm before publishing** |
 | "Easy" / flexible payment plan | Provided by the client; no percentages shown | Client-supplied, kept non-specific |
@@ -53,7 +53,7 @@ Extras: `output/MARSA-VIEWS-FOUR-YEARS-LATER.ar.srt` (Arabic subtitles), `output
 3. **The renders show the wider Makers District,** including imagery from IMKAN's Sunstone page, not confirmed Marsa Views-specific architecture. They are labelled as illustrative.
 4. **Low-resolution source footage.** The model footage is 832×464, upscaled about 2.2× with Lanczos and sharpening. It is not native 1080p detail.
 5. **Synthetic voice.** The Arabic voice is offline TTS (Jordanian), not a voice actor. It is intelligible, but less natural than a human read. To swap one in, replace `audio/vo/m*_t.wav` and re-run `audio/score.py` + `build.sh`.
-6. **Publication blocker (Abu Dhabi).** Real-estate ads normally require the advertiser's licence and the project/advertising permit details. None were provided and none were invented, so the reel is **not cleared for publication** until those are added. Negative space is left below the call to action for them and for contact details.
+6. **Publication blocker (Abu Dhabi, confirmed jurisdiction).** Since 7 July 2025 every Abu Dhabi property ad needs an ADREC **Madhmoun** advertising permit, applied for through DARI before publishing. None were provided and none were invented, so the reel is **not cleared for publication** until those are added. Negative space is left below the call to action for them and for contact details.
 
 ## Internal QA score (self-assessed, not certification)
 Architecture/geography 22/25 · Photorealism/temporal consistency 15/20 · Storytelling 12/15 · Editing 9/10 · Factual accuracy 9/10 · Arabic/audio 7/10 · Graphics/typography 5/5 · Commercial 4/5 → **83/100**. The 95 target was not reached. The main gaps are the missing live actor and lip-sync, the synthetic voice and the low-resolution source footage, all of which need paid generation, a voice actor or better footage.

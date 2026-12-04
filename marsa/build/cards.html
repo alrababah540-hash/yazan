@@ -1,0 +1,91 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:PA;font-weight:300;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-300-normal.woff2)}
+@font-face{font-family:PA;font-weight:500;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:PA;font-weight:600;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2)}
+@font-face{font-family:PA;font-weight:700;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+@font-face{font-family:PL;font-weight:300;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-300-normal.woff2)}
+@font-face{font-family:PL;font-weight:500;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-500-normal.woff2)}
+@font-face{font-family:PL;font-weight:600;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-600-normal.woff2)}
+@font-face{font-family:CG;font-weight:300;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2)}
+@font-face{font-family:CG;font-weight:500;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2)}
+body{margin:0;background:transparent;font-family:PL,PA;color:#fff;width:1080px}
+.c{display:inline-block;padding:16px 24px;margin:20px}
+.sh{text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6)}
+.title{font:300 92px/1.3 PA}
+.pill{font:500 26px/1 PA;padding:12px 22px;border-radius:40px;background:rgba(12,16,22,.55);border:1px solid rgba(255,255,255,.28);letter-spacing:0}
+.sub{font:600 44px/1.45 PA;max-width:900px;text-align:center;padding:10px 26px;border-radius:14px;background:rgba(8,10,14,.5)}
+.lab{font:500 34px/1.3 PA;padding:14px 26px;border-radius:10px;background:rgba(10,14,20,.55);border-right:3px solid #E6D5B8}
+.lab small{display:block;font:500 22px/1.6 PL;letter-spacing:4px;color:#E6D5B8;direction:ltr;text-align:right}
+.kick{font:500 26px/1 PL;letter-spacing:10px;color:#E6D5B8;direction:ltr}
+.brand{white-space:nowrap;font:300 112px/1 CG;letter-spacing:12px;direction:ltr;padding-left:36px}
+.fact{font:500 40px/1.35 PA;padding:22px 34px;border-radius:16px;background:rgba(10,14,20,.6);border:1px solid rgba(230,213,184,.45);min-width:560px;text-align:center}
+.fact b{display:block;font:600 70px/1.2 PA;color:#E6D5B8}
+.fact small{display:block;font:500 22px/1.6 PL;letter-spacing:4px;color:#d8d8d8;direction:ltr}
+.en{font:500 34px/1.2 PL;letter-spacing:6px;direction:ltr}
+.ar2{font:500 58px/1.3 PA}
+.cta{font:500 34px/1.5 PA;padding:18px 34px;border-radius:50px;border:1px solid rgba(230,213,184,.7);background:rgba(10,14,20,.45)}
+.note{font:500 22px/1.4 PA;color:rgba(255,255,255,.85)}
+/* phone screen */
+.scr{width:760px;height:1640px;background:#0b141a;position:relative;overflow:hidden;font-family:PA;direction:rtl}
+.hdr{height:150px;background:#1f2c34;display:flex;align-items:flex-end;padding:0 28px 22px;gap:22px}
+.av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#4B5563,#9aa3ad);display:flex;align-items:center;justify-content:center;font:600 34px PA}
+.nm{font:600 38px/1.2 PA}.st{font:400 26px PA;color:#8696a0}
+.wall{position:absolute;top:150px;bottom:120px;left:0;right:0;padding:26px 22px;background:#0b141a radial-gradient(circle at 30% 20%,#13202a,#0b141a 70%)}
+.b{max-width:620px;padding:18px 24px 16px;border-radius:20px;font:400 39px/1.5 PA;margin:14px 0;clear:both}
+.in{background:#202c33;float:right;border-top-right-radius:4px}
+.out{background:#005c4b;float:left;border-top-left-radius:4px}
+.vb{background:#202c33;float:right;padding:8px;border-radius:18px;border-top-right-radius:4px;margin:14px 0;clear:both;width:620px}
+.vb .th{width:620px;height:349px;border-radius:12px;background:url(thumb.jpg) center/cover;position:relative}
+.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.8)}
+.play:after{content:"";position:absolute;left:38px;top:28px;border-left:30px solid #fff;border-top:20px solid transparent;border-bottom:20px solid transparent}
+.dur{position:absolute;right:12px;bottom:10px;font:500 22px PL;background:rgba(0,0,0,.5);padding:2px 10px;border-radius:8px;direction:ltr}
+.cap{font:400 37px/1.5 PA;padding:10px 14px 4px}
+.bar{position:absolute;bottom:0;left:0;right:0;height:120px;background:#1f2c34;display:flex;align-items:center;padding:0 22px}
+.inp{flex:1;height:72px;border-radius:40px;background:#2a3942;font:400 33px/72px PA;color:#e9edef;padding:0 30px}
+.ph{color:#8696a0}
+.player{position:absolute;inset:0;background:#000}
+.player .v{position:absolute;left:0;right:0;top:662px;height:428px;background:#111}
+</style></head><body>
+<div id="title" class="c sh title">بعد أربع سنوات…</div>
+<div id="d_future" class="c pill">تصوّر مستقبلي تخيّلي</div>
+<div id="d_reenact" class="c pill">محادثة تمثيلية</div>
+<div id="d_illus" class="c pill">تصوّر مستقبلي لأغراض توضيحية</div>
+<div id="d_dev" class="c pill">صور توضيحية · الأسعار قابلة للتغيير</div>
+<div id="s_m1" class="c sub">يا ريتني اشتريت هون قبل أربع سنوات…</div>
+<div id="s_m2" class="c sub">آه، بتذكّر… بس ما أخذت القرار.</div>
+<div id="s_m3a" class="c sub">وقتها، كانت الصورة مجرد مخطط…</div>
+<div id="s_m3b" class="c sub">واليوم، تخيّل كيف ممكن يتحوّل هالمكان<br>لوجهة سكنية متكاملة.</div>
+<div id="s_m4a" class="c sub">مارسا فيوز…</div>
+<div id="s_m4b" class="c sub">أسعار تبدأ من مليون وسبعمية وخمسين ألف درهم،</div>
+<div id="s_m4c" class="c sub">وخطة دفع مريحة.</div>
+<div id="s_m5a" class="c sub">المستقبل لسّه ما صار…</div>
+<div id="s_m5b" class="c sub">والقرار اليوم بإيدك. تواصل معي.</div>
+<div id="l_master" class="c lab">المخطط الرئيسي للمجتمع<small>MAKERS DISTRICT · MASTERPLAN MODEL</small></div>
+<div id="l_water" class="c lab">الواجهة البحرية<small>WATERFRONT</small></div>
+<div id="l_district" class="c lab">ميكرز ديستركت · جزيرة الريم، أبوظبي<small>MAKERS DISTRICT · AL REEM ISLAND</small></div>
+<div id="l_prom" class="c lab">ممشى بحري بطول 1 كم<small>MAKERS PROMENADE</small></div>
+<div id="k_today" class="c kick">TODAY · اليوم</div>
+<div id="brand" class="c brand sh">MARSA VIEWS</div>
+<div id="brand_ar" class="c sh ar2">مارسا فيوز</div>
+<div id="f_loc" class="c fact">ميكرز ديستركت · جزيرة الريم<small>MAKERS DISTRICT · ABU DHABI</small></div>
+<div id="f_prom" class="c fact">ممشى بحري مكيّف بطول 1 كم<small>CLIMATE-CONTROLLED PROMENADE</small></div>
+<div id="f_price" class="c fact">الأسعار تبدأ من<b>1.75 مليون درهم</b><small>STARTING FROM AED 1.75M</small></div>
+<div id="f_pay" class="c fact">خطة دفع مريحة<small>FLEXIBLE PAYMENT PLAN</small></div>
+<div id="e_opp" class="c en sh">YOUR OPPORTUNITY STARTS TODAY.</div>
+<div id="a_opp" class="c ar2 sh">فرصتك تبدأ اليوم</div>
+<div id="cta" class="c cta">تواصل معي لمعرفة تفاصيل المشروع وخطة الدفع</div>
+<!-- phone screens -->
+<div id="scr0" class="scr"><div class="hdr"><div class="av">م</div><div><div class="nm">المستشار العقاري</div><div class="st">محادثة تمثيلية</div></div></div>
+<div class="wall"><div class="b in">هاي فرصة تتعرّف على مارسا فيوز، والمنطقة لسّه ببداية تطويرها.</div>
+<div class="vb"><div class="th"><div class="play"></div><div class="dur">0:30</div></div><div class="cap">شوف المخطط… وتخيّل كيف ممكن تصير المنطقة بالمستقبل.</div></div></div>
+<div class="bar"><div class="inp ph">اكتب رسالة</div></div></div>
+<div id="scr1" class="scr"><div class="hdr"><div class="av">م</div><div><div class="nm">المستشار العقاري</div><div class="st">محادثة تمثيلية</div></div></div>
+<div class="wall"><div class="b in">هاي فرصة تتعرّف على مارسا فيوز، والمنطقة لسّه ببداية تطويرها.</div>
+<div class="vb"><div class="th"><div class="play"></div><div class="dur">0:30</div></div><div class="cap">شوف المخطط… وتخيّل كيف ممكن تصير المنطقة بالمستقبل.</div></div></div>
+<div class="bar"><div class="inp">آه، بتذكّر… بس ما أخذت القرار.</div></div></div>
+<div id="scr2" class="scr"><div class="hdr"><div class="av">م</div><div><div class="nm">المستشار العقاري</div><div class="st">محادثة تمثيلية</div></div></div>
+<div class="wall"><div class="b in">هاي فرصة تتعرّف على مارسا فيوز، والمنطقة لسّه ببداية تطويرها.</div>
+<div class="vb"><div class="th"><div class="play"></div><div class="dur">0:30</div></div><div class="cap">شوف المخطط… وتخيّل كيف ممكن تصير المنطقة بالمستقبل.</div></div>
+<div class="b out">آه، بتذكّر… بس ما أخذت القرار.</div></div>
+<div class="bar"><div class="inp ph">اكتب رسالة</div></div></div>
+</body></html>

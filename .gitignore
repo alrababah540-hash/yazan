@@ -17,3 +17,8 @@ frames_reel2/
 audio/build_reel2/*.wav
 frames_reel3/
 audio/build_reel3/*.wav
+marsa/build/video.mp4
+marsa/audio/build/
+__pycache__/
+marsa/ref/still_*
+marsa/ref/q*.jpg

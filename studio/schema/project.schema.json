@@ -86,6 +86,51 @@
     },
     "notes": {
       "type": "string"
+    },
+    "calibration": {
+      "type": "object",
+      "description": "scale calibration of a model-units reconstruction (studio/core/calibration.py)",
+      "properties": {
+        "status": {
+          "enum": [
+            "uncalibrated",
+            "calibrated"
+          ]
+        },
+        "model_scale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reference": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "metres_per_unit": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "history": {
+          "type": "array"
+        }
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "description": "per-project stage settings",
+      "properties": {
+        "frames_fps": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 15
+        }
+      }
     }
   }
 }

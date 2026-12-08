@@ -1,0 +1,56 @@
+{
+ "id": "W05",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D15"
+  ],
+  "method": "purple-lit tower (setbacks seen in frames are not modelled)",
+  "frames": [
+   "f_00077",
+   "f_00047"
+  ]
+ },
+ "masses": [
+  {
+   "id": "T",
+   "role": "tower",
+   "footprint": {
+    "value": [
+     [
+      -29.0,
+      -23.5
+     ],
+     [
+      29.0,
+      -23.5
+     ],
+     [
+      29.0,
+      23.5
+     ],
+     [
+      -29.0,
+      23.5
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); constant plan up the height"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "on the model base plane"
+   },
+   "height": {
+    "value": 142,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

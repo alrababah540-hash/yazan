@@ -186,6 +186,166 @@ class Server(unittest.TestCase):
         self.assertEqual(st, 409)
         self.assertEqual(list(Project("via-api").path("work", "uploads").iterdir()), [])
 
+    def test_calibration_and_geometry_api(self):
+        p = Project.create("Geo API")
+        site = json.loads(p.path("site.json").read_text())
+        site["units"] = "model_units"
+        p.path("site.json").write_text(json.dumps(site))
+        st, b = self.req("GET", "/api/projects/geo-api/calibration")
+        self.assertEqual(st, 200)
+        self.assertEqual(json.loads(b)["calibration"]["status"], "uncalibrated")
+        st, b = self.req("POST", "/api/projects/geo-api/calibration", json.dumps({"model_scale": "1:500", "physical_length_cm": 200}))
+        self.assertEqual(st, 200, b)
+        self.assertAlmostEqual(json.loads(b)["calibration"]["metres_per_unit"], 1.0)
+        st, b = self.req("POST", "/api/projects/geo-api/calibration", json.dumps({"model_scale": "x", "physical_length_cm": 200}))
+        self.assertEqual(st, 400)
+        entry = {"id": "B01", "position": {"value": [0, 0], "status": "estimated"}}
+        spec = {"id": "B01", "units": "model_units", "masses": [{"footprint": {"value": [[0, 0], [10, 0], [10, 10]], "status": "estimated"},
+                                                                 "height": {"value": 30, "status": "estimated"}}]}
+        st, b = self.req("PUT", "/api/projects/geo-api/geometry/B01", json.dumps({"site_entry": entry, "spec": spec, "note": "t"}))
+        self.assertEqual(st, 200, b)
+        st, b = self.req("GET", "/api/projects/geo-api/geometry")
+        d = json.loads(b)
+        self.assertEqual(d["corrected"][0]["entry"]["id"], "B01")
+        self.assertEqual(d["history"][-1]["note"], "t")
+        self.assertEqual(self.req("GET", "/web/editor.html")[0], 200)
+        spec["masses"][0]["height"]["status"] = "confirmed"          # confirmed needs a real source
+        st, _ = self.req("PUT", "/api/projects/geo-api/geometry/B01", json.dumps({"site_entry": entry, "spec": spec}))
+        self.assertEqual(st, 400)
+        st, b = self.req("DELETE", "/api/projects/geo-api/geometry/B01?note=not%20a%20building")
+        self.assertEqual(st, 200, b)
+        self.assertEqual(json.loads(self.req("GET", "/api/projects/geo-api/geometry")[1])["corrected"], [])
+        self.assertTrue(p.path("buildings", "removed", "B01.r1.json").is_file())      # kept, not deleted
+        self.assertEqual(self.req("DELETE", "/api/projects/geo-api/geometry/B01")[0], 404)
+
+
+class ModelUnits(unittest.TestCase):
+    """Uncalibrated reconstructions: model units, calibration, corrections log, massing specs, projection."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.p = Project.create("Units Test")
+        site = json.loads(cls.p.path("site.json").read_text())
+        site["units"] = "model_units"
+        cls.p.path("site.json").write_text(json.dumps(site))
+
+    def spec(self, bid="B01", h=120.0, twist=30.0):
+        entry = {"id": bid, "spec": f"buildings/{bid}.json", "position": {"value": [10, 20], "status": "estimated"},
+                 "rotation_deg": {"value": 90, "status": "estimated"}}
+        spec = {"id": bid, "units": "model_units", "masses": [
+            {"id": "podium", "footprint": {"value": [[-20, -10], [20, -10], [20, 10], [-20, 10]], "status": "estimated"},
+             "height": {"value": 15, "status": "estimated"}},
+            {"id": "tower", "footprint": {"value": [[-8, -8], [8, -8], [8, 8], [-8, 8]], "status": "estimated"},
+             "base": {"value": 15, "status": "estimated"}, "height": {"value": h, "status": "estimated"},
+             "twist_deg": {"value": twist, "status": "estimated"}}]}
+        return entry, spec
+
+    def test_calibration_math_and_history(self):
+        from studio.core import calibration
+        self.assertFalse(calibration.is_calibrated(self.p))
+        self.assertIn("UNCALIBRATED", calibration.describe(self.p))
+        self.assertAlmostEqual(calibration.compute("1:500", 240, 1000), 1.2)
+        with self.assertRaises(ValueError):
+            calibration.compute("500", 240, 1000)
+        c = calibration.set_calibration(self.p, "1:500", 240, "custom", 800, "tape")
+        self.assertEqual(c["status"], "calibrated")
+        self.assertAlmostEqual(c["metres_per_unit"], 1.5)
+        calibration.set_calibration(self.p, clear=True)
+        c = calibration.get(self.p)
+        self.assertEqual(c["status"], "uncalibrated")
+        self.assertEqual([h["action"] for h in c["history"]], ["calibrated", "cleared"])
+        entry, spec = self.spec()
+        sc = calibration.scale_spec(spec, 2.0)
+        self.assertEqual(sc["units"], "m")
+        self.assertEqual(sc["masses"][1]["height"]["value"], 240.0)
+        self.assertEqual(sc["masses"][1]["twist_deg"]["value"], 30.0)          # angles are not lengths
+        self.assertEqual(sc["masses"][0]["footprint"]["value"][0], [-40.0, -20.0])
+        self.assertEqual(spec["masses"][1]["height"]["value"], 120.0)          # original untouched
+
+    def test_masses_schema_and_units_check(self):
+        entry, spec = self.spec()
+        self.assertEqual(schemas.validate(spec, "building"), [])
+        bad = json.loads(json.dumps(spec))
+        bad["masses"][0].pop("height")
+        self.assertTrue(schemas.validate(bad, "building"))
+
+    def test_save_reset_and_log(self):
+        from studio.core import geometry
+        entry, spec = self.spec("B07")
+        geometry.save_building(self.p, "B07", entry, spec, "first trace", who="test")
+        geometry.snapshot(self.p)
+        entry2, spec2 = self.spec("B07", h=150.0)
+        r = geometry.save_building(self.p, "B07", entry2, spec2, "matched roof in frames", who="test")
+        self.assertEqual(r["revision"], 2)
+        self.assertEqual(json.loads(self.p.path("buildings", "B07.json").read_text())["masses"][1]["height"]["value"], 150.0)
+        geometry.reset_building(self.p, "B07", who="test")
+        self.assertEqual(json.loads(self.p.path("buildings", "B07.json").read_text())["masses"][1]["height"]["value"], 120.0)
+        log = geometry.history(self.p, "B07")
+        self.assertEqual([x["action"] for x in log], ["save", "save", "reset"])
+        self.assertEqual(log[1]["before"]["spec"]["masses"][1]["height"]["value"], 120.0)
+        with self.assertRaises(ValueError):                                   # measured without a source is refused
+            e3, s3 = self.spec("B07")
+            s3["masses"][1]["height"]["status"] = "measured"
+            geometry.save_building(self.p, "B07", e3, s3)
+        with self.assertRaises(ValueError):                                   # units must match site.json
+            e4, s4 = self.spec("B07")
+            s4["units"] = "m"
+            geometry.save_building(self.p, "B07", e4, s4)
+
+    def test_apply_trace_is_all_or_nothing(self):
+        from studio.core import geometry
+        e1, s1 = self.spec("T01")
+        geometry.save_building(self.p, "T01", e1, s1, "seed", who="test")
+        e2, s2 = self.spec("T02")
+        bad_e, bad_s = self.spec("T03")
+        bad_s["masses"][0]["height"]["status"] = "confirmed"                 # no source: must be refused
+        trace = {"note": "pass", "remove": ["T01"], "buildings": [{"site_entry": e2, "spec": s2}, {"site_entry": bad_e, "spec": bad_s}]}
+        with self.assertRaises(ValueError):
+            geometry.apply_trace(self.p, trace, who="test")
+        self.assertIn("T01", geometry.traced_ids(self.p))                    # nothing changed
+        self.assertNotIn("T02", geometry.traced_ids(self.p))
+        trace["buildings"] = trace["buildings"][:1]
+        trace["groups"] = [{"id": "G"}]
+        r = geometry.apply_trace(self.p, trace, who="test")
+        self.assertEqual((r["saved"], r["removed"]), (["T02"], ["T01"]))
+        ids = geometry.traced_ids(self.p)
+        self.assertIn("T02", ids)
+        self.assertNotIn("T01", ids)
+        self.assertEqual(geometry.history(self.p, "T01")[-1]["action"], "remove")
+        self.assertEqual(json.loads(self.p.path("site.json").read_text())["groups"], [{"id": "G"}])
+
+    def test_projection_round_trip(self):
+        import numpy as np
+        from studio.core import reconstruction as R
+        cam = {"R": np.eye(3).tolist(), "t": [0, 0, 100.0], "K": {"fx": 500, "fy": 500, "cx": 320, "cy": 240, "k1": 0.0}, "width": 640, "height": 480}
+        uv, d = R.project(cam, [[10, -20, 0]])
+        self.assertAlmostEqual(uv[0][0], 370.0)
+        self.assertAlmostEqual(uv[0][1], 140.0)
+        self.assertAlmostEqual(d[0], 100.0)
+        entry, spec = self.spec()
+        ms = R.world_masses(entry, spec)
+        self.assertEqual([round(v, 6) for v in ms[0]["footprint"][0]], [20.0, 0.0])   # rotated 90 deg, moved to (10, 20)
+        rings = R.mass_rings(ms[1])
+        self.assertGreater(len(rings), 2)                                       # twist -> several rings
+        self.assertAlmostEqual(rings[-1][0], 135.0)
+
+    def test_site_frame_from_synthetic_cloud(self):
+        import numpy as np
+        from studio.core import reconstruction as R
+        rng = np.random.default_rng(1)
+        table = np.c_[rng.uniform(-3, 3, 4000), rng.uniform(-1, 1, 4000), rng.normal(0, 0.001, 4000)]
+        towers = np.c_[rng.uniform(-0.2, 0.2, 500), rng.uniform(-0.2, 0.2, 500), rng.uniform(0, 1.5, 500)]
+        a = np.radians(30)
+        Rz = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+        P = np.vstack([table, towers]) @ Rz.T * 2.5 + [5, -3, 7]
+        cams = np.array([[0, 0, 5.0]]) @ Rz.T * 2.5 + [5, -3, 7]
+        fr = R.site_frame(P, cams)
+        X = R.to_site(fr, P)
+        self.assertAlmostEqual(fr["extent_u"][0], 1000.0)
+        self.assertAlmostEqual(fr["extent_u"][1] / fr["extent_u"][0], 1 / 3, delta=0.02)
+        self.assertLess(abs(np.median(X[:4000, 2])), 1.0)                     # table at z = 0
+        self.assertGreater(np.percentile(X[4000:, 2], 99), 200)                # towers point up (+Z)
+
 
 @unittest.skipUnless(os.environ.get("STUDIO_E2E"), "set STUDIO_E2E=1 for the end-to-end run")
 class EndToEnd(unittest.TestCase):
@@ -198,8 +358,31 @@ class EndToEnd(unittest.TestCase):
         self.assertTrue(rep["build"]["result"]["qa_pass"])
         self.assertEqual(rep["cinematic"]["result"]["frames"], 240)
         self.assertGreater(rep["preview"]["result"]["walk_test"]["moved_m"], 1)
-        for f in ["export/site.glb", "renders/preview.png", "videos/flythrough.mp4", "docs/provenance.md"]:
+        for f in ["export/site.glb", "renders/preview.png", "videos/flythrough.mp4", "docs/provenance.md", "renders/model_top.png",
+                  "renders/model_label_top.png", "renders/model_persp_c.png"]:
             self.assertTrue(p.path(f).is_file(), f)
+
+    def test_model_units_masses_build(self):
+        """Uncalibrated model-unit project with stepped + twisted masses builds, passes QA and exports."""
+        from studio.stages import build
+        p = Project.create("E2E Masses")
+        site = json.loads(p.path("site.json").read_text())
+        e = {"status": "estimated"}
+        site.update(units="model_units", boundary={"value": [[-100, -60], [100, -60], [100, 60], [-100, 60]], **e})
+        site["buildings"] = [{"id": "T1", "spec": "buildings/T1.json", "position": {"value": [10, 0], **e}, "rotation_deg": {"value": 20, **e},
+                              "name": "test tower", "group": "test"}]
+        p.path("site.json").write_text(json.dumps(site))
+        sq = lambda a: [[-a, -a], [a, -a], [a, a], [-a, a]]  # noqa: E731
+        spec = {"id": "T1", "units": "model_units", "masses": [
+            {"id": "podium", "footprint": {"value": sq(30), **e}, "height": {"value": 12, **e}},
+            {"id": "tower", "footprint": {"value": sq(10), **e}, "base": {"value": 12, **e}, "height": {"value": 90, **e},
+             "twist_deg": {"value": 60, **e}, "top_scale": {"value": 0.8, **e}}]}
+        p.path("buildings", "T1.json").write_text(json.dumps(spec))
+        self.assertEqual(build.check_specs(p)["problems"], [])
+        r = build.run(p, lambda *a: None)
+        self.assertTrue(r["qa_pass"], json.loads(p.path("models", "qa_report.json").read_text())["errors"][:5])
+        self.assertAlmostEqual(r["buildings"]["T1"]["top_u"], 102.0)  # uncalibrated: model units, never labelled metres
+        self.assertIn("UNCALIBRATED", r["units"])
 
 
 def tearDownModule():

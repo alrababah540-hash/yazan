@@ -1,12 +1,898 @@
 {
-  "$schema": "../../studio/schema/site.schema.json",
-  "units": "m",
-  "origin_note": "Site-local origin. Record here which masterplan point is (0,0) and how true north relates to +Y.",
-  "boundary": null,
-  "buildings": [],
-  "roads": [],
-  "pools": [],
-  "water": [],
-  "landscape": [],
-  "trees": []
+ "$schema": "../../studio/schema/site.schema.json",
+ "units": "model_units",
+ "origin_note": "Site frame of the reconstruction (models/reconstruction/site_frame.json): origin = centre of the model table, +X = table long axis, +Y across, model units (u, 1000 u = table long side). NOT compass directions and NOT metres until calibrated.",
+ "boundary": {
+  "value": [
+   [
+    -499.8,
+    268.6
+   ],
+   [
+    -499.8,
+    -268.9
+   ],
+   [
+    243.2,
+    -268.9
+   ],
+   [
+    243.8,
+    -260.4
+   ],
+   [
+    247.2,
+    -257.4
+   ],
+   [
+    247.2,
+    -253.4
+   ],
+   [
+    241.8,
+    -252.4
+   ],
+   [
+    244.2,
+    -247.9
+   ],
+   [
+    282.2,
+    -236.4
+   ],
+   [
+    313.2,
+    -219.9
+   ],
+   [
+    316.2,
+    -220.4
+   ],
+   [
+    315.2,
+    -227.4
+   ],
+   [
+    322.8,
+    -226.4
+   ],
+   [
+    329.8,
+    -236.9
+   ],
+   [
+    322.2,
+    -245.4
+   ],
+   [
+    322.2,
+    -251.9
+   ],
+   [
+    341.2,
+    -248.9
+   ],
+   [
+    343.8,
+    -236.9
+   ],
+   [
+    337.2,
+    -236.4
+   ],
+   [
+    333.2,
+    -229.9
+   ],
+   [
+    333.8,
+    -226.4
+   ],
+   [
+    341.8,
+    -220.4
+   ],
+   [
+    341.2,
+    -214.4
+   ],
+   [
+    338.8,
+    -211.4
+   ],
+   [
+    327.2,
+    -213.9
+   ],
+   [
+    326.8,
+    -210.9
+   ],
+   [
+    349.2,
+    -191.9
+   ],
+   [
+    360.2,
+    -185.9
+   ],
+   [
+    373.8,
+    -170.9
+   ],
+   [
+    388.2,
+    -163.4
+   ],
+   [
+    396.2,
+    -161.4
+   ],
+   [
+    411.2,
+    -162.4
+   ],
+   [
+    435.8,
+    -171.9
+   ],
+   [
+    454.2,
+    -191.9
+   ],
+   [
+    455.2,
+    -202.4
+   ],
+   [
+    458.2,
+    -204.9
+   ],
+   [
+    467.2,
+    -204.4
+   ],
+   [
+    473.8,
+    -191.9
+   ],
+   [
+    482.2,
+    -183.4
+   ],
+   [
+    495.8,
+    -113.4
+   ],
+   [
+    496.8,
+    -87.9
+   ],
+   [
+    500.2,
+    -86.9
+   ],
+   [
+    500.2,
+    268.6
+   ],
+   [
+    177.8,
+    268.6
+   ],
+   [
+    164.8,
+    253.1
+   ],
+   [
+    143.8,
+    235.6
+   ],
+   [
+    121.8,
+    231.6
+   ],
+   [
+    102.2,
+    238.6
+   ],
+   [
+    94.2,
+    238.6
+   ],
+   [
+    57.2,
+    229.1
+   ],
+   [
+    41.8,
+    229.6
+   ],
+   [
+    25.2,
+    234.6
+   ],
+   [
+    2.2,
+    237.6
+   ],
+   [
+    -39.8,
+    236.6
+   ],
+   [
+    -43.2,
+    237.6
+   ],
+   [
+    -43.2,
+    241.6
+   ],
+   [
+    -53.8,
+    241.6
+   ],
+   [
+    -57.8,
+    239.1
+   ],
+   [
+    -58.2,
+    244.6
+   ],
+   [
+    -66.2,
+    243.6
+   ],
+   [
+    -68.2,
+    241.1
+   ],
+   [
+    -78.2,
+    244.1
+   ],
+   [
+    -78.8,
+    249.6
+   ],
+   [
+    -84.2,
+    249.6
+   ],
+   [
+    -85.8,
+    255.6
+   ],
+   [
+    -100.2,
+    253.1
+   ],
+   [
+    -96.2,
+    263.1
+   ],
+   [
+    -85.8,
+    265.1
+   ],
+   [
+    -81.8,
+    264.1
+   ],
+   [
+    -81.2,
+    261.1
+   ],
+   [
+    -76.8,
+    261.1
+   ],
+   [
+    -70.2,
+    265.6
+   ],
+   [
+    -70.2,
+    268.6
+   ]
+  ],
+  "status": "measured",
+  "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+  "tolerance": 2.0,
+  "note": "land outline traced from the orthophoto (painted water segmented by colour); outlines follow the model's painted water; light, shallow-water paint near beaches can read as land"
+ },
+ "buildings": [
+  {
+   "id": "W01",
+   "group": "Waterfront",
+   "origin": {
+    "candidate": "D01",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -461,
+     191
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/W01.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: blue-lit tower on a podium"
+   }
+  },
+  {
+   "id": "W02",
+   "group": "Waterfront",
+   "origin": {
+    "candidate": "D02,D03",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -350,
+     182
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/W02.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: white grid-facade tower on a podium"
+   }
+  },
+  {
+   "id": "W03",
+   "group": "Waterfront",
+   "origin": {
+    "candidate": "D04,D05",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -224,
+     184
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/W03.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: white grid-facade tower on a podium (roof pool seen in frames)"
+   }
+  },
+  {
+   "id": "W04",
+   "group": "Waterfront",
+   "origin": {
+    "candidate": "D08,D09,D11",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -90,
+     173
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "name": "Sunstone",
+   "name_status": "estimated",
+   "name_source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3 (visual match with model_photos/model_photo_2000.jpg)",
+   "spec": "buildings/W04.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: stepped slab building: lower slab + taller slab"
+   }
+  },
+  {
+   "id": "W05",
+   "group": "Waterfront",
+   "origin": {
+    "candidate": "D15",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     28,
+     158
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/W05.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: purple-lit tower (setbacks seen in frames are not modelled)"
+   }
+  },
+  {
+   "id": "P01",
+   "group": "Pixel",
+   "origin": {
+    "candidate": "D06",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -115,
+     -23
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": -2,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/P01.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P02",
+   "group": "Pixel",
+   "origin": {
+    "candidate": "D07",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -97,
+     -93
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 9,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/P02.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P03",
+   "group": "Pixel",
+   "origin": {
+    "candidate": "D10",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -68,
+     40
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 6,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/P03.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P04",
+   "group": "Pixel",
+   "origin": {
+    "candidate": "D12",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -33,
+     -72
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": -14,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/P04.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P05",
+   "group": "Pixel",
+   "origin": {
+    "candidate": "D13",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     -4,
+     44
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": -8,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/P05.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P06",
+   "group": "Pixel",
+   "origin": {
+    "candidate": "D14",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     10,
+     -41
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": -9,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/P06.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P07",
+   "group": "Pixel",
+   "origin": {
+    "candidate": "D16",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     59,
+     5
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": -6,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/P07.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "S01",
+   "group": "Southern point",
+   "origin": {
+    "candidate": "D19,D20,D21,D25",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     194,
+     150
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/S01.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: shared podium of the twin twisted towers"
+   }
+  },
+  {
+   "id": "S02",
+   "group": "Southern point",
+   "origin": {
+    "candidate": "D22,D23,D24",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     231,
+     142
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/S02.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: tall twisted tower (taller of the twin towers)"
+   }
+  },
+  {
+   "id": "S03",
+   "group": "Southern point",
+   "origin": {
+    "candidate": "D17,D18",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     131,
+     141
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/S03.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: second twisted tower (lower of the twin towers)"
+   }
+  },
+  {
+   "id": "S04",
+   "group": "Southern point",
+   "origin": {
+    "candidate": "D27,D29",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     341,
+     -18
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/S04.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: podium of the stacked and wavy towers"
+   }
+  },
+  {
+   "id": "S05",
+   "group": "Southern point",
+   "origin": {
+    "candidate": "D28,D31",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     340,
+     48
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/S05.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: gold-lit stacked tower"
+   }
+  },
+  {
+   "id": "S06",
+   "group": "Southern point",
+   "origin": {
+    "candidate": "D30,D32",
+    "method": "traced (pass 1): SfM point bands + frame overlays"
+   },
+   "position": {
+    "value": [
+     344,
+     -79
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "centre of the traced footprint, site frame (u)"
+   },
+   "rotation_deg": {
+    "value": -20,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "footprint axis from point bands"
+   },
+   "spec": "buildings/S06.json",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: wavy-facade tower"
+   }
+  }
+ ],
+ "roads": [],
+ "pools": [],
+ "water": [
+  {
+   "id": "SEA",
+   "kind": "water",
+   "outline": {
+    "value": [
+     [
+      -500.0,
+      -268.8183911397344
+     ],
+     [
+      500.0,
+      -268.8183911397344
+     ],
+     [
+      500.0,
+      268.8183911397344
+     ],
+     [
+      -500.0,
+      268.8183911397344
+     ]
+    ],
+    "status": "measured",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "tolerance": 2.0,
+    "note": "painted water of the model table (base-plane extent)"
+   }
+  }
+ ],
+ "landscape": [],
+ "trees": [],
+ "groups": [
+  {
+   "id": "Waterfront",
+   "note": "towers along the long water edge (+Y)"
+  },
+  {
+   "id": "Pixel",
+   "note": "zone name from brochure p9"
+  },
+  {
+   "id": "Southern point",
+   "note": "+X end of the table"
+  }
+ ]
 }

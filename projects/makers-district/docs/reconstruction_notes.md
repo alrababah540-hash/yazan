@@ -1,0 +1,58 @@
+# Reconstruction notes: pass 1 (Phase 3)
+
+2026-12-08. Agent tracing pass over the SfM reconstruction of the physical model. **All geometry is in model units (u), uncalibrated**: 1000 u = the long side of the modelled area. Positions and proportions are relative; nothing here is in metres until a calibration is entered (dashboard → Scale and geometry).
+
+## Inputs
+
+- SfM at 6 fps: 122 of 129 images registered (117 video frames + 12 photos, 7 not registered), 43,047 points, 0.52 px mean reprojection error.
+- Site frame: `models/reconstruction/site_frame.json` (origin = table centre, +X = table long axis, +Y across; **not** compass directions).
+- Orthophoto `renders/ortho.jpg`; land/sea outline from the painted water (site.json boundary, `measured`, tolerance 2 u).
+
+## Method
+
+1. Raw candidates (`detected.json`, 32 clusters) were seeded as B01–B32, then replaced by this pass.
+2. Each building was traced from the SfM points in 15–30 u height bands (footprint extents P3–P97 per band; podium = where the band is wider than the tower above), its top from the 97th–99th percentile of its points.
+3. Identification and grouping were checked on frame contact sheets with the candidate poles projected into them, and on the photos.
+4. The pass is the trace file `models/reconstruction/trace_pass1.json`, applied with `studio geometry makers-district apply` (validated, logged in `docs/geometry_log.jsonl`), then frozen as the "original reconstruction" layer (`models/reconstruction/reconstructed.json`). Corrections made in the editor go on top and can be reset to it.
+5. Merged or spurious candidates (fragments of the same tower, landscape clusters) were removed; their seeded specs are kept in `buildings/removed/`.
+6. Check: `studio run makers-district compare`. Every building sits on its footage in the 4 views of `renders/compare/<id>.jpg`.
+
+## Buildings (18)
+
+| id | name | what it is | top (u) | frames that see it |
+|---|---|---|---|---|
+| W01 | — | blue-lit tower on a podium | 171 | 51 |
+| W02 | — | white grid-facade tower on a podium | 168 | 59 |
+| W03 | — | white grid-facade tower on a podium (roof pool seen in frames) | 167 | 69 |
+| W04 | Sunstone (estimated) | stepped slab building: lower slab + taller slab | 141 | 78 |
+| W05 | — | purple-lit tower (setbacks seen in frames are not modelled) | 142 | 89 |
+| P01 | — | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | 88 | 83 |
+| P02 | — | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | 104 | 82 |
+| P03 | — | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | 78 | 85 |
+| P04 | — | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | 97 | 87 |
+| P05 | — | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | 74 | 90 |
+| P06 | — | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | 90 | 91 |
+| P07 | — | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | 65 | 95 |
+| S01 | — | shared podium of the twin twisted towers | 36 | 97 |
+| S02 | — | tall twisted tower (taller of the twin towers) | 228 | 87 |
+| S03 | — | second twisted tower (lower of the twin towers) | 168 | 95 |
+| S04 | — | podium of the stacked and wavy towers | 30 | 119 |
+| S05 | — | gold-lit stacked tower | 182 | 121 |
+| S06 | — | wavy-facade tower | 138 | 120 |
+
+Groups: **Waterfront** (towers along the +Y water edge), **Pixel** (zone name from brochure p9; the individual buildings are unnamed in the sources), **Southern point** (+X end).
+
+## Sunstone
+
+W04 is labelled Sunstone with `name_status: estimated`: a visual match between `model_photo_2000.jpg` and brochure p3 (lower slab with roof pool + taller slab). It stays estimated until you confirm it. The brochure's floor plans are conceptual ("draft schematic … not to scale") and are **not** used: no interiors are modelled.
+
+## Simplifications (stated, not hidden)
+
+- Every building is a plain mass: no facades, balconies, setbacks or lighting.
+- Twin twisted towers (S02, S03): twist of 30° is a **visual estimate**; glass gives too few points to measure it, and the direction is not verified.
+- Wavy tower (S06): its curved/waisted plan is drawn as a straight slab. Stacked tower (S05): offset stacked blocks are drawn as one mass. Pixel towers: stepped blocks are not modelled. W04: the twin slabs joined at the top are one slab.
+- Podiums (S01, S04 and the waterfront podiums) are extents of the low point bands; their edges are approximate.
+
+## Not modelled (incomplete coverage)
+
+Low-rise elements are visible but not traced in this pass: beach clubs and cabanas, the ring pier, breakwaters, the mosque and low buildings in the Pixel cluster, roads, parks and landscape, the north basin loops. See `open_questions.md`.

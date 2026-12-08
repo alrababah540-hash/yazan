@@ -53,11 +53,45 @@ async function showProject(slug) {
     try { await api('/projects/' + slug, { method: 'PATCH', body: JSON.stringify({ outputs: checked($('#poutputs')) }) }); } catch (e) { alert(e.message); }
   });
   renderUploads(p);
+  await renderCalibration(slug);
   renderStages(p.stages);
   await renderManifest(slug);
   await renderResults(p);
   schedulePoll(p.stages);
 }
+
+async function renderCalibration(slug) {
+  const c = await api(`/projects/${encodeURIComponent(slug)}/calibration`);
+  const u = $('#units');
+  u.textContent = c.describe;
+  u.className = 'badge ' + (c.units === 'model_units' && c.calibration.status !== 'calibrated' ? 'warn' : 'ok');
+  $('#calcard').hidden = c.units !== 'model_units';
+  $('#editlink').href = `/web/editor.html?project=${encodeURIComponent(slug)}`;
+  const f = $('#calform');
+  if (c.calibration.status === 'calibrated') {
+    f.model_scale.value = c.calibration.model_scale || '';
+    f.physical_length_cm.value = c.calibration.reference?.physical_length_cm ?? '';
+    f.reference.value = c.calibration.reference?.kind || 'table_long_side';
+    f.source_note.value = c.calibration.reference?.source_note || '';
+  }
+  f.model_units_length.disabled = f.reference.value !== 'custom';
+}
+$('#calform').reference.addEventListener('change', (e) => { $('#calform').model_units_length.disabled = e.target.value !== 'custom'; });
+$('#calform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, body = { model_scale: f.model_scale.value, physical_length_cm: parseFloat(f.physical_length_cm.value),
+    reference: f.reference.value, source_note: f.source_note.value };
+  if (body.reference === 'custom') body.model_units_length = parseFloat(f.model_units_length.value);
+  try {
+    const r = await api(`/projects/${current}/calibration`, { method: 'POST', body: JSON.stringify(body) });
+    $('#calmsg').textContent = `${r.describe}. Re-run build to rebuild in metres.`;
+    await renderCalibration(current);
+  } catch (err) { $('#calmsg').textContent = err.message; }
+});
+$('#calclear').addEventListener('click', async () => {
+  try { await api(`/projects/${current}/calibration`, { method: 'POST', body: JSON.stringify({ clear: true }) }); await renderCalibration(current); $('#calmsg').textContent = 'Calibration cleared.'; }
+  catch (err) { $('#calmsg').textContent = err.message; }
+});
 
 function renderUploads(p) {
   const box = $('#uploads');
@@ -141,6 +175,7 @@ async function renderResults(p) {
   }
   if (r.validation) add('GLB validation', v('validation'));
   if (r.gallery) add('Reference gallery', v('gallery'));
+  if (r.buildings_report) add('Buildings report', v('buildings_report'));
   if (r.provenance_report) add('Provenance report', v('provenance_report'));
   if (!links.children.length) links.append(el('span', { className: 'muted', textContent: 'No results yet: add sources and site data, then run the pipeline.' }));
   $('#fig-preview').hidden = !r.preview; if (r.preview) $('#img-preview').src = v('preview');

@@ -11,14 +11,16 @@ This repository holds two things:
 python3 -m studio new "Name" --developer D --city C --country X --outputs interactive,cinematic [--scale 1:500]
 python3 -m studio ingest <slug> <masterplans|drawings|model_videos|model_photos|brochures|references> FILE...
 python3 -m studio check <slug>            # schemas + provenance rules
-python3 -m studio run <slug> <frames|gallery|reconstruct|build|export|preview|cinematic|unreal|all>
+python3 -m studio run <slug> <frames|gallery|reconstruct|detect|build|compare|export|preview|cinematic|unreal|all>
 python3 -m studio status <slug>
+python3 -m studio geometry <slug> seed|seed-ground|snapshot|history | apply --file T.json | remove --ids X --note why
+python3 -m studio calibrate <slug> --scale 1:500 --length-cm 240 [--units-length U] | --clear
 python3 -m studio serve                   # dashboard + viewer: http://127.0.0.1:8765/
 python3 -m unittest studio.tests.test_studio          # fast tests; STUDIO_E2E=1 for the full pipeline
 bash tools/setup_all.sh                   # fresh machine: bpy, gltf tools, skills/plugins, studio deps
 ```
 
-Further docs: `docs/studio/ARCHITECTURE.md` (design), `docs/studio/STATUS.md` (what works vs prototype), `docs/studio/SKILL_ROUTING.md` (which skill to load for which stage).
+Further docs: `docs/studio/ARCHITECTURE.md` (design), `docs/studio/RECONSTRUCTION.md` (model units, calibration, editor), `docs/studio/STATUS.md` (what works vs prototype), `docs/studio/SKILL_ROUTING.md` (which skill to load for which stage).
 
 ## Rules (from the user; they apply to every project)
 
@@ -27,6 +29,7 @@ Further docs: `docs/studio/ARCHITECTURE.md` (design), `docs/studio/STATUS.md` (w
 - **Nothing invented:** never invent floor plans, interior designs, facade rhythm, balconies or other details the sources don't show. Without a facade spec, a building is a plain mass. Interiors come only from supplied floor plans.
 - **Isolation:** keep project assets isolated. Write only through `Project.path()`, inside `projects/<slug>/`.
 - **Originals:** never overwrite, edit or move originals in `sources/`. Add new versions under new names. `studio verify` checks the hashes.
+- **Uncalibrated reconstructions:** geometry from model footage is in model units (`"units": "model_units"`, 1000 u = table long side). Never present it as metres until `project.json` `calibration` is set; corrections go through `studio.core.geometry` (logged).
 - **Gaps:** record open questions in `projects/<slug>/docs/open_questions.md` rather than guessing.
 - **Testing:** work incrementally and test each stage. Don't claim a feature works unless it was run and checked.
 - **Notation:** coordinates are site-local metres. In Blender +X is east and +Y north; in three.js +X is east and −Z north.

@@ -17,6 +17,12 @@ API:
   PUT   /api/projects/<slug>/sources/<category>/<filename>   raw body upload -> Sources.ingest (read-only original)
   POST  /api/projects/<slug>/run/<stage|all>        starts the stage in a background thread
   GET   /api/projects/<slug>/events?n=50            tail of logs/events.jsonl
+  GET   /api/projects/<slug>/calibration            units, calibration, history
+  POST  /api/projects/<slug>/calibration {model_scale, physical_length_cm, reference, model_units_length, source_note} | {clear: true}
+  GET   /api/projects/<slug>/geometry               editor data: original reconstruction + corrected site/buildings + cameras
+  PUT   /api/projects/<slug>/geometry/<building_id> {site_entry, spec, note}   save a corrected building (logged)
+  POST  /api/projects/<slug>/geometry/<building_id>/reset   back to the original reconstruction (logged)
+  DELETE /api/projects/<slug>/geometry/<building_id>?note=  remove a building (spec kept in buildings/removed/, logged)
 Binds to 127.0.0.1 by default: there is no authentication.
 """
 import json
@@ -135,6 +141,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_PATCH(self):
         self._route("PATCH")
 
+    def do_DELETE(self):
+        self._route("DELETE")
+
     def _route(self, method):
         u = urlparse(self.path)
         path = unquote(u.path)
@@ -213,6 +222,29 @@ class Handler(BaseHTTPRequestHandler):
                         return self._err(409, f"stage '{rest[1]}' unavailable: {why}")
                     pl.run_async(rest[1])
                 return self._json({"started": stages}, 202)
+            if rest == ["calibration"]:
+                from .core import calibration
+                if method == "POST":
+                    b = self._body_json()
+                    if b.get("clear"):
+                        calibration.set_calibration(p, clear=True)
+                    else:
+                        calibration.set_calibration(p, b.get("model_scale"), b.get("physical_length_cm"), b.get("reference") or "table_long_side",
+                                                    b.get("model_units_length"), b.get("source_note", ""))
+                    Pipeline(p).log("calibration", "changed", {"calibration": calibration.get(p)["status"]})
+                return self._json({"units": calibration.units(p), "describe": calibration.describe(p), "calibration": calibration.get(p),
+                                   "table_long_side_u": calibration.SITE_FRAME_LONG_SIDE})
+            if rest and rest[0] == "geometry":
+                from .core import geometry
+                if rest == ["geometry"] and method == "GET":
+                    return self._json(geometry.editor_data(p))
+                if len(rest) == 2 and method == "PUT":
+                    b = self._body_json()
+                    return self._json(geometry.save_building(p, rest[1], b.get("site_entry"), b.get("spec"), b.get("note", ""), who="dashboard"))
+                if len(rest) == 3 and rest[2] == "reset" and method == "POST":
+                    return self._json(geometry.reset_building(p, rest[1], who="dashboard"))
+                if len(rest) == 2 and method == "DELETE":
+                    return self._json(geometry.remove_building(p, rest[1], (q.get("note") or [""])[0], who="dashboard"))
             if rest == ["events"] and method == "GET":
                 n = min(int((q.get("n") or ["50"])[0]), 1000)
                 ev = p.path("logs", "events.jsonl")
@@ -222,7 +254,8 @@ class Handler(BaseHTTPRequestHandler):
 
     RESULT_FILES = {"glb": "export/site.glb", "validation": "export/validation.json", "provenance_report": "docs/provenance.md",
                     "preview": "renders/preview.png", "preview_provenance": "renders/preview_provenance.png",
-                    "flythrough": "videos/flythrough.mp4", "gallery": "gallery/index.html"}
+                    "flythrough": "videos/flythrough.mp4", "gallery": "gallery/index.html",
+                    "buildings_report": "docs/buildings_report.md"}
 
     def _with_results(self, p):
         """Project summary plus which result files exist (and their mtime, for cache busting)."""

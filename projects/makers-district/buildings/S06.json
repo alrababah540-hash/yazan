@@ -1,0 +1,59 @@
+{
+ "id": "S06",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D30",
+   "D32"
+  ],
+  "method": "wavy-facade tower",
+  "frames": [
+   "f_00115",
+   "f_00125",
+   "photo 2006",
+   "photo 2009"
+  ]
+ },
+ "masses": [
+  {
+   "id": "T",
+   "role": "tower",
+   "footprint": {
+    "value": [
+     [
+      -19.0,
+      -52.0
+     ],
+     [
+      19.0,
+      -52.0
+     ],
+     [
+      19.0,
+      52.0
+     ],
+     [
+      -19.0,
+      52.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); curved (wavy) slab in frames, drawn as a straight slab"
+   },
+   "base": {
+    "value": 30,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 108,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Real Estate 3D Studio: what works vs what is still a prototype
 
-Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Linux container with no GPU, and the result was checked. Re-run everything with `STUDIO_E2E=1 python3 -m unittest studio.tests.test_studio` (13 tests).
+Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Linux container with no GPU, and the result was checked. Re-run everything with `STUDIO_E2E=1 python3 -m unittest studio.tests.test_studio` (21 fast tests + 2 end-to-end; Phase 3 added the model-units, geometry and trace tests).
 
 ## Working (tested)
 
@@ -20,19 +20,26 @@ Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Lin
 | `cinematic` stage | 240 frames, 1280×720, H.264, 8 s; about 35 s to render on CPU (SwiftShader) |
 | Viewer | orbit, walk (ground follow; wall collision stopped at the podium face, 26.65 m of 27 m, so the 0.35 m radius was honoured), fly-through, provenance shading, click-to-inspect panel |
 | Server/API | create, upload, patch, run (async), status, events; traversal and private-folder requests return 404; Range requests return 206 |
+| `detect` stage | Makers District: site frame from the SfM model (table plane, long axis = 1000 u), 122 cameras, 43,047 points, orthophoto (2 px/u), land/sea outline, 32 raw candidates. Keeps the frame when the SfM fingerprint is unchanged; refuses to move traced geometry if it changed. |
+| Calibration (CLI, API, dashboard card) | model scale + one physical length → metres per unit, with history (unit tests). Uncalibrated geometry is labelled "u (uncalibrated)" in the build summary, report, viewer banner and editor; `build` converts a copy to metres only after calibration. |
+| Massing specs (`masses`) | stacked plain masses with optional twist and taper; builder lofts them (E2E: twisted/stepped tower passes QA, top 102 u). |
+| Geometry editor (`/web/editor.html`) | plan over the orthophoto; select, move, rotate, reshape, add/remove corners, heights/twist/taper per mass, statuses, groups, names; source frames with live reprojection; corrected / original / both layers; save (logged), reset, remove (spec kept in `buildings/removed/`). Checked with screenshots on Makers District; API covered by unit tests. |
+| Trace files (`studio geometry <p> apply --file`) | an agent's tracing pass is a JSON file applied through the same validated, logged path as the editor; all-or-nothing (unit test). |
+| `compare` stage | per-building sheets (4 best views, building tinted, others outlined) and 16 footage-vs-model overviews; buildings report (`docs/buildings_report.md`). Makers District: 18 buildings, every one visible in ≥ 51 frames. |
+| `preview` named views | near-orthographic aerial plan (plain + labelled), four perspectives, a low view, provenance view, labelled perspective; selection with info panel. |
 | Dashboard | project list; create form; per-category upload with progress; output selection; stage table with Run / Run all and live progress; links to the viewer, walk, provenance, GLB and report; preview images and video |
 
 ## Prototype (runs, but not production-grade)
 
 | part | limitation | next step |
 |---|---|---|
-| `reconstruct` (SfM) | **Real footage** (Makers District model, video + photos): 51 of 58 images registered, 14,510 points, 0.50 px; base plane found and top-down plan views rendered. Output is still in an arbitrary frame and scale and is **not** turned into facts. Glass towers are sparse. | Set the scale from a known model dimension × `model_scale`, align to masterplan control points (similarity transform), and read positions/heights as `measured` facts with `tolerance_m`. |
-| Writing `site.json` / `buildings/*.json` | done by hand (or by an agent reading the sources); there is no editor UI | a masterplan tracing tool: PDF/image underlay, click polygons, assign sources |
-| Building vocabulary | rectangular or polygonal prisms: podium, tower, slabs, curtain-wall bays, balconies, parapet, plant screen; massing-only mode | villas/pitched roofs, setbacks, curved facades, shading fins, when the references show them |
+| `reconstruct` (SfM) | Makers District at 6 fps: 122 of 129 images registered, 43,047 points, 0.52 px, about 15 min on CPU. Glass towers stay sparse, so their footprints, twist and tops are read from frames as well as points. | Dense or multi-view-stereo reconstruction (needs a GPU), or a slow orbit video of the southern point. |
+| Tracing | pass 1 of Makers District is agent-traced from point bands and checked in frame overlays; all values `estimated`. Curved plans (wavy tower), stacked/offset blocks and setbacks are drawn as plain masses and listed as simplifications. | Refine in the editor; promote values to `measured` only after calibration and a multi-frame check. |
+| Building vocabulary | masses (prisms with twist/taper), plus the metre-project vocabulary: podium, tower, slabs, curtain-wall bays, balconies, parapet, plant screen | curved/waisted profiles (more than linear taper), villas/pitched roofs, when the references show them |
 | Materials / look | flat PBR colours; fixed illustrative sun (not a solar study); real-time only | textures from photos; `stills` with Blender Cycles (CPU is slow here); sun from `geo` + date |
 | Cinematic | one orbit path, real-time (SwiftShader) quality | keyframed camera paths in `scenes/`; Cycles or Unreal renders |
 | Walk mode | ray-based collision, no stairs/doors/interiors; starts at the south edge or `scenes/walkthrough.json.start` | navmesh; entrances; per-building tours |
-| Dashboard | no authentication; localhost only; no fact editor; no delete/archive | auth, roles and a deployment target if it is used beyond one machine |
+| Dashboard | no authentication; localhost only; no project delete/archive | auth, roles and a deployment target if it is used beyond one machine |
 
 ## Not implemented
 

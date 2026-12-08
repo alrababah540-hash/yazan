@@ -1,0 +1,45 @@
+{
+ "id": "B30",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D30",
+  "points": 83,
+  "height_points": 47
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -17.6,
+      -8.9
+     ],
+     [
+      17.6,
+      -8.9
+     ],
+     [
+      17.6,
+      8.9
+     ],
+     [
+      -17.6,
+      8.9
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D30 (83 points)"
+   },
+   "height": {
+    "value": 136.1,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

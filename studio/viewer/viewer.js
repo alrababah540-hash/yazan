@@ -7,6 +7,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 const Q = new URLSearchParams(location.search);
 const SLUG = Q.get('project');
@@ -46,6 +47,15 @@ let mode = 'orbit', shade = 'material';
 let cfg = { eye_height_m: 1.6, walk_speed_mps: 1.4, run_multiplier: 3, start: null,
             cinematic: { seconds: 8, fps: 30, width: 1280, height: 720, orbit_turns: 0.35 } };
 const meshes = [];                     // pickable / collidable meshes
+let UNITS = 'm', UNCAL = false;        // 'u' = model units of an uncalibrated reconstruction
+const buildings = new Map();           // building id -> root node (B_<id>)
+const hiMat = new THREE.MeshLambertMaterial({ color: 0xffd400, emissive: 0x4a3a00 });
+let selected = null;
+let savedFog = null;                   // fog is off while the near-orthographic plan view is shown
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.className = 'labels';
+document.body.appendChild(labelRenderer.domElement);
+let labelsOn = false;
 const origMat = new Map();
 const provMats = {};
 for (const [k, c] of Object.entries(STATUS_COLORS)) provMats[k] = new THREE.MeshLambertMaterial({ color: c });
@@ -72,6 +82,7 @@ function resize() {
   if (CAPTURE) { canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; }
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  labelRenderer.setSize(w, h);
 }
 addEventListener('resize', resize);
 
@@ -150,14 +161,57 @@ function setMode(m) {
   if (m === 'orbit') frameAll();
   cineT0 = performance.now();
 }
+function buildingOf(o) { for (let n = o; n; n = n.parent) if (n.name && n.name.startsWith('B_') && n.userData.building_id) return n; return null; }
+function baseMat(m) { return shade === 'provenance' ? provMats[statusOf(m).status] : origMat.get(m); }
+function selectBuilding(id, frame = false) {
+  selected = id && buildings.has(id) ? id : null;
+  for (const m of meshes) { const b = buildingOf(m); m.material = selected && b && b.userData.building_id === selected ? hiMat : baseMat(m); }
+  if ($('bsel')) $('bsel').value = selected || '';
+  if (selected && frame) {
+    const box = new THREE.Box3().setFromObject(buildings.get(selected)), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+    const r = Math.max(sz.x, sz.y, sz.z) * 1.6 + size * 0.05;
+    if (mode !== 'orbit') setMode('orbit');
+    camera.position.set(c.x + r * 0.7, c.y + r * 0.55, c.z + r * 0.7); orbit.target.copy(c); orbit.update();
+  }
+  if (selected) showBuildingInfo(buildings.get(selected));
+}
+const fmtLen = (v) => UNITS === 'u' ? `${v.toFixed(0)} u` : `${v.toFixed(1)} m`;
+function showBuildingInfo(root) {
+  const d = root.userData, box = new THREE.Box3().setFromObject(root), sz = box.getSize(new THREE.Vector3());
+  const rows = [];
+  root.traverse((o) => { if (o.isMesh) rows.push(o); });
+  const worst = rows.map((o) => statusOf(o).status).reduce((a, s) => (RANKS[s] < RANKS[a] ? s : a), 'confirmed');
+  const seen = new Set();               // building-level facts (position, rotation) repeat on every mass: list them once
+  const facts = rows.flatMap((o) => String(o.userData.provenance_facts || '').split(';').filter(Boolean).map((f) => {
+    const [path, rest] = f.split('='); const [st, src] = (rest || '').split('@');
+    const key = path.startsWith('buildings[') ? path : (o.userData.component || '') + path;
+    if (seen.has(key)) return ''; seen.add(key);
+    return `<tr><td><code>${esc(o.userData.component || '')} ${esc(path)}</code></td><td class="nw">${esc(st)}</td><td>${esc(src || '—')}</td></tr>`;
+  })).join('');
+  const color = '#' + STATUS_COLORS[worst].toString(16).padStart(6, '0');
+  const box2 = $('info');
+  box2.innerHTML = `<h3>${esc(d.name || d.building_id)} <span class="muted">${esc(d.building_id)}</span></h3>
+    <span class="st" style="background:${color}">${esc(worst)}</span>${d.group ? ` · ${esc(d.group)}` : ''}${d.completeness ? ` · ${esc(d.completeness)}` : ''}
+    <p>${d.name ? `Name: ${esc(d.name_status || 'estimated')}. ` : 'No name in the sources. '}Height ${fmtLen(sz.y)} · plan ${fmtLen(sz.x)} × ${fmtLen(sz.z)} (bounding box)${UNCAL ? ' · <b>uncalibrated model units</b>' : ''}.</p>
+    <table><tr><td><b>fact</b></td><td><b>status</b></td><td><b>source</b></td></tr>${facts}</table>`;
+  box2.hidden = false;
+}
+const RANKS = { placeholder: 0, conceptual: 1, estimated: 2, measured: 3, confirmed: 4, symbolic: 5, none: 6 };
+function setLabels(on) {
+  labelsOn = on;
+  document.querySelectorAll('[data-labels]').forEach((b) => b.classList.toggle('on', on));
+  labelRenderer.domElement.hidden = !on;
+}
 function setShade(s) {
   shade = s;
-  for (const m of meshes) m.material = s === 'provenance' ? provMats[statusOf(m).status] : origMat.get(m);
+  for (const m of meshes) { const b = buildingOf(m); m.material = selected && b && b.userData.building_id === selected ? hiMat : baseMat(m); }
   $('legend').hidden = s !== 'provenance';
   document.querySelectorAll('[data-shade]').forEach((b) => b.classList.toggle('on', b.dataset.shade === s));
 }
 document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
 document.querySelectorAll('[data-shade]').forEach((b) => b.addEventListener('click', () => setShade(b.dataset.shade)));
+document.querySelectorAll('[data-labels]').forEach((b) => b.addEventListener('click', () => setLabels(!labelsOn)));
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
 function frameAll() {
   camera.position.set(center.x + size * 0.6, center.y + size * 0.55, center.z + size * 0.75);
@@ -184,7 +238,10 @@ function pick(ndc) {
   picker.setFromCamera(ndc, camera);
   const hit = picker.intersectObjects(meshes, false)[0];
   const box = $('info');
-  if (!hit) { box.hidden = true; return; }
+  if (!hit) { box.hidden = true; selectBuilding(null); return; }
+  const broot = buildingOf(hit.object);
+  if (broot) { selectBuilding(broot.userData.building_id); return; }
+  selectBuilding(null);
   const { node, status } = statusOf(hit.object);
   const d = node.userData || {};
   const facts = String(d.provenance_facts || '').split(';').filter(Boolean).map((f) => {
@@ -210,6 +267,30 @@ function frame() {
   else if (mode === 'cine') cineCamera(((performance.now() - cineT0) / 1000) % (cfg.cinematic.seconds + 1));
   else if (mode === 'orbit') orbit.update();
   renderer.render(scene, camera);
+  if (labelsOn) labelRenderer.render(scene, camera);
+}
+
+// ---------- named views (aerial top-down + perspectives) for stills and the HUD
+function setView(name) {
+  if (name === '__keep') return;              // keep the current camera (e.g. after selectBuilding(id, true))
+  if (mode !== 'orbit') setMode('orbit');
+  const r = size;
+  if (name === 'top') {                       // straight down; +X right, north (-Z) up
+    // near-orthographic plan: a 5° lens from far away, so towers barely lean (≤2.5° at the frame edge)
+    const d = r * 0.36 / Math.tan(THREE.MathUtils.degToRad(2.5));
+    camera.fov = 5; camera.far = Math.max(camera.far, d * 2); camera.updateProjectionMatrix();
+    if (scene.fog) { savedFog = scene.fog; scene.fog = null; }    // the distance would fog the plan out
+    camera.position.set(center.x, center.y + d, center.z + 0.001); camera.up.set(0, 0, -1);
+  } else {
+    if (camera.fov !== 45) { camera.fov = 45; camera.updateProjectionMatrix(); }
+    if (savedFog) { scene.fog = savedFog; savedFog = null; }
+    camera.up.set(0, 1, 0);
+    const az = { persp_a: -35, persp_b: 55, persp_c: 145, persp_d: 235, low_a: 20 }[name] ?? -35;
+    const el = name === 'low_a' ? 14 : 32, a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el), d = r * (name === 'low_a' ? 0.75 : 0.95);
+    camera.position.set(center.x + Math.cos(a) * Math.cos(e) * d, center.y + Math.sin(e) * d, center.z + Math.sin(a) * Math.cos(e) * d);
+  }
+  orbit.target.copy(center); camera.lookAt(center); orbit.update();
+  camera.up.set(0, 1, 0);
 }
 
 // ---------- load
@@ -229,6 +310,27 @@ async function main() {
   }
   site = gltf.scene;
   scene.add(site);
+  site.traverse((o) => {
+    if (o.userData && o.userData.units) { UNITS = o.userData.units === 'model_units' ? 'u' : 'm'; UNCAL = UNITS === 'u'; }
+    if (o.name && o.name.startsWith('B_') && o.userData.building_id) {
+      buildings.set(o.userData.building_id, o);
+      const lab = document.createElement('div'); lab.className = 'blabel'; lab.textContent = o.userData.name || o.userData.building_id;
+      lab.addEventListener('pointerdown', (e) => { e.stopPropagation(); selectBuilding(o.userData.building_id, true); });
+      const box = new THREE.Box3().setFromObject(o), obj = new CSS2DObject(lab);
+      obj.position.copy(o.worldToLocal(new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2)));
+      o.add(obj);
+    }
+  });
+  if (UNCAL) {
+    $('units').hidden = false; $('units').textContent = 'Uncalibrated: relative model units (u), not metres';
+    cfg.eye_height_m = cfg.eye_height_u ?? 1.6; cfg.walk_speed_mps = cfg.walk_speed_u ?? 2;
+  }
+  const bsel = $('bsel');
+  if (bsel && buildings.size) {
+    bsel.hidden = false;
+    for (const id of [...buildings.keys()].sort()) { const n = buildings.get(id).userData; bsel.append(new Option(`${id}${n.name ? ' · ' + n.name : ''}`, id)); }
+    bsel.addEventListener('change', () => selectBuilding(bsel.value || null, true));
+  }
   site.traverse((o) => {
     if (!o.isMesh) return;
     meshes.push(o);
@@ -250,6 +352,7 @@ async function main() {
   sc.updateProjectionMatrix();
   frameAll();
   msg('');
+  setLabels(Q.get('labels') === '1');
   const want = Q.get('mode');
   if (want && want !== 'orbit') setMode(want);
   if (Q.get('shade') === 'provenance') setShade('provenance');
@@ -261,6 +364,12 @@ async function main() {
     fps: cfg.cinematic.fps,
     renderAt(t) { cineCamera(t); renderer.render(scene, camera); },
     renderStill() { frameAll(); renderer.render(scene, camera); },
+    renderView(name, opts = {}) {
+      setView(name); if ('labels' in opts) setLabels(opts.labels);
+      if (opts.select !== undefined) selectBuilding(opts.select, !!opts.frame);
+      renderer.render(scene, camera); if (labelsOn) labelRenderer.render(scene, camera);
+    },
+    buildings: () => [...buildings.keys()], selectBuilding, setLabels, units: () => UNITS,
     setMode, setShade,
     stats: () => ({ meshes: meshes.length, by_status: counts, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
                     bounds: { min: bounds.min.toArray(), max: bounds.max.toArray() } }),

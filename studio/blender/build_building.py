@@ -31,6 +31,9 @@ class Spec:
     def get(self, path, default=None):
         node = self.d
         for k in path.split("."):
+            if isinstance(node, list) and k.isdigit() and int(k) < len(node):   # masses.0.footprint
+                node = node[int(k)]
+                continue
             if not isinstance(node, dict) or k not in node:
                 return default
             node = node[k]
@@ -44,6 +47,9 @@ class Spec:
     def has(self, path):
         node = self.d
         for k in path.split("."):
+            if isinstance(node, list) and k.isdigit() and int(k) < len(node):
+                node = node[int(k)]
+                continue
             if not isinstance(node, dict) or k not in node:
                 return False
             node = node[k]
@@ -301,10 +307,70 @@ def uv_all(objs):
             bpy.ops.object.mode_set(mode="OBJECT")
 
 
+def add_lofted(bm, fp, z0, h, twist_deg=0.0, top_scale=1.0):
+    """Plain mass: footprint lofted from z0 to z0+h, rotated by twist_deg and scaled by top_scale about the
+    footprint centroid (linearly with height; one ring per ~6 degrees of twist). No bottom face."""
+    if poly_area(fp) < 0:
+        fp = list(reversed(fp))
+    cx = sum(p[0] for p in fp) / len(fp)
+    cy = sum(p[1] for p in fp) / len(fp)
+    n = max(1, int(abs(twist_deg) / 6) + 1) if (twist_deg or top_scale != 1.0) else 1
+    rings = []
+    for i in range(n + 1):
+        f = i / n
+        a, sc = math.radians(twist_deg * f), 1 + (top_scale - 1) * f
+        c, s_ = math.cos(a), math.sin(a)
+        ring = []
+        for x, y in fp:
+            dx, dy = (x - cx) * sc, (y - cy) * sc
+            ring.append(bm.verts.new((cx + dx * c - dy * s_, cy + dx * s_ + dy * c, z0 + h * f)))
+        rings.append(ring)
+    m = len(fp)
+    for lo, hi in zip(rings, rings[1:]):
+        for i in range(m):
+            j = (i + 1) % m
+            bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    bm.faces.new(rings[-1])
+
+
+def build_masses(s, B):
+    """`masses` spec: plain volumes only (no facade, windows or balconies are implied)."""
+    bid = s.d["id"]
+    top = 0.0
+    for k, m in enumerate(s.d["masses"]):
+        pre = f"masses.{k}"
+        mid = m.get("id") or f"M{k + 1}"
+        fp = s.get(f"{pre}.footprint")
+        h = float(s.get(f"{pre}.height"))
+        z0 = float(s.get(f"{pre}.base")) if s.has(f"{pre}.base") else 0.0
+        tw = float(s.get(f"{pre}.twist_deg")) if s.has(f"{pre}.twist_deg") else 0.0
+        ts = float(s.get(f"{pre}.top_scale")) if s.has(f"{pre}.top_scale") else 1.0
+        bm = bmesh.new()
+        add_lofted(bm, fp, z0, h, tw, ts)
+        ob = B.emit(f"SM_{bid}_{mid}_Mass", bm, mats()["massing"], s.take())
+        if ob is not None:
+            ob["mass_role"] = m.get("role", "")
+            if tw:
+                ob["twist_deg"] = tw
+        top = max(top, z0 + h)
+    return top
+
+
 def build(data, parent, placement_used=()):
     """Build one building under `parent` (an Empty already placed on the site). Returns stats."""
     s = Spec(data)
     B = Builder(s, parent, placement_used)
+    if "masses" in data:
+        top = build_masses(s, B)
+        uv_all(B.objs)
+        for ob in B.objs:
+            ob.data.shade_flat()
+        tris = 0
+        for ob in B.objs:
+            ob.data.calc_loop_triangles()
+            tris += len(ob.data.loop_triangles)
+        return {"objects": [ob.name for ob in B.objs], "tris": tris, "top_m": round(top, 2),
+                "status_by_object": {ob.name: ob["provenance_status"] for ob in B.objs}}
     z = 0.0
     if s.has("podium"):
         _, z, _ = B.volume("podium", 0.0)

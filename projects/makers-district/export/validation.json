@@ -1,0 +1,23 @@
+{
+ "input": "models/site.raw.glb",
+ "output": "export/site.glb",
+ "input_bytes": 76160,
+ "output_bytes": 39480,
+ "validator": {
+  "file": "/home/user/yazan/projects/makers-district/export/site.glb",
+  "errors": 0,
+  "warnings": 0,
+  "infos": 2,
+  "extensionsUsed": [
+   "EXT_meshopt_compression",
+   "KHR_mesh_quantization"
+  ],
+  "drawCalls": 24,
+  "tris": 519,
+  "materials": 3,
+  "animations": 0,
+  "messages": []
+ },
+ "nodes_with_provenance": 24,
+ "provenance_lost_on_nodes": []
+}

@@ -1,0 +1,45 @@
+{
+ "id": "B31",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D31",
+  "points": 543,
+  "height_points": 194
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -46.0,
+      -18.1
+     ],
+     [
+      46.0,
+      -18.1
+     ],
+     [
+      46.0,
+      18.1
+     ],
+     [
+      -46.0,
+      18.1
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D31 (543 points)"
+   },
+   "height": {
+    "value": 178.5,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

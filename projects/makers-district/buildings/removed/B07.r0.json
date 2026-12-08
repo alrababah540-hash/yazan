@@ -1,0 +1,45 @@
+{
+ "id": "B07",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D07",
+  "points": 743,
+  "height_points": 265
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -24.9,
+      -21.0
+     ],
+     [
+      24.9,
+      -21.0
+     ],
+     [
+      24.9,
+      21.0
+     ],
+     [
+      -24.9,
+      21.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D07 (743 points)"
+   },
+   "height": {
+    "value": 102.8,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

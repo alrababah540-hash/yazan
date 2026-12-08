@@ -1,0 +1,59 @@
+{
+ "id": "S01",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D19",
+   "D20",
+   "D21",
+   "D25"
+  ],
+  "method": "shared podium of the twin twisted towers",
+  "frames": [
+   "photo 2008",
+   "f_00088"
+  ]
+ },
+ "masses": [
+  {
+   "id": "P",
+   "role": "podium",
+   "footprint": {
+    "value": [
+     [
+      -93.0,
+      -44.0
+     ],
+     [
+      93.0,
+      -44.0
+     ],
+     [
+      93.0,
+      44.0
+     ],
+     [
+      -93.0,
+      44.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); shared podium of the twin twisted towers (z 20-40 band)"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "on the model base plane"
+   },
+   "height": {
+    "value": 36,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "P02",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D07"
+  ],
+  "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+  "frames": [
+   "f_00032",
+   "f_00047",
+   "photo 2003"
+  ]
+ },
+ "masses": [
+  {
+   "id": "T",
+   "role": "tower",
+   "footprint": {
+    "value": [
+     [
+      -24.0,
+      -21.0
+     ],
+     [
+      24.0,
+      -21.0
+     ],
+     [
+      24.0,
+      21.0
+     ],
+     [
+      -24.0,
+      21.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "on the model base plane"
+   },
+   "height": {
+    "value": 104,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

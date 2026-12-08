@@ -6,8 +6,11 @@
   python3 -m studio ingest <project> <category> <file>... [--note TEXT]
   python3 -m studio verify <project>                 # re-hash originals
   python3 -m studio check <project>                  # validate site.json + buildings (provenance)
-  python3 -m studio run <project> <stage|all>        # stages: frames gallery reconstruct build export preview cinematic unreal
+  python3 -m studio run <project> <stage|all>        # stages: frames gallery reconstruct detect build compare export preview cinematic unreal
   python3 -m studio status <project>
+  python3 -m studio calibrate <project> --scale 1:500 --length-cm 240 [--units-length 1000] [--note T] | --clear
+  python3 -m studio geometry <project> seed|seed-ground|snapshot|history [--ids D01,D02]
+  python3 -m studio geometry <project> apply --file trace.json | remove --ids B03 --note why
   python3 -m studio serve [--port 8765]              # dashboard + viewer at http://127.0.0.1:8765/
 """
 import argparse
@@ -47,6 +50,19 @@ def main(argv=None):
     r = sub.add_parser("run")
     r.add_argument("project")
     r.add_argument("stage", choices=STAGE_ORDER + ["all"])
+    c = sub.add_parser("calibrate")
+    c.add_argument("project")
+    c.add_argument("--scale")
+    c.add_argument("--length-cm", type=float)
+    c.add_argument("--units-length", type=float, help="the same length in model units (default: table long side, 1000 u)")
+    c.add_argument("--note", default="")
+    c.add_argument("--clear", action="store_true")
+    g = sub.add_parser("geometry")
+    g.add_argument("project")
+    g.add_argument("action", choices=["seed", "seed-ground", "snapshot", "history", "apply", "remove"])
+    g.add_argument("--ids", default="")
+    g.add_argument("--file")
+    g.add_argument("--note", default="")
     s = sub.add_parser("serve")
     s.add_argument("--port", type=int, default=8765)
     s.add_argument("--host", default="127.0.0.1")
@@ -90,6 +106,33 @@ def main(argv=None):
             _print(rep)
             return 1 if any(r["state"] == "failed" for r in rep) else 0
         _print(pl.run(a.stage))
+    elif a.cmd == "calibrate":
+        from .core import calibration
+        p = Project(a.project)
+        if a.clear:
+            calibration.set_calibration(p, clear=True)
+        else:
+            if not (a.scale and a.length_cm):
+                raise SystemExit("--scale and --length-cm are required (or --clear)")
+            calibration.set_calibration(p, a.scale, a.length_cm, "custom" if a.units_length else "table_long_side", a.units_length, a.note)
+        _print({"units": calibration.describe(p), "calibration": calibration.get(p)})
+    elif a.cmd == "geometry":
+        from .core import geometry
+        p = Project(a.project)
+        if a.action == "seed":
+            _print({"created": geometry.seed_from_candidates(p, [i for i in a.ids.split(",") if i] or None)})
+        elif a.action == "seed-ground":
+            _print(geometry.seed_ground(p))
+        elif a.action == "snapshot":
+            _print(geometry.snapshot(p))
+        elif a.action == "apply":
+            import json as _j
+            _print(geometry.apply_trace(p, _j.loads(open(a.file).read()), who="reconstruction"))
+        elif a.action == "remove":
+            _print([geometry.remove_building(p, i, a.note, who="cli") for i in a.ids.split(",") if i])
+        else:
+            for r in geometry.history(p):
+                print(f"{r['t']}  {r['who']:<10} {r['action']:<6} {r['building']:<8} {r['note']}")
     elif a.cmd == "serve":
         from .server import serve
         serve(a.host, a.port)

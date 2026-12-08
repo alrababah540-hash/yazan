@@ -1,0 +1,805 @@
+{
+ "units": "model units (u), UNCALIBRATED: relative sizes and positions only, no real-world metres",
+ "buildings": [
+  {
+   "id": "W01",
+   "name": null,
+   "group": "Waterfront",
+   "name_status": "unnamed",
+   "description": "blue-lit tower on a podium",
+   "simplifications": [],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 2,
+   "top_u": 171.0,
+   "twist": false,
+   "visible_in": 51,
+   "compare_image": "renders/compare/W01.jpg",
+   "evidence": {
+    "candidates": [
+     "D01"
+    ],
+    "method": "blue-lit tower on a podium",
+    "frames": [
+     "f_00016",
+     "f_00032",
+     "f_00047"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: blue-lit tower on a podium"
+   }
+  },
+  {
+   "id": "W02",
+   "name": null,
+   "group": "Waterfront",
+   "name_status": "unnamed",
+   "description": "white grid-facade tower on a podium",
+   "simplifications": [],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 2,
+   "top_u": 168.0,
+   "twist": false,
+   "visible_in": 59,
+   "compare_image": "renders/compare/W02.jpg",
+   "evidence": {
+    "candidates": [
+     "D02",
+     "D03"
+    ],
+    "method": "white grid-facade tower on a podium",
+    "frames": [
+     "f_00016",
+     "f_00032",
+     "f_00047"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: white grid-facade tower on a podium"
+   }
+  },
+  {
+   "id": "W03",
+   "name": null,
+   "group": "Waterfront",
+   "name_status": "unnamed",
+   "description": "white grid-facade tower on a podium (roof pool seen in frames)",
+   "simplifications": [],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 2,
+   "top_u": 167.0,
+   "twist": false,
+   "visible_in": 69,
+   "compare_image": "renders/compare/W03.jpg",
+   "evidence": {
+    "candidates": [
+     "D04",
+     "D05"
+    ],
+    "method": "white grid-facade tower on a podium (roof pool seen in frames)",
+    "frames": [
+     "f_00016",
+     "f_00032",
+     "f_00047"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: white grid-facade tower on a podium (roof pool seen in frames)"
+   }
+  },
+  {
+   "id": "W04",
+   "name": "Sunstone",
+   "group": "Waterfront",
+   "name_status": "estimated",
+   "description": "stepped slab building: lower slab + taller slab",
+   "simplifications": [
+    "above z\u224880 only the water-side slab remains (twin slabs joined at the top in photo 2000 are drawn as one plain slab)"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 2,
+   "top_u": 141.0,
+   "twist": false,
+   "visible_in": 78,
+   "compare_image": "renders/compare/W04.jpg",
+   "evidence": {
+    "candidates": [
+     "D08",
+     "D09",
+     "D11"
+    ],
+    "method": "stepped slab building: lower slab + taller slab",
+    "frames": [
+     "f_00016",
+     "f_00032",
+     "photo 2000"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: stepped slab building: lower slab + taller slab"
+   }
+  },
+  {
+   "id": "W05",
+   "name": null,
+   "group": "Waterfront",
+   "name_status": "unnamed",
+   "description": "purple-lit tower (setbacks seen in frames are not modelled)",
+   "simplifications": [],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 142.0,
+   "twist": false,
+   "visible_in": 89,
+   "compare_image": "renders/compare/W05.jpg",
+   "evidence": {
+    "candidates": [
+     "D15"
+    ],
+    "method": "purple-lit tower (setbacks seen in frames are not modelled)",
+    "frames": [
+     "f_00077",
+     "f_00047"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: purple-lit tower (setbacks seen in frames are not modelled)"
+   }
+  },
+  {
+   "id": "P01",
+   "name": null,
+   "group": "Pixel",
+   "name_status": "unnamed",
+   "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+   "simplifications": [
+    "stepped/stacked blocks seen in frames are not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 88.0,
+   "twist": false,
+   "visible_in": 83,
+   "compare_image": "renders/compare/P01.jpg",
+   "evidence": {
+    "candidates": [
+     "D06"
+    ],
+    "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+    "frames": [
+     "f_00032",
+     "f_00047",
+     "photo 2003"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P02",
+   "name": null,
+   "group": "Pixel",
+   "name_status": "unnamed",
+   "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+   "simplifications": [
+    "stepped/stacked blocks seen in frames are not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 104.0,
+   "twist": false,
+   "visible_in": 82,
+   "compare_image": "renders/compare/P02.jpg",
+   "evidence": {
+    "candidates": [
+     "D07"
+    ],
+    "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+    "frames": [
+     "f_00032",
+     "f_00047",
+     "photo 2003"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P03",
+   "name": null,
+   "group": "Pixel",
+   "name_status": "unnamed",
+   "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+   "simplifications": [
+    "stepped/stacked blocks seen in frames are not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 78.0,
+   "twist": false,
+   "visible_in": 85,
+   "compare_image": "renders/compare/P03.jpg",
+   "evidence": {
+    "candidates": [
+     "D10"
+    ],
+    "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+    "frames": [
+     "f_00032",
+     "f_00047",
+     "photo 2003"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P04",
+   "name": null,
+   "group": "Pixel",
+   "name_status": "unnamed",
+   "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+   "simplifications": [
+    "stepped/stacked blocks seen in frames are not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 97.0,
+   "twist": false,
+   "visible_in": 87,
+   "compare_image": "renders/compare/P04.jpg",
+   "evidence": {
+    "candidates": [
+     "D12"
+    ],
+    "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+    "frames": [
+     "f_00032",
+     "f_00047",
+     "photo 2003"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P05",
+   "name": null,
+   "group": "Pixel",
+   "name_status": "unnamed",
+   "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+   "simplifications": [
+    "stepped/stacked blocks seen in frames are not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 74.0,
+   "twist": false,
+   "visible_in": 90,
+   "compare_image": "renders/compare/P05.jpg",
+   "evidence": {
+    "candidates": [
+     "D13"
+    ],
+    "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+    "frames": [
+     "f_00032",
+     "f_00047",
+     "photo 2003"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P06",
+   "name": null,
+   "group": "Pixel",
+   "name_status": "unnamed",
+   "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+   "simplifications": [
+    "stepped/stacked blocks seen in frames are not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 90.0,
+   "twist": false,
+   "visible_in": 91,
+   "compare_image": "renders/compare/P06.jpg",
+   "evidence": {
+    "candidates": [
+     "D14"
+    ],
+    "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+    "frames": [
+     "f_00032",
+     "f_00047",
+     "photo 2003"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "P07",
+   "name": null,
+   "group": "Pixel",
+   "name_status": "unnamed",
+   "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+   "simplifications": [
+    "stepped/stacked blocks seen in frames are not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 65.0,
+   "twist": false,
+   "visible_in": 95,
+   "compare_image": "renders/compare/P07.jpg",
+   "evidence": {
+    "candidates": [
+     "D16"
+    ],
+    "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+    "frames": [
+     "f_00032",
+     "f_00047",
+     "photo 2003"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+   }
+  },
+  {
+   "id": "S01",
+   "name": null,
+   "group": "Southern point",
+   "name_status": "unnamed",
+   "description": "shared podium of the twin twisted towers",
+   "simplifications": [],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 36.0,
+   "twist": false,
+   "visible_in": 97,
+   "compare_image": "renders/compare/S01.jpg",
+   "evidence": {
+    "candidates": [
+     "D19",
+     "D20",
+     "D21",
+     "D25"
+    ],
+    "method": "shared podium of the twin twisted towers",
+    "frames": [
+     "photo 2008",
+     "f_00088"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: shared podium of the twin twisted towers"
+   }
+  },
+  {
+   "id": "S02",
+   "name": null,
+   "group": "Southern point",
+   "name_status": "unnamed",
+   "description": "tall twisted tower (taller of the twin towers)",
+   "simplifications": [],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "twist": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 228.0,
+   "twist": true,
+   "visible_in": 87,
+   "compare_image": "renders/compare/S02.jpg",
+   "evidence": {
+    "candidates": [
+     "D22",
+     "D23",
+     "D24"
+    ],
+    "method": "tall twisted tower (taller of the twin towers)",
+    "frames": [
+     "f_00088",
+     "f_00077",
+     "photo 2007",
+     "photo 2008"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: tall twisted tower (taller of the twin towers)"
+   }
+  },
+  {
+   "id": "S03",
+   "name": null,
+   "group": "Southern point",
+   "name_status": "unnamed",
+   "description": "second twisted tower (lower of the twin towers)",
+   "simplifications": [],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "twist": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 168.0,
+   "twist": true,
+   "visible_in": 95,
+   "compare_image": "renders/compare/S03.jpg",
+   "evidence": {
+    "candidates": [
+     "D17",
+     "D18"
+    ],
+    "method": "second twisted tower (lower of the twin towers)",
+    "frames": [
+     "f_00077",
+     "photo 2008"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: second twisted tower (lower of the twin towers)"
+   }
+  },
+  {
+   "id": "S04",
+   "name": null,
+   "group": "Southern point",
+   "name_status": "unnamed",
+   "description": "podium of the stacked and wavy towers",
+   "simplifications": [],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 30.0,
+   "twist": false,
+   "visible_in": 119,
+   "compare_image": "renders/compare/S04.jpg",
+   "evidence": {
+    "candidates": [
+     "D27",
+     "D29"
+    ],
+    "method": "podium of the stacked and wavy towers",
+    "frames": [
+     "photo 2005",
+     "f_00115"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: podium of the stacked and wavy towers"
+   }
+  },
+  {
+   "id": "S05",
+   "name": null,
+   "group": "Southern point",
+   "name_status": "unnamed",
+   "description": "gold-lit stacked tower",
+   "simplifications": [
+    "rounded-triangle plan with offset stacked blocks in frames, drawn as one plain mass"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 182.0,
+   "twist": false,
+   "visible_in": 121,
+   "compare_image": "renders/compare/S05.jpg",
+   "evidence": {
+    "candidates": [
+     "D28",
+     "D31"
+    ],
+    "method": "gold-lit stacked tower",
+    "frames": [
+     "f_00115",
+     "f_00125",
+     "photo 2005",
+     "photo 2009"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: gold-lit stacked tower"
+   }
+  },
+  {
+   "id": "S06",
+   "name": null,
+   "group": "Southern point",
+   "name_status": "unnamed",
+   "description": "wavy-facade tower",
+   "simplifications": [
+    "curved (wavy) slab in frames, drawn as a straight slab"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 138.0,
+   "twist": false,
+   "visible_in": 120,
+   "compare_image": "renders/compare/S06.jpg",
+   "evidence": {
+    "candidates": [
+     "D30",
+     "D32"
+    ],
+    "method": "wavy-facade tower",
+    "frames": [
+     "f_00115",
+     "f_00125",
+     "photo 2006",
+     "photo 2009"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T08:24:02+00:00",
+    "who": "reconstruction",
+    "note": "reconstruction pass 1: wavy-facade tower"
+   }
+  }
+ ],
+ "overview": [
+  {
+   "image": "renders/compare/overview_00.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00012_f_00001.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=0.08"
+  },
+  {
+   "image": "renders/compare/overview_01.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00036_f_00037.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=6.08"
+  },
+  {
+   "image": "renders/compare/overview_02.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00064_f_00070.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=11.58"
+  },
+  {
+   "image": "renders/compare/overview_03.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00080_f_00087.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=14.42"
+  },
+  {
+   "image": "renders/compare/overview_04.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00107_f_00114.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=18.92"
+  },
+  {
+   "image": "renders/compare/overview_05.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00028_f_00025.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=4.08"
+  },
+  {
+   "image": "renders/compare/overview_06.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00045_f_00048.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=7.92"
+  },
+  {
+   "image": "renders/compare/overview_07.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00061_f_00067.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=11.08"
+  },
+  {
+   "image": "renders/compare/overview_08.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00078_f_00085.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=14.08"
+  },
+  {
+   "image": "renders/compare/overview_09.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00094_f_00101.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=16.75"
+  },
+  {
+   "image": "renders/compare/overview_10.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00111_f_00118.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=19.58"
+  },
+  {
+   "image": "renders/compare/overview_11.jpg",
+   "camera": "model_video_2026-12-08_11-21-44/00128_f_00138.jpg",
+   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4#t=22.92"
+  },
+  {
+   "image": "renders/compare/overview_12.jpg",
+   "camera": "photo_model_photo_2002/00003_model_photo_2002.jpg",
+   "source": "model_photos/model_photo_2002.jpg"
+  },
+  {
+   "image": "renders/compare/overview_13.jpg",
+   "camera": "photo_model_photo_2004/00005_model_photo_2004.jpg",
+   "source": "model_photos/model_photo_2004.jpg"
+  },
+  {
+   "image": "renders/compare/overview_14.jpg",
+   "camera": "photo_model_photo_2005/00006_model_photo_2005.jpg",
+   "source": "model_photos/model_photo_2005.jpg"
+  },
+  {
+   "image": "renders/compare/overview_15.jpg",
+   "camera": "photo_model_photo_2006/00007_model_photo_2006.jpg",
+   "source": "model_photos/model_photo_2006.jpg"
+  }
+ ]
+}

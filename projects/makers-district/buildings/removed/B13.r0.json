@@ -1,0 +1,45 @@
+{
+ "id": "B13",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D13",
+  "points": 396,
+  "height_points": 160
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -19.4,
+      -22.7
+     ],
+     [
+      19.4,
+      -22.7
+     ],
+     [
+      19.4,
+      22.7
+     ],
+     [
+      -19.4,
+      22.7
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D13 (396 points)"
+   },
+   "height": {
+    "value": 72.3,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

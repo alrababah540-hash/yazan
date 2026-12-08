@@ -1,0 +1,45 @@
+{
+ "id": "B20",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D20",
+  "points": 50,
+  "height_points": 2
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -4.8,
+      -11.2
+     ],
+     [
+      4.8,
+      -11.2
+     ],
+     [
+      4.8,
+      11.2
+     ],
+     [
+      -4.8,
+      11.2
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D20 (50 points)"
+   },
+   "height": {
+    "value": 161.0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

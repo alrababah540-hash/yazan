@@ -1,0 +1,45 @@
+{
+ "id": "B17",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D17",
+  "points": 112,
+  "height_points": 68
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -7.1,
+      -16.5
+     ],
+     [
+      7.1,
+      -16.5
+     ],
+     [
+      7.1,
+      16.5
+     ],
+     [
+      -7.1,
+      16.5
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D17 (112 points)"
+   },
+   "height": {
+    "value": 166.6,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

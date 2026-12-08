@@ -98,9 +98,12 @@ def site_materials():
     }
 
 
-def run(project_dir):
+def run(project_dir, input_dir=None):
+    """input_dir: where site.json + buildings/ are read from (default project_dir; the build stage passes a
+    metre-scaled copy for calibrated model-unit projects). Outputs always go to project_dir/models."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    site = json.load(open(os.path.join(project_dir, "site.json")))
+    input_dir = input_dir or project_dir
+    site = json.load(open(os.path.join(input_dir, "site.json")))
     cfg = json.load(open(os.path.join(project_dir, "project.json")))
     BB.MATS.clear()
     M = site_materials()
@@ -110,7 +113,8 @@ def run(project_dir):
     bpy.context.scene.collection.objects.link(root)
     root["project"] = cfg["slug"]
     root["generator"] = "Real Estate 3D Studio build_site.py"
-    root["units"] = "m"
+    root["units"] = site.get("units", "m")          # "model_units" = uncalibrated relative units (u), not metres
+    root["units_note"] = site.get("units_note", "")
 
     def group(name):
         g = bpy.data.objects.new(name, None)
@@ -235,7 +239,7 @@ def run(project_dir):
     # ---- buildings
     for i, b in enumerate(site.get("buildings", [])):
         bid = b["id"]
-        spec = json.load(open(os.path.join(project_dir, b["spec"])))
+        spec = json.load(open(os.path.join(input_dir, b["spec"])))
         if spec.get("id") != bid:
             raise ValueError(f"site.json building {bid} points to spec with id {spec.get('id')}")
         x, y = F.v(b["position"], f"buildings[{bid}].position")
@@ -251,6 +255,13 @@ def run(project_dir):
         broot["name"] = spec.get("name", bid)
         broot["spec_file"] = b["spec"]
         broot["placement_status"] = min((u[1] for u in placement), key=BB.RANK.get)
+        for k in ("group", "name_status"):                       # building-level info for the viewer's info panel
+            if b.get(k):
+                broot[k] = b[k]
+        if b.get("name"):
+            broot["name"] = b["name"]
+        if spec.get("completeness"):
+            broot["completeness"] = spec["completeness"]
         stats["buildings"][bid] = BB.build(spec, broot, placement)
 
     BB.uv_all([o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("SM_") and not o.data.uv_layers])
@@ -276,4 +287,4 @@ def run(project_dir):
 
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]
-    print("@@JSON@@" + json.dumps(run(os.path.abspath(a[0]))))
+    print("@@JSON@@" + json.dumps(run(os.path.abspath(a[0]), os.path.abspath(a[1]) if len(a) > 1 else None)))

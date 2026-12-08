@@ -1,0 +1,45 @@
+{
+ "id": "B10",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D10",
+  "points": 361,
+  "height_points": 178
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -21.9,
+      -18.0
+     ],
+     [
+      21.9,
+      -18.0
+     ],
+     [
+      21.9,
+      18.0
+     ],
+     [
+      -21.9,
+      18.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D10 (361 points)"
+   },
+   "height": {
+    "value": 76.6,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

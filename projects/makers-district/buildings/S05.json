@@ -1,0 +1,59 @@
+{
+ "id": "S05",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D28",
+   "D31"
+  ],
+  "method": "gold-lit stacked tower",
+  "frames": [
+   "f_00115",
+   "f_00125",
+   "photo 2005",
+   "photo 2009"
+  ]
+ },
+ "masses": [
+  {
+   "id": "T",
+   "role": "tower",
+   "footprint": {
+    "value": [
+     [
+      -31.0,
+      -47.0
+     ],
+     [
+      31.0,
+      -47.0
+     ],
+     [
+      31.0,
+      47.0
+     ],
+     [
+      -31.0,
+      47.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); rounded-triangle plan with offset stacked blocks in frames, drawn as one plain mass"
+   },
+   "base": {
+    "value": 30,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 152,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

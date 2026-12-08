@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry editor · Real Estate 3D Studio</title>
+<link rel="stylesheet" href="/web/style.css">
+<link rel="stylesheet" href="/web/editor.css">
+</head>
+<body class="ed">
+<header>
+  <h1><a href="/" class="home">Real Estate 3D Studio</a> · <span id="ptitle">Geometry editor</span></h1>
+  <span id="units" class="badge warn"></span>
+</header>
+<div id="wrap">
+  <section id="planbox" class="card">
+    <div class="tools" role="toolbar" aria-label="Plan layers">
+      <span class="muted small">Show</span>
+      <label><input type="radio" name="layer" value="corrected" checked> corrected</label>
+      <label><input type="radio" name="layer" value="reconstruction"> original reconstruction</label>
+      <label><input type="radio" name="layer" value="both"> both</label>
+      <span class="sep"></span>
+      <label><input type="checkbox" id="showOrtho" checked> orthophoto</label>
+      <label><input type="checkbox" id="showPoints"> points</label>
+      <label><input type="checkbox" id="showCand"> raw candidates</label>
+      <label><input type="checkbox" id="showLabels" checked> labels</label>
+      <button id="fit" class="ghost">Fit</button>
+      <button id="measure" class="ghost" aria-pressed="false">Measure</button>
+      <span id="mres" class="muted small"></span>
+    </div>
+    <canvas id="plan" tabindex="0" aria-label="Site plan. Click a building to select it."></canvas>
+    <p class="hint muted small">Click a building to select it · drag inside it to move · drag a white handle to reshape the footprint ·
+      drag the round handle to rotate · Shift-click an edge to add a corner · Alt-click a corner to delete it · drag empty space to pan, wheel/pinch to zoom.
+      Positions are in the site frame (+X = table long axis); they are not compass directions until an orientation is set.</p>
+  </section>
+  <aside id="side">
+    <section class="card" id="listcard">
+      <h2>Buildings <span id="nb" class="muted small"></span></h2>
+      <ul id="blist" class="blist"></ul>
+    </section>
+    <section class="card" id="propcard" hidden>
+      <div class="phead"><h2 id="bid"></h2><span id="bstatus" class="badge"></span></div>
+      <div class="two">
+        <label>Name <input id="bname"></label>
+        <label>Name status <select id="bnamest"></select></label>
+      </div>
+      <div class="two">
+        <label>Group <input id="bgroup"></label>
+        <label>Completeness <select id="bcomp"><option>complete</option><option>partial</option><option>incomplete</option></select></label>
+      </div>
+      <div class="three">
+        <label>X <input id="px" type="number" step="0.5"></label>
+        <label>Y <input id="py" type="number" step="0.5"></label>
+        <label>Rotation° <input id="rot" type="number" step="0.5"></label>
+      </div>
+      <label>Placement status <select id="pst"></select></label>
+      <h3>Masses</h3>
+      <div id="masses"></div>
+      <button id="addmass" class="ghost">+ mass</button>
+      <label>Change note (why) <input id="note" placeholder="e.g. height matched to frames f_00031, f_00040"></label>
+      <div class="btns">
+        <button id="save">Save correction</button>
+        <button id="revert" class="ghost">Discard unsaved</button>
+        <button id="reset" class="ghost">Reset to original reconstruction</button>
+        <button id="remove" class="ghost danger">Remove building</button>
+      </div>
+      <p id="saveMsg" class="msg"></p>
+      <details><summary>Evidence and history</summary><pre id="evidence"></pre><div id="hist"></div></details>
+    </section>
+    <section class="card" id="framecard" hidden>
+      <h2>Source frames <span class="muted small">(model projected onto the footage; yellow = selected)</span></h2>
+      <div id="frames" class="frames"></div>
+    </section>
+  </aside>
+</div>
+<dialog id="big"><canvas id="bigc"></canvas><p id="bigcap" class="muted small"></p><button id="bigclose">Close</button></dialog>
+<script type="module" src="/web/editor.js"></script>
+</body>
+</html>

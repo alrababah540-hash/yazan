@@ -11,7 +11,11 @@
       "type": "string"
     },
     "units": {
-      "const": "m"
+      "enum": [
+        "m",
+        "model_units"
+      ],
+      "description": "m = site-local metres; model_units = relative units of an uncalibrated reconstruction (see studio/core/calibration.py)"
     },
     "origin_note": {
       "type": "string"
@@ -56,6 +60,39 @@
           "ground_level": {
             "$ref": "fact.schema.json",
             "description": "finished ground level, m"
+          },
+          "name": {
+            "type": "string",
+            "description": "building name; only from a source"
+          },
+          "name_status": {
+            "enum": [
+              "confirmed",
+              "measured",
+              "estimated",
+              "conceptual",
+              "placeholder"
+            ],
+            "description": "status of the name (a visual match is estimated until the user confirms it)"
+          },
+          "name_source": {
+            "type": "string",
+            "description": "where the name comes from"
+          },
+          "group": {
+            "type": "string",
+            "description": "id of an entry in groups"
+          },
+          "origin": {
+            "type": "object",
+            "description": "how the building was made (candidate ids, method)"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "edited": {
+            "type": "object",
+            "description": "last save: t, who, note"
           }
         }
       }
@@ -181,6 +218,23 @@
           "height": {
             "$ref": "fact.schema.json",
             "description": "tree height, m (trees are symbolic)"
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
           }
         }
       }

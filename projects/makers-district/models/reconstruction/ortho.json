@@ -1,0 +1,12 @@
+{
+ "image": "renders/ortho.jpg",
+ "bounds_u": [
+  -520.0,
+  -288.6816088602656,
+  520.0,
+  288.8183911397344
+ ],
+ "px_per_u": 2.0,
+ "coverage": 1.0,
+ "note": "base-plane orthophoto; buildings lean away from the views and are not true footprints"
+}

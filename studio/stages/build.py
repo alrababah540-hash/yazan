@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from ..core import facts, schemas
+from ..core import calibration, facts, schemas
 from ..core.project import REPO
 from ..core.sources import Sources
 
@@ -47,6 +47,8 @@ def check_specs(p):
         except FileNotFoundError:
             probs.append(f"site.json: building {b.get('id')} spec {b.get('spec')} not found")
             continue
+        if spec.get("units", "m") != site.get("units", "m"):
+            probs.append(f"{b['spec']}: units {spec.get('units', 'm')!r} differ from site.json units {site.get('units', 'm')!r}")
         if spec.get("id") != b.get("id"):
             probs.append(f"{b['spec']}: id {spec.get('id')!r} != site.json id {b.get('id')!r}")
         if "interior" in spec or "floor_plans" in spec:
@@ -60,13 +62,30 @@ def check_specs(p):
     return {"problems": probs, "facts_by_status": summ, "buildings": len(buildings)}
 
 
+def _scaled_input(p, f):
+    """Metre copy of site.json + buildings/*.json in work/build_input (geometry files themselves stay in model units)."""
+    dst = p.path("work", "build_input")
+    if dst.exists():
+        shutil.rmtree(dst)
+    (dst / "buildings").mkdir(parents=True)
+    site = _site(p)
+    (dst / "site.json").write_text(json.dumps({**calibration.scale_spec(site, f), "units_note": f"calibrated: 1 u = {f:g} m"}))
+    for b in site.get("buildings", []):
+        (dst / b["spec"]).write_text(json.dumps(calibration.scale_spec(json.loads(p.path(b["spec"]).read_text()), f)))
+    return dst
+
+
 def run(p, progress):
     progress(0.05, "checking specs")
     chk = check_specs(p)
     if chk["problems"]:
         raise ValueError("spec problems:\n" + "\n".join(chk["problems"][:20]))
     progress(0.15, "building in Blender")
-    r = subprocess.run([sys.executable, str(RUNNER), str(REPO / "studio" / "blender" / "build_site.py"), "--", str(p.root)],
+    args = [str(p.root)]
+    site = _site(p)
+    if site.get("units") == "model_units" and calibration.get(p)["status"] == "calibrated":
+        args.append(str(_scaled_input(p, calibration.get(p)["metres_per_unit"])))   # build in metres
+    r = subprocess.run([sys.executable, str(RUNNER), str(REPO / "studio" / "blender" / "build_site.py"), "--"] + args,
                        capture_output=True, text=True, timeout=3600)
     try:
         stats = json.loads(r.stdout.strip().splitlines()[-1])
@@ -87,7 +106,9 @@ def run(p, progress):
     specs = [json.loads(p.path(b["spec"]).read_text()) for b in site.get("buildings", [])]
     ids = {f["path"][len("sources/"):] for f in Sources(p).files()}
     p.path("docs", "provenance.md").write_text(facts.report_markdown(p, site, specs, ids))
-    return {"objects": stats["objects"], "tris_excl_trees": stats["tris_excl_trees"], "glb_bytes": stats["glb_bytes"],
-            "buildings": {k: {"tris": v["tris"], "top_m": v["top_m"]} for k, v in stats["buildings"].items()},
+    top_key = "top_u" if calibration.units(p) == "model_units" and not calibration.is_calibrated(p) else "top_m"
+    return {"units": calibration.describe(p), "objects": stats["objects"], "tris_excl_trees": stats["tris_excl_trees"], "glb_bytes": stats["glb_bytes"],
+            # the builder reports heights in the units of its input: metres, or model units for an uncalibrated reconstruction
+            "buildings": {k: {"tris": v["tris"], top_key: v["top_m"]} for k, v in stats["buildings"].items()},
             "facts_by_status": chk["facts_by_status"], "qa_pass": qa.get("pass"), "qa_errors": len(qa.get("errors", [])),
             "qa_warnings": len(qa.get("warnings", [])), "outputs": ["models/site.blend", "models/site.raw.glb", "models/qa_report.json", "docs/provenance.md"]}

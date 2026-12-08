@@ -1,0 +1,45 @@
+{
+ "id": "B24",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D24",
+  "points": 100,
+  "height_points": 13
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -20.1,
+      -7.5
+     ],
+     [
+      20.1,
+      -7.5
+     ],
+     [
+      20.1,
+      7.5
+     ],
+     [
+      -20.1,
+      7.5
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D24 (100 points)"
+   },
+   "height": {
+    "value": 229.6,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

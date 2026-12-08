@@ -68,6 +68,34 @@
       </details>
     </div>
 
+    <div class="card" id="calcard">
+      <div class="phead">
+        <h2>Scale and geometry</h2>
+        <a id="editlink" class="btnlink" href="#">Open geometry editor</a>
+      </div>
+      <p id="units" class="badge"></p>
+      <form id="calform" class="calform">
+        <p class="muted small">Reconstructions from model footage are in relative model units (u): proportions and positions are kept, sizes in metres are unknown.
+          Enter the model's scale and one measured length of the physical model to convert to metres. Nothing is converted until you do.</p>
+        <div class="three">
+          <label>Model scale <input name="model_scale" placeholder="1:500" required></label>
+          <label>Measured length (cm) <input name="physical_length_cm" type="number" step="0.1" min="0" required></label>
+          <label>Reference
+            <select name="reference">
+              <option value="table_long_side">modelled area, long side (≈1000 u, ±2 %)</option>
+              <option value="custom">two points measured in the editor (recommended)</option>
+            </select>
+          </label>
+        </div>
+        <div class="two">
+          <label>Distance in model units (editor: Measure) <input name="model_units_length" type="number" step="0.1" min="0" disabled></label>
+          <label>How it was measured <input name="source_note" placeholder="e.g. tape measure at the sales gallery, 2026-12-10"></label>
+        </div>
+        <button type="submit">Apply calibration</button> <button type="button" id="calclear" class="ghostb">Clear calibration</button>
+        <p id="calmsg" class="msg"></p>
+      </form>
+    </div>
+
     <div class="card">
       <div class="phead">
         <h2>Pipeline</h2>

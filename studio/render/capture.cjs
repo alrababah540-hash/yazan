@@ -1,5 +1,7 @@
 // Headless capture of the studio viewer (Playwright + SwiftShader, no GPU needed).
 //   node capture.cjs still <viewer-url> <out.png> [shade=material|provenance]
+//   node capture.cjs views <viewer-url> <out.png> top,persp_a,...[,label:top][,prov:persp_a][,sel:<building>]
+//        page screenshots (canvas + HTML labels) -> out_<view>.png
 //   node capture.cjs video <viewer-url> <out.mp4>          (frames from window.__studio.renderAt(t) piped into ffmpeg)
 // Prints one JSON line with stats. The viewer must be served over http (studio/server.py).
 const { chromium } = require('playwright');
@@ -31,6 +33,25 @@ if (!kind || !url || !out) { console.error('usage: capture.cjs still|video <url>
     const stats = await page.evaluate(() => window.__studio.stats());
     const walk = await page.evaluate(() => window.__studio.walkTest(3));
     console.log(JSON.stringify({ shots, stats, walk_test: walk, console_errors: logs }));
+  } else if (kind === 'views') {
+    const { w, h } = await page.evaluate(() => ({ w: document.getElementById('c').width, h: document.getElementById('c').height }));
+    await page.setViewportSize({ width: w, height: h });
+    const shots = {};
+    for (const spec of (shade || 'top').split(',')) {
+      const [kind2, arg] = spec.includes(':') ? spec.split(':') : ['plain', spec];
+      const opts = { labels: kind2 === 'label', select: null };
+      let view = arg;
+      if (kind2 === 'sel') { opts.select = arg; opts.frame = true; view = 'persp_a'; }
+      await page.evaluate(([v, o, prov]) => {
+        window.__studio.setShade(prov ? 'provenance' : 'material');
+        if (o.frame) { window.__studio.renderView(v, { labels: false, select: null }); window.__studio.selectBuilding(o.select, true); window.__studio.renderView('__keep', {}); }
+        else window.__studio.renderView(v, o);
+      }, [view, opts, kind2 === 'prov']);
+      const file = out.replace(/\.png$/, `_${kind2 === 'plain' ? '' : kind2 + '_'}${arg}.png`);
+      await page.screenshot({ path: file });
+      shots[spec] = file;
+    }
+    console.log(JSON.stringify({ shots, stats: await page.evaluate(() => window.__studio.stats()), console_errors: logs }));
   } else if (kind === 'video') {
     const { duration, fps } = await page.evaluate(() => ({ duration: window.__studio.duration, fps: window.__studio.fps }));
     const n = Math.round(duration * fps);

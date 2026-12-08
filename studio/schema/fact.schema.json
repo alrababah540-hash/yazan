@@ -1,7 +1,7 @@
 {
   "$id": "fact.schema.json",
   "title": "Fact (provenance-tagged value)",
-  "description": "Every dimension or position: a value plus where it came from. confirmed = read directly off an authoritative drawing/masterplan dimension; measured = measured by us from model photos/video/reconstruction/scaled drawing (give tolerance_m); estimated = inferred (e.g. counted floors x typical storey height); conceptual = illustrative/marketing design, not confirmed as the actual project; placeholder = no reference, geometry exists only so the pipeline can run.",
+  "description": "Every dimension or position: a value plus where it came from. confirmed = read directly off an authoritative drawing/masterplan dimension; measured = measured by us from model photos/video/reconstruction/scaled drawing (give tolerance_m, or tolerance in model units); estimated = inferred (e.g. counted floors x typical storey height); conceptual = illustrative/marketing design, not confirmed as the actual project; placeholder = no reference, geometry exists only so the pipeline can run.",
   "type": "object",
   "required": [
     "value",
@@ -31,6 +31,18 @@
     },
     "note": {
       "type": "string"
+    },
+    "tolerance": {
+      "type": "number",
+      "minimum": 0,
+      "description": "tolerance in the spec's own units (model units 'u' for uncalibrated reconstructions)"
+    },
+    "verified_in": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "reference images (source ids with @time or frame names) the value was checked against"
     }
   },
   "allOf": [

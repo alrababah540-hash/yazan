@@ -1,0 +1,45 @@
+{
+ "id": "B28",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D28",
+  "points": 306,
+  "height_points": 117
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -18.6,
+      -30.6
+     ],
+     [
+      18.6,
+      -30.6
+     ],
+     [
+      18.6,
+      30.6
+     ],
+     [
+      -18.6,
+      30.6
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D28 (306 points)"
+   },
+   "height": {
+    "value": 181.2,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

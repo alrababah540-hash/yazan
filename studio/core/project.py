@@ -79,7 +79,7 @@ class Project:
 
     def update(self, **fields):
         cfg = self.config
-        allowed = {"name", "developer", "city", "country", "project_type", "outputs", "model_scale", "geo", "notes", "status"}
+        allowed = {"name", "developer", "city", "country", "project_type", "outputs", "model_scale", "geo", "notes", "status", "pipeline"}   # calibration: core/calibration.py
         for k, v in fields.items():
             if k not in allowed:
                 raise KeyError(f"field '{k}' is not editable")

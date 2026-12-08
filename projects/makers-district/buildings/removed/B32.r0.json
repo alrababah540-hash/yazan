@@ -1,0 +1,45 @@
+{
+ "id": "B32",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidate": "D32",
+  "points": 220,
+  "height_points": 54
+ },
+ "masses": [
+  {
+   "id": "M1",
+   "role": "mass",
+   "footprint": {
+    "value": [
+     [
+      -11.4,
+      -29.1
+     ],
+     [
+      11.4,
+      -29.1
+     ],
+     [
+      11.4,
+      29.1
+     ],
+     [
+      -11.4,
+      29.1
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "from SfM point cluster D32 (220 points)"
+   },
+   "height": {
+    "value": 136.7,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "97th percentile of cluster point heights"
+   }
+  }
+ ]
+}

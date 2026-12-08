@@ -1,0 +1,98 @@
+{
+ "id": "W04",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D08",
+   "D09",
+   "D11"
+  ],
+  "method": "stepped slab building: lower slab + taller slab",
+  "frames": [
+   "f_00016",
+   "f_00032",
+   "photo 2000"
+  ]
+ },
+ "masses": [
+  {
+   "id": "L",
+   "role": "lower slab",
+   "footprint": {
+    "value": [
+     [
+      -50.5,
+      -33.0
+     ],
+     [
+      50.5,
+      -33.0
+     ],
+     [
+      50.5,
+      33.0
+     ],
+     [
+      -50.5,
+      33.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); full depth up to z≈75-80 (lower slab, roof pool in photo 2000)"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "on the model base plane"
+   },
+   "height": {
+    "value": 78,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  },
+  {
+   "id": "T",
+   "role": "tower slab",
+   "footprint": {
+    "value": [
+     [
+      -50.5,
+      -33.0
+     ],
+     [
+      50.5,
+      -33.0
+     ],
+     [
+      50.5,
+      7.0
+     ],
+     [
+      -50.5,
+      7.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); above z≈80 only the water-side slab remains (twin slabs joined at the top in photo 2000 are drawn as one plain slab)"
+   },
+   "base": {
+    "value": 78,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 63,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

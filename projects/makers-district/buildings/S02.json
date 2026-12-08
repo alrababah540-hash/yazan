@@ -1,0 +1,66 @@
+{
+ "id": "S02",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D22",
+   "D23",
+   "D24"
+  ],
+  "method": "tall twisted tower (taller of the twin towers)",
+  "frames": [
+   "f_00088",
+   "f_00077",
+   "photo 2007",
+   "photo 2008"
+  ]
+ },
+ "masses": [
+  {
+   "id": "T",
+   "role": "tower",
+   "footprint": {
+    "value": [
+     [
+      -32.0,
+      -24.0
+     ],
+     [
+      32.0,
+      -24.0
+     ],
+     [
+      32.0,
+      24.0
+     ],
+     [
+      -32.0,
+      24.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97)"
+   },
+   "base": {
+    "value": 36,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 192,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   },
+   "twist_deg": {
+    "value": 30,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "twist visible in frames and photos 2007/2008; magnitude and direction are a visual estimate (glass gives too few SfM points to measure it)"
+   }
+  }
+ ]
+}

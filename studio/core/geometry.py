@@ -1,0 +1,244 @@
+"""Building geometry layers, corrections and their history (used by the editor API and the CLI).
+
+Three layers, all in the site frame (model units for uncalibrated reconstructions):
+  candidates      models/reconstruction/detected.json        raw automatic clusters (machine output, never edited)
+  reconstruction  models/reconstruction/reconstructed.json   snapshot of the traced reconstruction (site entries +
+                                                             building specs) as delivered by the reconstruction pass
+  corrected       site.json + buildings/*.json               the authority; manual corrections are written here
+Every save/reset appends {time, who, building, note, before, after} to docs/geometry_log.jsonl, so any
+manual correction can be traced and undone. "Reset" restores a building from the reconstruction snapshot.
+"""
+import json
+
+from . import calibration, facts, schemas
+from . import reconstruction as R
+from .project import now
+from .sources import Sources
+
+LOG = ("docs", "geometry_log.jsonl")
+
+
+def _site(p):
+    return json.loads(p.path("site.json").read_text())
+
+
+def _write_site(p, site):
+    tmp = p.path("site.json.tmp")
+    tmp.write_text(json.dumps(site, indent=1, ensure_ascii=False) + "\n")
+    tmp.replace(p.path("site.json"))
+
+
+def _spec(p, entry):
+    f = p.path(entry["spec"])
+    return json.loads(f.read_text()) if f.is_file() else None
+
+
+def traced_ids(p):
+    try:
+        return [b["id"] for b in _site(p).get("buildings", [])]
+    except FileNotFoundError:
+        return []
+
+
+def log(p, who, building, note, before, after, action="save"):
+    f = p.path(*LOG)
+    f.parent.mkdir(exist_ok=True)
+    with open(f, "a") as fh:
+        fh.write(json.dumps({"t": now(), "who": who, "action": action, "building": building, "note": note,
+                             "before": before, "after": after}, ensure_ascii=False) + "\n")
+
+
+def history(p, building=None, n=200):
+    f = p.path(*LOG)
+    if not f.is_file():
+        return []
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    if building:
+        rows = [r for r in rows if r["building"] == building]
+    return rows[-n:]
+
+
+def snapshot(p):
+    """Freeze the current site entries + specs as the 'reconstruction' layer (end of a reconstruction pass)."""
+    site = _site(p)
+    snap = {"t": now(), "units": site.get("units", "m"), "buildings": {}}
+    for e in site.get("buildings", []):
+        snap["buildings"][e["id"]] = {"entry": e, "spec": _spec(p, e)}
+    R.save(p, "reconstructed.json", snap)
+    return {"buildings": len(snap["buildings"])}
+
+
+def _validate(p, entry, spec):
+    ids = {f["path"][len("sources/"):] for f in Sources(p).files()}
+    site = _site(p)
+    probs = schemas.validate(spec, "building", f"{entry['spec']}: ") + facts.validate(spec, ids, f"{entry['spec']}: ")
+    probs += facts.validate({"e": entry}, ids, "site.json entry: ")
+    if spec.get("units", "m") != site.get("units", "m"):
+        probs.append("building units differ from site.json units")
+    if spec.get("id") != entry.get("id"):
+        probs.append("spec id differs from site entry id")
+    if "interior" in spec or "floor_plans" in spec:
+        probs.append("interiors are not part of building specs")
+    for k in ("position",):
+        if k not in entry:
+            probs.append(f"site entry missing {k}")
+    return probs
+
+
+def save_building(p, bid, entry, spec, note="", who="dashboard"):
+    if not entry or not spec:
+        raise ValueError("site_entry and spec are required")
+    if entry.get("id") != bid:
+        raise ValueError("site_entry.id must match the URL")
+    entry = {**entry, "spec": f"buildings/{bid}.json"}
+    spec = {**spec, "id": bid}
+    probs = _validate(p, entry, spec)
+    if probs:
+        raise ValueError("; ".join(probs[:8]))
+    site = _site(p)
+    old_e = next((e for e in site.get("buildings", []) if e["id"] == bid), None)
+    before = {"entry": old_e, "spec": _spec(p, old_e) if old_e else None}
+    entry["revision"] = (old_e or {}).get("revision", 0) + 1
+    entry["edited"] = {"t": now(), "who": who, "note": str(note)[:500]}
+    if old_e:
+        site["buildings"] = [entry if e["id"] == bid else e for e in site["buildings"]]
+    else:
+        site.setdefault("buildings", []).append(entry)
+    p.path("buildings").mkdir(exist_ok=True)
+    p.path(entry["spec"]).write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
+    _write_site(p, site)
+    log(p, who, bid, note, before, {"entry": entry, "spec": spec})
+    return {"saved": bid, "revision": entry["revision"]}
+
+
+def reset_building(p, bid, who="dashboard"):
+    snap = R.load(p, "reconstructed.json") or {"buildings": {}}
+    orig = snap["buildings"].get(bid)
+    site = _site(p)
+    old_e = next((e for e in site.get("buildings", []) if e["id"] == bid), None)
+    before = {"entry": old_e, "spec": _spec(p, old_e) if old_e else None}
+    if not orig:
+        raise FileNotFoundError(f"{bid} is not in the reconstruction snapshot")
+    entry = {**orig["entry"], "revision": (old_e or {}).get("revision", 0) + 1}
+    site["buildings"] = [entry if e["id"] == bid else e for e in site.get("buildings", [])] if old_e else site.get("buildings", []) + [entry]
+    p.path(entry["spec"]).write_text(json.dumps(orig["spec"], indent=1, ensure_ascii=False) + "\n")
+    _write_site(p, site)
+    log(p, who, bid, "reset to reconstruction", before, orig, action="reset")
+    return {"reset": bid}
+
+
+def remove_building(p, bid, note="", who="dashboard"):
+    """Take a building out of site.json (e.g. a spurious or merged candidate). Nothing is deleted: the spec is
+    moved to buildings/removed/<id>.r<revision>.json and the full before-state goes into the log."""
+    site = _site(p)
+    old_e = next((e for e in site.get("buildings", []) if e["id"] == bid), None)
+    if not old_e:
+        raise FileNotFoundError(f"{bid} is not in site.json")
+    spec = _spec(p, old_e)
+    if spec is not None:
+        keep = p.path("buildings", "removed", f"{bid}.r{old_e.get('revision', 0)}.json")
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        keep.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
+        p.path(old_e["spec"]).unlink()
+    site["buildings"] = [e for e in site["buildings"] if e["id"] != bid]
+    _write_site(p, site)
+    log(p, who, bid, note or "removed", {"entry": old_e, "spec": spec}, None, action="remove")
+    return {"removed": bid}
+
+
+def apply_trace(p, trace, who="reconstruction"):
+    """Apply a trace file: {"note", "remove": [ids], "groups": [...], "buildings": [{"site_entry", "spec", "note"}]}.
+    Each building goes through save_building (validated, logged); removals through remove_building.
+    Everything is validated before anything is written, so a bad trace changes nothing."""
+    ids = {f["path"][len("sources/"):] for f in Sources(p).files()}
+    probs = []
+    for b in trace.get("buildings", []):
+        e, sp = b["site_entry"], {**b["spec"], "id": b["site_entry"]["id"]}
+        probs += _validate(p, {**e, "spec": f"buildings/{e['id']}.json"}, sp)
+    have = set(traced_ids(p))
+    probs += [f"remove: {r} is not in site.json" for r in trace.get("remove", []) if r not in have]
+    if probs:
+        raise ValueError("; ".join(probs[:12]))
+    for r in trace.get("remove", []):
+        remove_building(p, r, trace.get("note", "") + " (removed: merged into a traced building or not a building)", who)
+    out = []
+    for b in trace.get("buildings", []):
+        out.append(save_building(p, b["site_entry"]["id"], b["site_entry"], b["spec"], b.get("note") or trace.get("note", ""), who)["saved"])
+    if "groups" in trace:
+        site = _site(p)
+        site["groups"] = trace["groups"]
+        _write_site(p, site)
+    return {"saved": out, "removed": trace.get("remove", [])}
+
+
+def editor_data(p):
+    """Everything the geometry editor needs in one response."""
+    site = _site(p)
+    corrected = []
+    for e in site.get("buildings", []):
+        spec = _spec(p, e)
+        corrected.append({"entry": e, "spec": spec, "masses": R.world_masses(e, spec) if spec else []})
+    snap = R.load(p, "reconstructed.json") or {"buildings": {}}
+    recon = []
+    for bid, b in snap["buildings"].items():
+        if b.get("spec"):
+            recon.append({"id": bid, "masses": R.world_masses(b["entry"], b["spec"])})
+    cams = R.load(p, "cameras.json") or {"cameras": []}
+    return {"units": site.get("units", "m"), "describe": calibration.describe(p), "calibration": calibration.get(p),
+            "site_frame": R.load(p, "site_frame.json"), "ortho": R.load(p, "ortho.json"),
+            "cameras": cams["cameras"], "points": (R.load(p, "points.json") or {}).get("points", []),
+            "candidates": (R.load(p, "detected.json") or {}).get("buildings", []),
+            "reconstruction": recon, "corrected": corrected, "groups": site.get("groups", []),
+            "history": history(p, n=100)}
+
+
+def seed_from_candidates(p, ids=None, source=None):
+    """Create estimated single-mass buildings from raw candidates (detected.json) that have no building yet.
+    Returns the ids created. Heights/footprints are `estimated` (sparse points) until checked against frames."""
+    det = R.load(p, "detected.json")
+    if not det:
+        raise FileNotFoundError("no detected.json (run detect)")
+    site = _site(p)
+    have = {e.get("origin", {}).get("candidate") for e in site.get("buildings", []) if isinstance(e.get("origin"), dict)}
+    made = []
+    src = source or next((c["source"].split("#")[0] for c in (R.load(p, "cameras.json") or {}).get("cameras", []) if c["kind"] == "video_frame"), None)
+    for c in det["buildings"]:
+        if (ids and c["id"] not in ids) or c["id"] in have:
+            continue
+        bid = "B" + c["id"][1:]
+        w, h = c["size"]
+        fp = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]
+        note = f"from SfM point cluster {c['id']} ({c['points']} points)"
+        entry = {"id": bid, "spec": f"buildings/{bid}.json", "origin": {"candidate": c["id"], "method": "auto-detected"},
+                 "position": {"value": c["centre"], "status": "estimated", "source": src, "note": note},
+                 "rotation_deg": {"value": c["angle_deg"], "status": "estimated", "source": src, "note": note}}
+        spec = {"id": bid, "units": site.get("units", "m"), "completeness": "partial",
+                "evidence": {"candidate": c["id"], "points": c["points"], "height_points": c["height_points"]},
+                "masses": [{"id": "M1", "role": "mass",
+                            "footprint": {"value": [[round(x, 1), round(y, 1)] for x, y in fp], "status": "estimated", "source": src, "note": note},
+                            "height": {"value": c["height"], "status": "estimated", "source": src, "note": "97th percentile of cluster point heights"}}]}
+        p.path("buildings").mkdir(exist_ok=True)
+        p.path(entry["spec"]).write_text(json.dumps(spec, indent=1) + "\n")
+        site.setdefault("buildings", []).append(entry)
+        log(p, "seed", bid, f"seeded from candidate {c['id']}", None, {"entry": entry, "spec": spec}, action="seed")
+        made.append(bid)
+    _write_site(p, site)
+    return made
+
+
+def seed_ground(p, source=None):
+    """Ground (largest land outline) and sea (table rectangle) from landcover.json into site.json, as measured
+    facts from the orthophoto of the source video (tolerance from the segmentation). Returns what was set."""
+    lc = R.load(p, "landcover.json")
+    if not lc or not lc["land"]:
+        raise FileNotFoundError("no landcover.json land outline (run detect)")
+    src = source or next((c["source"].split("#")[0] for c in (R.load(p, "cameras.json") or {}).get("cameras", []) if c["kind"] == "video_frame"), None)
+    site = _site(p)
+    before = {k: site.get(k) for k in ("boundary", "water")}
+    note = "land outline traced from the orthophoto (painted water segmented by colour); " + lc["note"]
+    site["boundary"] = {"value": lc["land"][0]["outline"], "status": "measured", "source": src, "tolerance": lc["tolerance_u"], "note": note}
+    site["water"] = [{"id": "SEA", "kind": "water", "outline": {"value": lc["table_rect"], "status": "measured", "source": src,
+                                                               "tolerance": lc["tolerance_u"], "note": "painted water of the model table (base-plane extent)"}}]
+    _write_site(p, site)
+    log(p, "seed", "site", "ground and sea from landcover.json", before, {k: site.get(k) for k in ("boundary", "water")}, action="seed")
+    return {"boundary_vertices": len(site["boundary"]["value"]), "other_land_parts": len(lc["land"]) - 1}

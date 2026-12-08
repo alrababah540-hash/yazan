@@ -139,6 +139,196 @@
       "ingested": "2026-12-08T07:33:24+00:00",
       "original_name": "IMKAN_Sunstone_E-Brochure_Eng.pdf",
       "note": "IMKAN Sunstone e-brochure (English), 59 pages, Oct 2025; disclaimer: conceptual, not to scale"
+    },
+    {
+      "path": "sources/references/archdaily_pixel_diagrams_1.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 329674,
+      "sha256": "3c9e6ed00a5f93503b5ee42f29f460dbb232c8dff24738e2a7075413de45e523",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "mvrdv-pixel-diagrams-1.jpg",
+      "note": "Pixel (MVRDV, completed 2024): MVRDV massing diagrams (4 panels). © MVRDV, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_diagrams_2_2.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 279949,
+      "sha256": "065002ee54f1e37be7cd8220250d687271980bf13b55a14db24d50226fb74381",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "mvrdv-pixel-diagrams-2-2.jpg",
+      "note": "Pixel (MVRDV, completed 2024): MVRDV plaza diagram. © MVRDV, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_07.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 447839,
+      "sha256": "792d3405392f23c5714302993f3ac140da0019ddf1374a8cb843d3fa7de8d030",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_7.jpg",
+      "note": "Pixel as built (MVRDV, 2024): outer facade close-up: imprinted concrete panels, square window grid. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_09.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 367579,
+      "sha256": "8c4e21ffeefb2988e2eb7d979180af829b0204a92b88f589d8e39ef9d1254eb2",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_9.jpg",
+      "note": "Pixel as built (MVRDV, 2024): night view, 4 towers from the north-east. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_10.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 539475,
+      "sha256": "a36a7b9e2952ec4278641b40a867cde3c4f030bfa377db665727506508bdb22a",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_10.jpg",
+      "note": "Pixel as built (MVRDV, 2024): view into the plaza from above: stepped pixel boxes. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_13.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 768287,
+      "sha256": "c404544565c5ac1ccb2d35c15edc140a4f8a3c44c5a8e82a8f6159a44c027e35",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_13.jpg",
+      "note": "Pixel as built (MVRDV, 2024): single tower, full height (outer facade). Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_14.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 69762,
+      "sha256": "b484cf09c6126d2c34398c9764e92aabe625b8a4b30de08e6f95f4bb8a4198a6",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_14.jpg",
+      "note": "Pixel as built (MVRDV, 2024): towers from across the water (small). Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_18.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 281202,
+      "sha256": "d29ced321f7706d68ace6458ce1642d3790643a7173135a297eb9b91f5f25cf5",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_18.jpg",
+      "note": "Pixel as built (MVRDV, 2024): towers from across the water. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_20.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 704570,
+      "sha256": "a77fec01156069c5ef1d627d68783b0a777f2c7037fa66d7794c645531a9b09f",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_20.jpg",
+      "note": "Pixel as built (MVRDV, 2024): stepped plaza side of one tower. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_21.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 460256,
+      "sha256": "1730756f1cfebe518d954a287b9349b48ee1473ad69e9c657183c3716668fe2a",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_21.jpg",
+      "note": "Pixel as built (MVRDV, 2024): towers from across the water, portrait. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_26.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 364682,
+      "sha256": "ed97f65c5524e10279abda6c4fbf8908b11418709b4d744b182d867d8371ce5f",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_26.jpg",
+      "note": "Pixel as built (MVRDV, 2024): towers from the road, Makers District sign. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_33.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 522457,
+      "sha256": "6da9e2c743cd0693c75619b2a722c11a06e3696585b2e150003d52af0c5145a5",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_33.jpg",
+      "note": "Pixel as built (MVRDV, 2024): pastel tile screens at the base. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_35.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 641549,
+      "sha256": "2ee41387069ecb26f89bf895c703745ae258ff0a20a4a5b1251c5102a5f708db",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_35.jpg",
+      "note": "Pixel as built (MVRDV, 2024): towers from the waterfront. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/archdaily_pixel_jwallis_37.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 424565,
+      "sha256": "5c91ac78c60d5fd0508d76467f16f3180693294e362f78b4cfcab67bccdc518b",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "pixel-residential-complex-mvrdv_37.jpg",
+      "note": "Pixel as built (MVRDV, 2024): plaza facade with tile screens. Photo © Jon Wallis, via ArchDaily https://www.archdaily.com/1019003/pixel-residential-complex-mvrdv. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/imkan_the_artery_hero.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 205040,
+      "sha256": "9d7a1bd03c0e8480631e3c1a193cc4225237d2ebb68d1f77436956a5bfecb76c",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "artery_hero-bg.jpg",
+      "note": "The Artery hero render (official IMKAN, 2026): stacked offset blocks with curved white balcony slabs, lilac soffits, podium pool; Pixel at left and a banded slab tower at right. © IMKAN, official project page https://www.imkan.ae/projects/makers-district/the-artery; marketing render (conceptual). Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/imkan_the_artery_image8.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 4846378,
+      "sha256": "d1c9cbe5e635ddd3a0c84902b50dec4b5fd60efcf7283cd7a59edbfe158706d6",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "artery_image_8.jpg",
+      "note": "The Artery render from the water: podium and lower blocks. © IMKAN, official project page https://www.imkan.ae/projects/makers-district/the-artery; marketing render (conceptual). Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/imkan_the_artery_card.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 293868,
+      "sha256": "a207a1be5c66d1200a0136c2db40ec1c78bcdc7667d62da3e4ee9617ebb802e6",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "artery_card-image.jpg",
+      "note": "The Artery render: sky gardens and mural between blocks. © IMKAN, official project page https://www.imkan.ae/projects/makers-district/the-artery; marketing render (conceptual). Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/imkan_the_artery_promenade.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 156613,
+      "sha256": "9051f2c79e77112fbca291fe50a825e19d6947d80a4bd6469a46ce54ce2dfd9b",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "artery_Promenade.jpg",
+      "note": "Makers beach and promenade render. © IMKAN, official project page https://www.imkan.ae/projects/makers-district/the-artery; marketing render (conceptual). Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
+    },
+    {
+      "path": "sources/references/imkan_makers_district_pixel_aerial.jpg",
+      "category": "references",
+      "kind": "image",
+      "bytes": 1892645,
+      "sha256": "903b21113d64912417ba7709c1cd6ef36a02ca313e1401b697a83912dd767f63",
+      "ingested": "2026-12-08T11:07:37+00:00",
+      "original_name": "Capture_0.jpg",
+      "note": "Pixel aerial render (official IMKAN, https://www.imkan.ae/projects/makers-district): 7 towers with stepped plaza boxes. © IMKAN; marketing render. Reference only, internal use (user-approved 2026-12-08); not for redistribution or publication."
     }
   ]
 }

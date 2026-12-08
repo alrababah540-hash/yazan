@@ -297,10 +297,15 @@
     268.6
    ]
   ],
-  "status": "measured",
+  "status": "estimated",
   "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
   "tolerance": 2.0,
-  "note": "land outline traced from the orthophoto (painted water segmented by colour); outlines follow the model's painted water; light, shallow-water paint near beaches can read as land"
+  "note": "land outline traced from the orthophoto (painted water segmented by colour); outlines follow the model's painted water; light, shallow-water paint near beaches can read as land",
+  "status_change": {
+   "t": "2026-12-08T11:04:41+00:00",
+   "from": "measured",
+   "note": "Downgraded after Pass 3 review (approved by the user 2026-12-08): read on the model in model units, not a real-world measurement"
+  }
  },
  "buildings": [
   {
@@ -416,14 +421,14 @@
     "note": "footprint axis from point bands"
    },
    "name": "Sunstone",
-   "name_status": "estimated",
-   "name_source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3 (visual match with model_photos/model_photo_2000.jpg)",
+   "name_status": "confirmed",
+   "name_source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3 (matches model_photos/model_photo_2000.jpg and brochure p7); identification confirmed by the user 2026-12-08",
    "spec": "buildings/W04.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
-    "who": "reconstruction",
-    "note": "reconstruction pass 1: stepped slab building: lower slab + taller slab"
+    "t": "2026-12-08T11:04:48+00:00",
+    "who": "user-approval",
+    "note": "W04 identified as Sunstone: confirmed by the user 2026-12-08 (name only; geometry stays estimated)"
    }
   },
   {
@@ -1570,10 +1575,15 @@
       268.8183911397344
      ]
     ],
-    "status": "measured",
+    "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
     "tolerance": 2.0,
-    "note": "painted water of the model table (base-plane extent)"
+    "note": "painted water of the model table (base-plane extent)",
+    "status_change": {
+     "t": "2026-12-08T11:04:42+00:00",
+     "from": "measured",
+     "note": "Downgraded after Pass 3 review (approved by the user 2026-12-08): read on the model in model units, not a real-world measurement"
+    }
    }
   }
  ],

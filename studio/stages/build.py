@@ -59,7 +59,10 @@ def check_specs(p):
     for spec in buildings:
         for k, v in facts.summary(spec).items():
             summ[k] += v
-    return {"problems": probs, "facts_by_status": summ, "buildings": len(buildings)}
+    from ..core import architecture
+    probs += architecture.validate(p, site)
+    return {"problems": probs, "facts_by_status": summ, "buildings": len(buildings),
+            "architecture_layer": architecture.summary(p)}
 
 
 def _scaled_input(p, f):

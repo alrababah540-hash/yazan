@@ -40,6 +40,8 @@ Views: Plan (near-orthographic aerial, 5° lens from far away so towers lean ≤
 - **Masterplan**: plan view, colour per group, outlines, the footage orthophoto on the ground, labels on.
 - **Status**: every element in the colour of the weakest status of the facts it is made from (confirmed, measured, estimated, conceptual, placeholder). Conceptual elements remain separate objects and are never merged with verified geometry.
 
+**Reference detail** (checkbox, `?detail=1`, `renderShot({detail: true})`): the architecture layer from `architecture/*.json` (see `ARCHITECTURE.md` §9), built in `skins.js` as separate `ARCH_<building>_<skin>` objects that follow the masses (including twist and taper). They are never pickable, are hidden in the Masterplan and Status modes, and are never part of `site.glb`. `__studio.exportDetail()` (used by `capture.cjs detailglb`) writes them on their own as `export/site_detail.glb`.
+
 ## Building selection
 
 Click a building, its label or a list entry. The Details tab shows: name and its source/status (e.g. Sunstone, *estimated*), group, completeness, description, a table of masses (base, height, top, twist with status dots), the simplifications declared in the fact notes ("drawn as …", "not modelled"), and all facts with their sources. Actions: Frame, Compare with footage, Walk nearby, Edit geometry (opens the editor on that building).
@@ -59,7 +61,7 @@ Compare puts the 3D camera exactly where a registered frame was taken (pose and 
 
 ## Hooks (`window.__studio`)
 
-Used by the `preview`/`review`/`cinematic` stages and the tests: `ready, duration, fps, renderAt, renderStill, renderView, renderShot, render, buildings, selectBuilding, setLabels, units, setMode, setView, setDisplay, setShade, state, stats, openCompare, closeCompare, compareNext, cameras, reloadData, data, applyDraft, fpStep, teleport, walkTest`. `?capture=1` hides the UI for stills and videos.
+Used by the `preview`/`review`/`cinematic` stages and the tests: `ready, duration, fps, renderAt, renderStill, renderView, renderShot, render, buildings, selectBuilding, setLabels, units, setMode, setView, setDisplay, setShade, state, stats, openCompare, closeCompare, compareNext, cameras, reloadData, data, applyDraft, fpStep, teleport, walkTest, setDetail, detail, exportDetail`. `?capture=1` hides the UI for stills and videos.
 
 ## Tests
 

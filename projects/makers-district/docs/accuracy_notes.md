@@ -22,7 +22,7 @@ registered footage frames. It does not mean confirmed: there is no official draw
 - **Low-rise heights**: L01 10 u, L02 7 u (few points, ±3 u).
 - **Podium heights and extents** (S01, S04, waterfront podiums).
 - **Road widths**, and the R2 route where towers cover it in the mosaic.
-- **Sunstone identification of W04**: visual match only, kept estimated until you confirm it.
+- **Sunstone identification of W04**: confirmed by the user 2026-12-08 (name only; the geometry stays estimated).
 
 ## Elements that are incomplete or not modelled
 

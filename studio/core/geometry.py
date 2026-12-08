@@ -183,6 +183,42 @@ def save_site_layers(p, layers, note="", who="dashboard"):
     return {key: [("-" if it.get("remove") is True else "") + it["id"] for it in items] for key, items in layers.items()}
 
 
+def set_site_status(p, target, status, note, who="cli"):
+    """Change the status of one site-level fact without touching its value, e.g. a downgrade after review.
+    target: "boundary" or "<layer>:<item id>.<field>" (e.g. "water:SEA.outline"). Validated with the provenance
+    rules (confirmed/measured still need a manifest source) and logged as action "status"."""
+    if status not in facts.RANK:
+        raise ValueError(f"status must be one of {', '.join(facts.RANK)}")
+    if not str(note or "").strip():
+        raise ValueError("a note (why) is required")
+    site = _site(p)
+    new = json.loads(json.dumps(site))
+    if target == "boundary":
+        fact, key = new["boundary"], "site:boundary"
+    else:
+        try:
+            layer, rest = target.split(":", 1)
+            iid, field = rest.rsplit(".", 1)
+            fact = next(x for x in new.get(layer, []) if x.get("id") == iid)[field]
+        except (ValueError, StopIteration, KeyError):
+            raise ValueError(f"unknown target {target} (boundary or <layer>:<id>.<field>)")
+        key = f"site:{layer}"
+    if not (isinstance(fact, dict) and "status" in fact):
+        raise ValueError(f"{target} is not a fact")
+    old = fact["status"]
+    fact["status"] = status
+    fact["status_change"] = {"t": now(), "from": old, "note": str(note)[:300]}
+    probs = schemas.validate(new, "site", "site.json: ") + _layer_problems(p, new)
+    if target == "boundary":
+        ids = {f["path"][len("sources/"):] for f in Sources(p).files()}
+        probs += facts.validate({"boundary": new["boundary"]}, ids, "site.json: ")
+    if probs:
+        raise ValueError("; ".join(probs[:8]))
+    _write_site(p, new)
+    log(p, who, key, note, {"target": target, "status": old}, {"target": target, "status": status}, action="status")
+    return {"target": target, "from": old, "to": status}
+
+
 def apply_trace(p, trace, who="reconstruction"):
     """Apply a trace file: {"note", "remove": [ids], "groups": [...], "buildings": [{"site_entry", "spec", "note"}],
     "site_layers": {"roads"|"pools"|"water"|"landscape"|"trees": [items]}}.
@@ -259,7 +295,13 @@ def viewer_data(p):
             "metres_per_unit": cal.get("metres_per_unit") if cal.get("status") == "calibrated" else None,
             "groups": site.get("groups", []), "buildings": out, "version": version(p),
             "cameras": [{k: c[k] for k in CAMERA_FIELDS if k in c} for c in cams],
-            "ortho": R.load(p, "ortho.json")}
+            "ortho": R.load(p, "ortho.json"), "architecture": _architecture(p)}
+
+
+def _architecture(p):
+    """Reference-detail skins for the viewer (separate from the verified massing; see core/architecture.py)."""
+    from . import architecture
+    return {k: v for k, v in architecture.load(p).items() if v}
 
 
 def editor_data(p):

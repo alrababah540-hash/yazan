@@ -15,6 +15,7 @@ python3 -m studio run <slug> <frames|gallery|reconstruct|detect|build|compare|ex
 python3 -m studio run <slug> review         # review stills + gallery export/review/index.html + export/review_package_<slug>.zip
 python3 -m studio status <slug>
 python3 -m studio geometry <slug> seed|seed-ground|snapshot|history | apply --file T.json | remove --ids X --note why
+python3 -m studio geometry <slug> status --target boundary|<layer>:<id>.<field> --status S --note why
 python3 -m studio calibrate <slug> --scale 1:500 --length-cm 240 [--units-length U] | --clear
 python3 -m studio serve                   # dashboard + viewer: http://127.0.0.1:8765/  (viewer: /viewer/?project=<slug>)
 node studio/tests/viewer_nav.cjs <viewer url> [shots dir]   # browser navigation check, desktop + phone
@@ -22,7 +23,7 @@ python3 -m unittest studio.tests.test_studio          # fast tests; STUDIO_E2E=1
 bash tools/setup_all.sh                   # fresh machine: bpy, gltf tools, skills/plugins, studio deps
 ```
 
-Further docs: `docs/studio/ARCHITECTURE.md` (design), `docs/studio/RECONSTRUCTION.md` (model units, calibration, editor), `docs/studio/VIEWER.md` (interactive viewer, live link, compare, static bundle), `docs/studio/REVIEW.md` (review package), `docs/studio/STATUS.md` (what works vs prototype), `docs/studio/SKILL_ROUTING.md` (which skill to load for which stage).
+Further docs: `docs/studio/ARCHITECTURE.md` (design), `docs/studio/RECONSTRUCTION.md` (model units, calibration, editor), `docs/studio/VIEWER.md` (interactive viewer, live link, compare, static bundle), `docs/studio/REVIEW.md` (review package), `docs/studio/STATUS.md` (what works vs prototype), `docs/studio/ARCHITECTURE.md` §9 (architecture layer: reference facade skins in `architecture/*.json`, never in `site.glb`), `docs/studio/SKILL_ROUTING.md` (which skill to load for which stage).
 
 ## Rules (from the user; they apply to every project)
 

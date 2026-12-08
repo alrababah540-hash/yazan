@@ -1,0 +1,64 @@
+{
+ "building": "W04",
+ "units": "model_units",
+ "identity": {
+  "value": "Sunstone (IMKAN)",
+  "status": "conceptual",
+  "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3",
+  "note": "identification confirmed by the user 2026-12-08 (name in site.json is confirmed); appearance from brochure renders"
+ },
+ "skins": [
+  {
+   "id": "bands",
+   "element": "bands",
+   "class": "reference",
+   "masses": [
+    "*"
+   ],
+   "params": {
+    "pitch": {
+     "value": 4.39,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "storeys counted on brochure p7 by vertical autocorrelation of the band rhythm (waterline to roof): 32.1 → pitch = modelled top 141 u / 32.1"
+    },
+    "depth": {
+     "value": 1.5,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3",
+     "note": "balcony/band projection judged on the reference image (model units)"
+    },
+    "thickness": {
+     "value": 0.6,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3",
+     "note": "band thickness judged on the reference"
+    },
+    "color": {
+     "value": "#f1efe9",
+     "status": "conceptual",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3",
+     "note": "band colour as rendered/modelled; real finish not specified"
+    },
+    "glazing_color": {
+     "value": "#4b5563",
+     "status": "conceptual",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3",
+     "note": "glazing tone as rendered; real glass not specified"
+    }
+   },
+   "appearance": {
+    "value": "continuous curved white balcony bands with a wave rhythm over dark glazing; two slabs joined at the top; bronze podium (p3, p12)",
+    "status": "conceptual",
+    "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3, brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7, model_photos/model_photo_2000.jpg, brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p12"
+   },
+   "sources": [
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3",
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+    "model_photos/model_photo_2000.jpg",
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p12"
+   ]
+  }
+ ],
+ "note": "the twin slabs joined by a bridge at the top are massing (not in this layer; proposed separately)"
+}

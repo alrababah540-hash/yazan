@@ -1,0 +1,117 @@
+{
+ "building": "P06",
+ "units": "model_units",
+ "identity": {
+  "value": "Pixel (MVRDV), one of its 7 towers",
+  "status": "estimated",
+  "source": "references/imkan_makers_district_pixel_aerial.jpg",
+  "note": "7 traced towers = Pixel cluster (brochure p9 zone label; IMKAN and MVRDV: 7 towers around a central plaza)"
+ },
+ "skins": [
+  {
+   "id": "outer_grid",
+   "element": "grid",
+   "class": "reference",
+   "masses": [
+    "*"
+   ],
+   "params": {
+    "row_pitch": {
+     "value": 4.0,
+     "status": "estimated",
+     "source": "references/archdaily_pixel_jwallis_13.jpg",
+     "note": "≈26 storeys counted on the tallest tower (photo 13, 24 window rows above the podium + 2); P02 top 104 u / 26; same storey height assumed for all 7 towers"
+    },
+    "col_pitch": {
+     "value": 4.0,
+     "status": "estimated",
+     "source": "references/archdaily_pixel_jwallis_07.jpg",
+     "note": "square window bays: bay width ≈ storey height on photo 7"
+    },
+    "frame_color": {
+     "value": "#cab6a9",
+     "status": "estimated",
+     "source": "references/archdaily_pixel_jwallis_07.jpg",
+     "note": "median of the lit concrete panels on photos 7 and 33 (lighting shifts it)"
+    },
+    "window_color": {
+     "value": "#1d2023",
+     "status": "estimated",
+     "source": "references/archdaily_pixel_jwallis_07.jpg",
+     "note": "median of the window openings on photo 7"
+    },
+    "window_ratio": {
+     "value": 0.55,
+     "status": "estimated",
+     "source": "references/archdaily_pixel_jwallis_07.jpg",
+     "note": "window width / bay width on photo 7"
+    }
+   },
+   "appearance": {
+    "value": "imprinted concrete panels (artist Nicole Martens) with a regular grid of square punched windows",
+    "status": "estimated",
+    "source": "references/archdaily_pixel_jwallis_07.jpg, references/archdaily_pixel_jwallis_13.jpg"
+   },
+   "sources": [
+    "references/archdaily_pixel_jwallis_07.jpg",
+    "references/archdaily_pixel_jwallis_13.jpg",
+    "references/archdaily_pixel_jwallis_18.jpg"
+   ],
+   "note": "outer facade of every face; the stepped 'pixel' boxes on the plaza side are massing that is not modelled yet"
+  },
+  {
+   "id": "plaza_tiles",
+   "element": "tiles",
+   "class": "estimated",
+   "masses": [
+    "*"
+   ],
+   "faces": {
+    "toward": [
+     -35.0,
+     -6.0
+    ],
+    "z_to": 40
+   },
+   "params": {
+    "row_pitch": {
+     "value": 2.0,
+     "status": "estimated",
+     "source": "references/archdaily_pixel_jwallis_33.jpg",
+     "note": "tile course ≈ half a storey on photo 33"
+    },
+    "col_pitch": {
+     "value": 2.0,
+     "status": "estimated",
+     "source": "references/archdaily_pixel_jwallis_33.jpg",
+     "note": "tile width ≈ half a bay"
+    },
+    "palette": {
+     "value": [
+      "#dac5b3",
+      "#d6a884",
+      "#a3b0b1",
+      "#a1a9a2",
+      "#c9b8c4",
+      "#8397a7"
+     ],
+     "status": "estimated",
+     "source": "references/archdaily_pixel_jwallis_33.jpg",
+     "note": "k-means of the tile screens on photo 33; the architect describes 14 pastel colours, so this is a subset"
+    },
+    "seed": 42
+   },
+   "appearance": {
+    "value": "shade screens of pastel ceramic tiles in a chequer with glazing on the plaza-facing faces",
+    "status": "estimated",
+    "source": "references/archdaily_pixel_jwallis_33.jpg, references/archdaily_pixel_jwallis_37.jpg"
+   },
+   "sources": [
+    "references/archdaily_pixel_jwallis_33.jpg",
+    "references/archdaily_pixel_jwallis_37.jpg",
+    "references/archdaily_pixel_jwallis_20.jpg"
+   ],
+   "note": "faces whose outward normal points at the plaza centre, up to 40 u (lower third, where the photos show the screens); exact extent per tower not traced"
+  }
+ ]
+}

@@ -121,3 +121,14 @@ The viewer is plain ES modules plus three.js 0.170, using the same `node_modules
 - **Developers, cities and types:** developer, city, country, type and outputs are config fields. Nothing in the code is specific to Abu Dhabi or to Aldar.
 - **New building types:** a new building type means extending `building.schema.json` and `build_building.py`. For example, villas would need pitched roofs, and towers stepped massing. The provenance stamping rule stays the same.
 - **Heavier work:** a heavy stage can move to another machine (Unreal, GPU Cycles, a GPU SfM). It has the same interface, and its `available()` checks for the tool.
+
+## 9. Architecture layer (reference detail, Phase 5)
+
+Facade detail is a separate layer that dresses the verified massing and never changes it.
+
+- **Files:** `projects/<slug>/architecture/<building>.json`, schema `studio/schema/architecture.schema.json`, rules in `studio/core/architecture.py`.
+- **Skins:** each file holds skins: `grid` (window grid), `tiles` (coloured tile screens, optionally only on faces toward a point and within a height range) or `bands` (floor slabs/balcony edges over a glazing shell). Each skin names the masses it follows; the viewer computes the cross-section at any height with the same twist/taper rules as the massing.
+- **Classes:** `reference` (supported by project references) or `estimated` (estimated from references). There is no AI class: AI enhancement stays in labelled presentation outputs.
+- **Statuses:** every fact in a skin is `estimated` (for example as-built photos, counts read off references) or `conceptual` (renders and sales-model detail). Each one cites a manifest source. `studio check` refuses `confirmed`/`measured`, missing or unknown sources, and unknown masses.
+- **Output:** viewer option *Reference detail*; review section I with a table in the accuracy report; `export/site_detail.glb` (separate). `export/site.glb` never contains skins.
+- **External references:** they go to `sources/references/` with a note giving the URL, the credit and "reference only, internal use". `sources/` is git-ignored and is never put in the review ZIP.

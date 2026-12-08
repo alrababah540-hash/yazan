@@ -1,0 +1,63 @@
+{
+ "building": "S02",
+ "units": "model_units",
+ "skins": [
+  {
+   "id": "bands",
+   "element": "bands",
+   "class": "reference",
+   "masses": [
+    "T"
+   ],
+   "params": {
+    "pitch": {
+     "value": 4.26,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "storeys counted on brochure p7 by vertical autocorrelation of the band rhythm (waterline to roof): 52.8 → pitch = modelled top 225 u / 52.8"
+    },
+    "depth": {
+     "value": 1.0,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "balcony/band projection judged on the reference image (model units)"
+    },
+    "thickness": {
+     "value": 0.45,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "band thickness judged on the reference"
+    },
+    "color": {
+     "value": "#efeae2",
+     "status": "conceptual",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "band colour as rendered/modelled; real finish not specified"
+    },
+    "glazing_color": {
+     "value": "#3b3f46",
+     "status": "conceptual",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "glazing tone as rendered; real glass not specified"
+    },
+    "start": {
+     "value": 0,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "first band above the mass base"
+    }
+   },
+   "appearance": {
+    "value": "thin continuous horizontal balcony fins following the twist, dark glazing between",
+    "status": "conceptual",
+    "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7, brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p56, model_photos/model_photo_2008.jpg, model_photos/model_photo_2010.jpg"
+   },
+   "sources": [
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p56",
+    "model_photos/model_photo_2008.jpg",
+    "model_photos/model_photo_2010.jpg"
+   ]
+  }
+ ]
+}

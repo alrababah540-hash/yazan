@@ -1,0 +1,104 @@
+{
+ "building": "W01",
+ "units": "model_units",
+ "skins": [
+  {
+   "id": "tower_grid",
+   "element": "grid",
+   "class": "reference",
+   "masses": [
+    "T"
+   ],
+   "params": {
+    "row_pitch": {
+     "value": 4.33,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "storeys counted on brochure p7 by vertical autocorrelation of the band rhythm (waterline to roof): 39.5 → pitch = modelled top 171 u / 39.5"
+    },
+    "col_pitch": {
+     "value": 3.0,
+     "status": "estimated",
+     "source": "model_photos/model_photo_1999.jpg",
+     "note": "narrow vertical bays between fins on the sales model"
+    },
+    "frame_color": {
+     "value": "#d9d9d6",
+     "status": "conceptual",
+     "source": "model_photos/model_photo_1999.jpg",
+     "note": "white fins/frames of the sales model"
+    },
+    "window_color": {
+     "value": "#2b3440",
+     "status": "conceptual",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "dark glazing as rendered on p7/p56"
+    },
+    "window_ratio": {
+     "value": 0.6,
+     "status": "estimated",
+     "source": "model_photos/model_photo_1999.jpg"
+    }
+   },
+   "appearance": {
+    "value": "rectangular grid of glazing between vertical fins; IMKAN crown on one tower (p7)",
+    "status": "conceptual",
+    "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7, model_photos/model_photo_1999.jpg, brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p56"
+   },
+   "sources": [
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+    "model_photos/model_photo_1999.jpg",
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p56"
+   ]
+  },
+  {
+   "id": "bands",
+   "element": "bands",
+   "class": "reference",
+   "masses": [
+    "P"
+   ],
+   "params": {
+    "pitch": {
+     "value": 4.33,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "storeys counted on brochure p7 by vertical autocorrelation of the band rhythm (waterline to roof): 39.5 → pitch = modelled top 171 u / 39.5"
+    },
+    "depth": {
+     "value": 0.4,
+     "status": "estimated",
+     "source": "model_photos/model_photo_1999.jpg",
+     "note": "balcony/band projection judged on the reference image (model units)"
+    },
+    "thickness": {
+     "value": 0.5,
+     "status": "estimated",
+     "source": "model_photos/model_photo_1999.jpg",
+     "note": "band thickness judged on the reference"
+    },
+    "color": {
+     "value": "#e9e6df",
+     "status": "conceptual",
+     "source": "model_photos/model_photo_1999.jpg",
+     "note": "band colour as rendered/modelled; real finish not specified"
+    },
+    "glazing_color": {
+     "value": "#38404a",
+     "status": "conceptual",
+     "source": "model_photos/model_photo_1999.jpg",
+     "note": "glazing tone as rendered; real glass not specified"
+    }
+   },
+   "appearance": {
+    "value": "podium with continuous horizontal stripes",
+    "status": "conceptual",
+    "source": "model_photos/model_photo_1999.jpg, brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7"
+   },
+   "sources": [
+    "model_photos/model_photo_1999.jpg",
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7"
+   ]
+  }
+ ]
+}

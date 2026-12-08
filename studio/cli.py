@@ -12,6 +12,7 @@
   python3 -m studio geometry <project> seed|seed-ground|snapshot|history [--ids D01,D02]
   python3 -m studio geometry <project> apply --file trace.json | remove --ids B03 --note why
   python3 -m studio geometry <project> checkpoint --name N --note why | checkpoints
+  python3 -m studio geometry <project> status --target boundary|<layer>:<id>.<field> --status S --note why
   python3 -m studio serve [--port 8765]              # dashboard + viewer at http://127.0.0.1:8765/
 """
 import argparse
@@ -60,8 +61,10 @@ def main(argv=None):
     c.add_argument("--clear", action="store_true")
     g = sub.add_parser("geometry")
     g.add_argument("project")
-    g.add_argument("action", choices=["seed", "seed-ground", "snapshot", "history", "apply", "remove", "checkpoint", "checkpoints"])
+    g.add_argument("action", choices=["seed", "seed-ground", "snapshot", "history", "apply", "remove", "checkpoint", "checkpoints", "status"])
     g.add_argument("--ids", default="")
+    g.add_argument("--target", default="")
+    g.add_argument("--status", default="")
     g.add_argument("--file")
     g.add_argument("--note", default="")
     g.add_argument("--name", default="")
@@ -136,6 +139,8 @@ def main(argv=None):
             _print(geometry.checkpoint(p, a.name, a.note))
         elif a.action == "checkpoints":
             _print(geometry.checkpoints(p))
+        elif a.action == "status":
+            _print(geometry.set_site_status(p, a.target, a.status, a.note, who="cli"))
         else:
             for r in geometry.history(p):
                 print(f"{r['t']}  {r['who']:<10} {r['action']:<6} {r['building']:<8} {r['note']}")

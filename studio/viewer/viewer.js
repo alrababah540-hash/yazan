@@ -19,6 +19,7 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 import { fv, toMasses, worldMasses, rings } from '../web/massing.js';
 import { FirstPerson } from './nav.js';
 import { poseCamera, rankCameras, siteToThree } from './footage.js';
+import { buildSkins } from './skins.js';
 
 const Q = new URLSearchParams(location.search);
 const ST = window.STUDIO_STATIC || null;
@@ -69,6 +70,8 @@ let DATA = null;                       // viewer-data (facts, masses, cameras, o
 const BY = new Map();                  // id -> DATA building
 let site = null, bounds = null, size = 100, center = new THREE.Vector3();
 let mode = 'orbit', display = 'massing', labelsOn = true, selected = null, savedFog = null;
+let detailOn = false;                     // architecture layer (reference detail): separate ARCH_* objects, never pickable
+const archB = new Map();
 let UNITS = 'm', UNCAL = false, SC = 1;     // SC: data units -> GLB units (metres per u once a model-unit project is calibrated)
 let cfg = { eye_height_m: 1.6, walk_speed_mps: 1.4, run_multiplier: 3, start: null,
             cinematic: { seconds: 8, fps: 30, width: 1280, height: 720, orbit_turns: 0.35 } };
@@ -322,12 +325,34 @@ function syncBuildings() {
     buildings.set(id, root);
   }
   for (const id of [...buildings.keys()]) if (!ids.has(id)) buildings.delete(id);
+  syncDetail();
   refreshPickables(); applyMaterials(); placeLabels(); renderList(); updateLiveBadge();
   if (selected && buildings.has(selected)) showInfo(selected); else if (selected) selectBuilding(null);
 }
+// ---------------------------------------------------------------- architecture layer (reference detail)
+function syncDetail() {
+  for (const r of archB.values()) { scene.remove(r); r.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); }
+  archB.clear();
+  const A = DATA?.architecture || {};
+  if (!detailOn) return;
+  for (const [id, arch] of Object.entries(A)) {
+    const b = BY.get(id); if (!b) continue;
+    const d = drafts.get(id), root = buildSkins(arch, d ? d.entry : b.entry, d ? d.spec : b.spec, SC);
+    scene.add(root); archB.set(id, root);
+  }
+  showDetailVisibility();
+}
+function showDetailVisibility() {
+  for (const [id, r] of archB) r.visible = detailOn && display === 'massing' && (buildings.get(id)?.visible ?? true);
+}
+function setDetail(on) {
+  detailOn = !!on; const c = $('optDetail'); if (c) c.checked = detailOn;
+  const n = $('detailNote'); if (n) n.hidden = !detailOn;
+  syncDetail();
+}
 function refreshPickables() {
   pickables = [];
-  scene.traverse((o) => { if (o.isMesh && o !== orthoMesh && visibleDeep(o)) pickables.push(o); });
+  scene.traverse((o) => { if (o.isMesh && o !== orthoMesh && !o.userData.architecture_layer && visibleDeep(o)) pickables.push(o); });
 }
 function updateLiveBadge() {
   const el = $('live');
@@ -368,7 +393,7 @@ function setDisplay(d, { moveCamera = true } = {}) {
   display = d;
   document.querySelectorAll('[data-display]').forEach((b) => b.classList.toggle('on', b.dataset.display === d));
   if (d === 'masterplan') { setOrtho(true); setLabels(true); if (moveCamera && !CMP.on) setView('top'); }
-  applyMaterials(); renderLegend();
+  applyMaterials(); renderLegend(); showDetailVisibility();
 }
 function renderLegend() {
   const L = $('legend');
@@ -676,6 +701,7 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
 document.querySelectorAll('[data-display]').forEach((b) => b.addEventListener('click', () => setDisplay(b.dataset.display)));
 document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { if (!b.disabled) showTab(b.dataset.tab); $('side').classList.remove('collapsed'); }));
 $('optLabels').onchange = (e) => setLabels(e.target.checked);
+if ($('optDetail')) $('optDetail').onchange = (e) => setDetail(e.target.checked);
 $('optOrtho').onchange = (e) => { setOrtho(e.target.checked); };
 $('optShadows').onchange = (e) => { renderer.shadowMap.enabled = e.target.checked; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); };
 $('bfilter').oninput = renderList;
@@ -764,6 +790,8 @@ async function main() {
   if (Q.get('shade') === 'provenance') setDisplay('provenance');
   if (Q.get('display')) setDisplay(Q.get('display'));
   if (Q.get('select')) selectBuilding(Q.get('select'), true);
+  if (Q.get('detail') === '1') setDetail(true);
+  if ($('optDetail')) $('optDetail').closest('label').hidden = !Object.keys(DATA?.architecture || {}).length;
   if (!ST && SLUG && !CAPTURE) setInterval(poll, 2500);
   chan?.postMessage({ type: 'hello' });
   const counts = {};
@@ -787,6 +815,7 @@ async function main() {
       setDisplay(o.display || 'massing', { moveCamera: false });
       await setOrtho(!!o.ortho || o.display === 'masterplan');
       for (const [id, r] of buildings) r.visible = !o.isolate || (o.ids || []).includes(id);   // isolate: only the framed buildings
+      if (!!o.detail !== detailOn) setDetail(!!o.detail); else showDetailVisibility();
       setLabels(!!o.labels);
       const box = new THREE.Box3();
       for (const id of o.ids || []) if (buildings.has(id)) box.expandByObject(buildings.get(id));
@@ -812,6 +841,20 @@ async function main() {
       return { camera: camera.position.toArray(), target: c.toArray() };
     },
     render() { renderer.render(scene, camera); if (labelsOn) labelRenderer.render(scene, camera); },
+    setDetail, detail: () => ({ on: detailOn, buildings: [...archB.keys()], meshes: [...archB.values()].reduce((a, r) => a + r.children.length, 0) }),
+    // separate export of the architecture layer (never merged into site.glb): binary glTF as base64
+    async exportDetail() {
+      const was = detailOn; if (!was) setDetail(true);
+      const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+      const grp = new THREE.Group(); grp.name = 'ARCHITECTURE_LAYER';
+      grp.userData = { note: 'Reference detail (estimated/conceptual skins). Not verified geometry; see architecture/*.json', units: DATA?.units };
+      for (const r of archB.values()) grp.add(r.clone());
+      const ids = [...archB.keys()];
+      const buf = await new GLTFExporter().parseAsync(grp, { binary: true, onlyVisible: false });
+      if (!was) setDetail(false);
+      let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+      return { bytes: u8.length, base64: btoa(bin), buildings: ids };
+    },
     buildings: () => [...buildings.keys()], selectBuilding, setLabels, units: () => UNITS, setMode, setView, setDisplay,
     setShade: (s) => setDisplay(s === 'provenance' ? 'provenance' : 'massing', { moveCamera: false }),
     state: () => ({ mode, display, selected, labels: labelsOn, comparing: CMP.on, frame: CMP.on ? CMP.list[CMP.i]?.name : null,

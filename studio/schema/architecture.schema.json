@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "architecture.schema.json",
+ "title": "Architecture layer (reference detail) for one building",
+ "description": "Facade skins that dress a building's verified massing. Never geometry authority: skins only follow the masses of buildings/<id>.json. Every fact is estimated or conceptual and cites a manifest source. AI-generated enhancement is not allowed in this layer.",
+ "type": "object",
+ "required": ["building", "units", "skins"],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {"type": "string"},
+  "building": {"type": "string"},
+  "units": {"enum": ["m", "model_units"]},
+  "identity": {"type": "object", "description": "optional project/building identity used for the references (a fact)"},
+  "note": {"type": "string"},
+  "skins": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "element", "class", "masses", "params", "sources"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+     "element": {"enum": ["grid", "tiles", "bands"]},
+     "class": {"enum": ["reference", "estimated"], "description": "reference = supported by project references; estimated = estimated from references. AI enhancement never goes here."},
+     "masses": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "mass ids of the building spec, or [\"*\"] for all"},
+     "faces": {"type": "object", "additionalProperties": false, "properties": {
+       "toward": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "site-frame point; only faces whose outward normal points toward it"},
+       "away": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+       "z_from": {"type": "number"}, "z_to": {"type": "number"}}},
+     "params": {"type": "object"},
+     "appearance": {"type": "object", "description": "a fact: what the references show, in words"},
+     "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+     "note": {"type": "string"}
+    }
+   }
+  }
+ }
+}

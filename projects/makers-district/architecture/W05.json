@@ -1,0 +1,63 @@
+{
+ "building": "W05",
+ "units": "model_units",
+ "identity": {
+  "value": "The Artery (IMKAN), candidate",
+  "status": "estimated",
+  "source": "references/imkan_the_artery_hero.jpg",
+  "note": "official IMKAN render shows a stacked-block tower with lilac soffits beside Pixel and a banded slab tower; matches W05's stacked blocks with coloured bands (model photos 2000/2001). Needs the user's confirmation"
+ },
+ "skins": [
+  {
+   "id": "bands",
+   "element": "bands",
+   "class": "reference",
+   "masses": [
+    "*"
+   ],
+   "params": {
+    "pitch": {
+     "value": 4.7,
+     "status": "estimated",
+     "source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+     "note": "storeys counted on brochure p7 by vertical autocorrelation of the band rhythm (waterline to roof): 30.2 → pitch = modelled top 142 u / 30.2"
+    },
+    "depth": {
+     "value": 1.6,
+     "status": "estimated",
+     "source": "references/imkan_the_artery_hero.jpg",
+     "note": "balcony/band projection judged on the reference image (model units)"
+    },
+    "thickness": {
+     "value": 0.6,
+     "status": "estimated",
+     "source": "references/imkan_the_artery_hero.jpg",
+     "note": "band thickness judged on the reference"
+    },
+    "color": {
+     "value": "#f3f1ee",
+     "status": "conceptual",
+     "source": "references/imkan_the_artery_hero.jpg",
+     "note": "band colour as rendered/modelled; real finish not specified"
+    },
+    "glazing_color": {
+     "value": "#7fa3c4",
+     "status": "conceptual",
+     "source": "references/imkan_the_artery_hero.jpg",
+     "note": "glazing tone as rendered; real glass not specified"
+    }
+   },
+   "appearance": {
+    "value": "stacked offset blocks of curved white balcony slabs over light-blue glazing, lilac soffits (official render)",
+    "status": "conceptual",
+    "source": "references/imkan_the_artery_hero.jpg, brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7, model_photos/model_photo_2001.jpg"
+   },
+   "sources": [
+    "references/imkan_the_artery_hero.jpg",
+    "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p7",
+    "model_photos/model_photo_2001.jpg"
+   ]
+  }
+ ],
+ "note": "pitch from p7 has a weak rhythm (autocorrelation 0.21): low confidence; the offset blocks themselves are massing and not modelled"
+}

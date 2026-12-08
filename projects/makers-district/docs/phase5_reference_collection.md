@@ -1,5 +1,10 @@
 # Phase 5: architectural reference collection (proposal, nothing applied)
 
+> **Update 2026-12-08 (after approval):** network access to the reference sites was enabled and 19 references were
+> registered in `sources/references/` (section R4). The pages for R2.1, R2.2, R2.3, R2.4, R2.6 and the IMKAN project pages
+> were opened. Archello still refuses automated access (403) and MVRDV's pages need JavaScript, so R2.3 (ArchDaily)
+> is used for MVRDV's material instead. The approved items applied so far are listed in `phase5_architectural_plan.md` §0.
+
 Status: **proposal for review**, 2026-12-08. Nothing in this file has been applied to the geometry. Every building and
 site element stays `estimated`. W04 is still only a *candidate* for Sunstone. No Higgsfield credits were used.
 
@@ -76,3 +81,34 @@ Search found **no** official reference for the southern-point towers (S01–S06)
 2. **IMKAN's Makers District masterplan or plot plan** (plot ids V01, V02, V03…) to tie names to plots.
 3. **Developer elevations or renders of the southern-point towers and W05**, if IMKAN has released them.
 4. **Close photos of the sales model** (straight-on elevations per building) for the banding and stacking rhythm.
+
+## R4. Registered references (approved 2026-12-08)
+
+Each file was ingested with `Sources.ingest` (read-only, sha256 in `sources/manifest.json`). Its note carries the URL, the
+credit and "reference only, internal use, not for redistribution". `sources/` is git-ignored and is never in the review ZIP.
+
+| file in `sources/references/` | what it is | credit | level | used for |
+|---|---|---|---|---|
+| `archdaily_pixel_diagrams_1.jpg`, `_2_2.jpg` | MVRDV massing and plaza diagrams | © MVRDV via ArchDaily | B | stepped plaza boxes (massing, not applied) |
+| `archdaily_pixel_jwallis_07.jpg` | outer facade close-up: imprinted concrete panels, square window grid | photo Jon Wallis via ArchDaily | **A** | grid pitch, frame/window colours |
+| `archdaily_pixel_jwallis_13.jpg` | one tower, full height | Jon Wallis | **A** | storey count ≈ 26 (24 window rows above the podium) |
+| `archdaily_pixel_jwallis_09, 14, 18, 21, 26, 35.jpg` | towers from the water, road and at night | Jon Wallis | **A** | overall character, cross-check |
+| `archdaily_pixel_jwallis_10, 20, 33, 37.jpg` | plaza side: stepped boxes, pastel tile screens | Jon Wallis | **A** | tile palette (k-means), screen extent |
+| `imkan_the_artery_hero.jpg`, `_image8.jpg`, `_card.jpg` | official IMKAN renders of **The Artery** (2026) | © IMKAN | C (render) | W05 candidate identity, band/glazing colours |
+| `imkan_the_artery_promenade.jpg` | official render of the beach and promenade | © IMKAN | C | context |
+| `imkan_makers_district_pixel_aerial.jpg` | official aerial render of Pixel | © IMKAN | C | Pixel identity of P01–P07 |
+
+### Facts read off the opened pages
+
+- **ArchDaily (R2.3):** Architects MVRDV; area 85,000 m²; year 2024; photographs Jon Wallis; masterplan RNL; infrastructure
+  Parsons; landscape and public realm BIG (landscape architect Verdaus); façade artist Nicole Martens; client IMKAN;
+  engineering and project management Ramboll Middle East. "Shading screens of tiles in 14 subtle pastel colors."
+- **Dezeen (R2.4):** "The tallest reaches 92 metres in height"; 525 apartments; "imprinted concrete panels line the outer walls".
+- **IMKAN project pages:** the Makers District projects are **Sunstone, The Artery, Marsa View (Residences), Pixel**, plus Makers
+  Beach (300 m of coastline) and Padel Courts; "18-hectare masterplan"; Pixel = 7 mixed-use residential towers around a
+  pedestrianised plaza, "SOLD OUT"; MVRDV and BIG named as design partners.
+- **The Artery (IMKAN 2026):** the hero render shows a tower of stacked, offset blocks with curved white balcony slabs and
+  lilac soffits on a podium with a pool deck. Pixel (beige grid) is at the left and a banded slab tower at the right. This matches
+  W05's stacked blocks with coloured lit bands on the sales model (photos 2000, 2001), so **W05 = The Artery is a
+  candidate (estimated), pending your confirmation**. Marsa View showed only an interior/balcony render, so it is not placed.
+

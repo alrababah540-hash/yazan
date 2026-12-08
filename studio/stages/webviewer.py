@@ -23,8 +23,8 @@ from ..core.project import REPO, STUDIO
 TITLE = "Static web viewer bundle (export/web, runs from any static host)"
 REQUIRES = ["export"]
 THREE = REPO / "node_modules" / "three"
-VIEWER_FILES = ["viewer.js", "viewer.css", "nav.js", "footage.js"]
-_IMPORT = re.compile(r"""(?:from|import)\s*['"]([^'"]+)['"]""")
+VIEWER_FILES = ["viewer.js", "viewer.css", "nav.js", "footage.js", "skins.js"]
+_IMPORT = re.compile(r"""(?:from|import)\s*\(?\s*['"]([^'"]+)['"]""")      # static and dynamic imports
 
 
 def available(p):

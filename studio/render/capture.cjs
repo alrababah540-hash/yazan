@@ -2,7 +2,8 @@
 //   node capture.cjs still <viewer-url> <out.png> [shade=material|provenance]
 //   node capture.cjs views <viewer-url> <out.png> top,persp_a,...[,label:top][,prov:persp_a][,sel:<building>]
 //        page screenshots (canvas + HTML labels) -> out_<view>.png
-//   node capture.cjs shots <viewer-url> <outdir> <shots.json>   [{name, ids|box, top|az/el, display, labels, select}] -> outdir/<name>.png
+//   node capture.cjs shots <viewer-url> <outdir> <shots.json>   [{name, ids|box, top|az/el, display, labels, select, detail}] -> outdir/<name>.png
+//   node capture.cjs detailglb <viewer-url> <out.glb>             architecture layer (reference detail) as its own GLB
 //   node capture.cjs video <viewer-url> <out.mp4>          (frames from window.__studio.renderAt(t) piped into ffmpeg)
 // Prints one JSON line with stats. The viewer must be served over http (studio/server.py).
 const { chromium } = require('playwright');
@@ -68,6 +69,10 @@ if (!kind || !url || !out) { console.error('usage: capture.cjs still|video <url>
       process.stderr.write(`PROGRESS ${((i + 1) / list.length).toFixed(3)}\n`);
     }
     console.log(JSON.stringify({ shots, console_errors: logs }));
+  } else if (kind === 'detailglb') {
+    const r = await page.evaluate(() => window.__studio.exportDetail());
+    require('fs').writeFileSync(out, Buffer.from(r.base64, 'base64'));
+    console.log(JSON.stringify({ file: out, bytes: r.bytes, buildings: r.buildings, console_errors: logs }));
   } else if (kind === 'video') {
     const { duration, fps } = await page.evaluate(() => ({ duration: window.__studio.duration, fps: window.__studio.fps }));
     const n = Math.round(duration * fps);

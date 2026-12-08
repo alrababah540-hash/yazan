@@ -386,6 +386,59 @@ class ModelUnits(unittest.TestCase):
         self.assertEqual(geometry.checkpoints(self.p)[0]["bad"], ["site.json"])
         self.assertGreater(r["files"], 2)
 
+    def test_set_site_status(self):
+        from studio.core import geometry
+        est = lambda v: {"value": v, "status": "estimated", "note": "test"}
+        geometry.save_site_layers(self.p, {"water": [{"id": "W9", "outline": est([[0, 0], [5, 0], [5, 5]])}]}, "seed", "test")
+        with self.assertRaises(ValueError):                                   # a note is required
+            geometry.set_site_status(self.p, "water:W9.outline", "conceptual", "")
+        with self.assertRaises(ValueError):                                   # measured still needs a source
+            geometry.set_site_status(self.p, "water:W9.outline", "measured", "why")
+        with self.assertRaises(ValueError):
+            geometry.set_site_status(self.p, "water:NOPE.outline", "estimated", "why")
+        r = geometry.set_site_status(self.p, "water:W9.outline", "conceptual", "downgrade after review")
+        self.assertEqual((r["from"], r["to"]), ("estimated", "conceptual"))
+        site = json.loads(self.p.path("site.json").read_text())
+        it = next(x for x in site["water"] if x["id"] == "W9")
+        self.assertEqual(it["outline"]["status"], "conceptual")
+        self.assertEqual(it["outline"]["value"], [[0, 0], [5, 0], [5, 5]])    # value untouched
+        self.assertEqual(geometry.history(self.p, "site:water")[-1]["action"], "status")
+
+    def test_architecture_layer(self):
+        from studio.core import architecture, geometry
+        e, sp = self.spec("A01")
+        geometry.save_building(self.p, "A01", e, sp, "seed", who="test")
+        self.p.path("sources", "references").mkdir(parents=True, exist_ok=True)
+        ref = Path(tempfile.mkdtemp()) / "ref_a01.jpg"; ref.write_bytes(b"\xff\xd8test")
+        Sources(self.p).ingest(ref, "references", name="ref_a01.jpg")
+        src = "references/ref_a01.jpg"
+        F = lambda v, st="estimated", s=src: {"value": v, "status": st, "source": s}
+        doc = {"building": "A01", "units": "model_units", "skins": [
+            {"id": "b", "element": "bands", "class": "reference", "masses": ["tower"], "sources": [src],
+             "params": {"pitch": F(4.0), "depth": F(1.0), "thickness": F(0.5), "color": F("#ffffff", "conceptual")}}]}
+        self.p.path("architecture").mkdir(exist_ok=True)
+        f = self.p.path("architecture", "A01.json")
+        def probs(d):
+            f.write_text(json.dumps(d)); return architecture.validate(self.p)
+        self.assertEqual(probs(doc), [])
+        bad = json.loads(json.dumps(doc)); bad["skins"][0]["params"]["pitch"]["status"] = "confirmed"
+        self.assertTrue(any("not allowed" in x for x in probs(bad)))          # never confirmed/measured
+        bad = json.loads(json.dumps(doc)); bad["skins"][0]["params"]["pitch"].pop("source")
+        self.assertTrue(any("needs a source" in x for x in probs(bad)))
+        bad = json.loads(json.dumps(doc)); bad["skins"][0]["class"] = "ai_generated"
+        self.assertTrue(probs(bad))                                           # no AI class in the project model
+        bad = json.loads(json.dumps(doc)); bad["skins"][0]["masses"] = ["nope"]
+        self.assertTrue(any("not in" in x for x in probs(bad)))
+        bad = json.loads(json.dumps(doc)); bad["skins"][0]["sources"] = ["references/missing.jpg"]
+        self.assertTrue(any("manifest" in x for x in probs(bad)))
+        bad = json.loads(json.dumps(doc)); del bad["skins"][0]["params"]["depth"]
+        self.assertTrue(any("params.depth" in x for x in probs(bad)))
+        probs(doc)
+        sm = architecture.summary(self.p)
+        self.assertEqual((sm["skins"], sm["by_class"]["reference"]), (1, 1))
+        self.assertIn("A01", geometry.viewer_data(self.p)["architecture"])
+        f.unlink()
+
     def test_projection_round_trip(self):
         import numpy as np
         from studio.core import reconstruction as R

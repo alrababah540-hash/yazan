@@ -1,0 +1,9 @@
+{
+  "name": "recon-gltf-tools",
+  "private": true,
+  "description": "GLB post-processing (Draco / meshopt / WebP) and validation for the reconstruction pipeline. Separate from the film's package.json.",
+  "dependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

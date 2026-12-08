@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema/building.schema.json",
+  "id": "TEST-B01",
+  "name": "Pipeline test fixture (not a real building)",
+  "kind": "pipeline_test_fixture",
+  "notes": "Exercises every part of the builder: polygon footprint with a chamfered corner, podium, tower, curtain-wall bays, spandrels, balconies, roof parapet and plant screen. No reference material exists for it, so EVERY value is status 'placeholder'. Do not reuse any of these numbers for a real tower.",
+  "units": "m",
+  "sources": [],
+  "site": {
+    "position": { "value": [0, 0], "status": "placeholder", "source": null, "note": "site-local metres, +X east, +Y north (Blender); becomes +X east, -Z north in three.js" },
+    "rotation_deg": { "value": 0, "status": "placeholder", "source": null },
+    "ground_level": { "value": 0, "status": "placeholder", "source": null }
+  },
+  "podium": {
+    "footprint": { "value": [[-18, -13], [18, -13], [18, 13], [-18, 13]], "status": "placeholder", "source": null, "note": "CCW polygon, metres" },
+    "floors": { "value": 2, "status": "placeholder", "source": null },
+    "floor_height": { "value": 4.5, "status": "placeholder", "source": null },
+    "facade": {
+      "bay_width": { "value": 4.5, "status": "placeholder", "source": null },
+      "spandrel_height": { "value": 0.0, "status": "placeholder", "source": null },
+      "mullion": { "value": [0.12, 0.25], "status": "placeholder", "source": null, "note": "width, depth" },
+      "glass_recess": { "value": 0.2, "status": "placeholder", "source": null }
+    }
+  },
+  "tower": {
+    "footprint": { "value": [[-14, -9], [14, -9], [14, 5], [10, 9], [-14, 9]], "status": "placeholder", "source": null, "note": "CCW polygon, chamfer at NE corner" },
+    "floors": { "value": 18, "status": "placeholder", "source": null },
+    "floor_height": { "value": 3.3, "status": "placeholder", "source": null },
+    "slab_thickness": { "value": 0.3, "status": "placeholder", "source": null },
+    "slab_projection": { "value": 0.15, "status": "placeholder", "source": null },
+    "facade": {
+      "bay_width": { "value": 1.6, "status": "placeholder", "source": null },
+      "spandrel_height": { "value": 0.9, "status": "placeholder", "source": null },
+      "mullion": { "value": [0.08, 0.18], "status": "placeholder", "source": null },
+      "glass_recess": { "value": 0.15, "status": "placeholder", "source": null }
+    },
+    "balconies": {
+      "edges": { "value": [0, 2], "status": "placeholder", "source": null, "note": "indices into tower.footprint edges (edge i = point i -> i+1)" },
+      "floors": { "value": [2, 17], "status": "placeholder", "source": null, "note": "inclusive tower floor range" },
+      "depth": { "value": 1.8, "status": "placeholder", "source": null },
+      "width_ratio": { "value": 0.7, "status": "placeholder", "source": null },
+      "balustrade_height": { "value": 1.1, "status": "placeholder", "source": null }
+    },
+    "roof": {
+      "parapet_height": { "value": 1.2, "status": "placeholder", "source": null },
+      "plant_screen": { "value": [12, 8, 3.5], "status": "placeholder", "source": null, "note": "w, d, h centred on footprint" }
+    }
+  }
+}

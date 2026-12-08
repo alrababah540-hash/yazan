@@ -1,0 +1,47 @@
+{
+  "$id": "building.schema.json",
+  "title": "Building reconstruction spec",
+  "description": "One building of the development. Every dimension is a Fact: a value plus where it came from. The Blender builder (recon/blender/build_building.py) only reads values from here and stamps each generated part with the weakest status of the facts it used, so the GLB and the three.js viewer can always tell confirmed geometry from estimates.",
+  "type": "object",
+  "required": ["id", "units", "sources", "site", "tower"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z0-9-]+$" },
+    "name": { "type": "string" },
+    "kind": { "enum": ["building", "pipeline_test_fixture"] },
+    "units": { "const": "m" },
+    "sources": {
+      "type": "array",
+      "description": "Reference material this spec is based on. Fact.source must be one of these ids.",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "file"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["masterplan", "drawing", "photo", "video", "model_measurement", "brochure", "other"] },
+          "file": { "type": "string", "description": "path under recon/sources/" },
+          "scale": { "type": "string", "description": "e.g. '1:500' for drawings or the physical model" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "site": { "type": "object" },
+    "podium": { "type": "object" },
+    "tower": { "type": "object" }
+  },
+  "$defs": {
+    "Fact": {
+      "type": "object",
+      "required": ["value", "status"],
+      "properties": {
+        "value": {},
+        "status": {
+          "enum": ["confirmed", "measured", "estimated", "placeholder"],
+          "description": "confirmed = read directly off an authoritative drawing/masterplan dimension; measured = measured by us from model photos/video/scaled drawing (record tolerance in note); estimated = inferred (e.g. counted floors x typical storey height, or a facade rhythm seen only partially); placeholder = no reference at all"
+        },
+        "source": { "type": ["string", "null"], "description": "sources[].id, or a list joined with ','" },
+        "tolerance_m": { "type": "number" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

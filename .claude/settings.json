@@ -1,0 +1,35 @@
+{
+  "enabledPlugins": {
+    "threejs-webgl@yazan-local": true,
+    "aframe-webxr@yazan-local": true,
+    "animated-component-libraries@yazan-local": true,
+    "animejs@yazan-local": true,
+    "babylonjs-engine@yazan-local": true,
+    "barba-js@yazan-local": true,
+    "blender-web-pipeline@yazan-local": true,
+    "gsap-scrolltrigger@yazan-local": true,
+    "lightweight-3d-effects@yazan-local": true,
+    "locomotive-scroll@yazan-local": true,
+    "lottie-animations@yazan-local": true,
+    "modern-web-design@yazan-local": true,
+    "motion-framer@yazan-local": true,
+    "pixijs-2d@yazan-local": true,
+    "playcanvas-engine@yazan-local": true,
+    "react-spring-physics@yazan-local": true,
+    "react-three-fiber@yazan-local": true,
+    "rive-interactive@yazan-local": true,
+    "scroll-reveal-libraries@yazan-local": true,
+    "spline-interactive@yazan-local": true,
+    "substance-3d-texturing@yazan-local": true,
+    "unreal-engine-skills-for-claude-code@yazan-local": true,
+    "web3d-integration-patterns@yazan-local": true
+  },
+  "extraKnownMarketplaces": {
+    "yazan-local": {
+      "source": {
+        "source": "directory",
+        "path": "./.claude/plugins"
+      }
+    }
+  }
+}

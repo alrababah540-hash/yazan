@@ -17,3 +17,11 @@ frames_reel2/
 audio/build_reel2/*.wav
 frames_reel3/
 audio/build_reel3/*.wav
+
+# Blender (bpy) venv created by tools/blender/setup.sh
+.venv-blender/
+__pycache__/
+tools/gltf/node_modules/
+.claude/skills/*/tools/node_modules/
+.claude/settings.local.json
+recon/build/

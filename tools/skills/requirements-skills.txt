@@ -1,0 +1,8 @@
+# System-Python deps of the vendored skills (python3 ~/.claude/skills/... CLIs, offline helpers).
+# From colinurbs/claude-modeling-skills requirements.txt, plus fonttools (imported by game-ui, missing upstream).
+numpy
+scipy
+pillow
+opencv-python-headless
+scikit-image
+fonttools

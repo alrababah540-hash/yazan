@@ -19,3 +19,8 @@ One line per question: element · fact · what would settle it · status.
 - Pixel cluster · number of towers (7 traced) and their stepped blocks; the low buildings (mosque etc.) · masterplan or more photos of the cluster from above · estimated
 - Podiums (waterfront, S01, S04) · real extents and heights · masterplan or podium sections · estimated
 - Low-rise elements · pass 3 traced from the orthophoto: 2 beach buildings, 5 pools + canal, lawns, planting, 4 west roads, ring pier, 3 breakwaters, 2 pontoons · masterplan for exact outlines; road network in the middle/south (mosaic too ghosted), Pixel-cluster low buildings, breakwater crest heights · estimated / partial
+- Phase 5 · which references may be used (`phase5_reference_collection.md`) and whether external pages/images may be registered under `sources/references/` · your approval · open
+- Towers W01–W05, S02/S03, S05 · identity from brochure p7 order along the water (candidates only, `renders/phase5_refs/brochure_p07_candidate_ids.jpg`) · developer list of building names / plot plan · estimated
+- Towers W01–W03 · possibly Dewan's plots V02/V03 ("The Loop") per Archello/Dewan · IMKAN plot plan · unproven
+- Pixel · tallest tower 92 m (MVRDV 2024, press figure) as a plausibility check for scale (implies ≈0.88 m/u if P02 is the tallest) · Pixel section drawing or your model scale · not applied
+- Brochure p54 · "Facade exterior materials" lists gym finishes (layout error?) · corrected sheet from the developer · unusable

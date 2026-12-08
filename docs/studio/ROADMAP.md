@@ -124,7 +124,9 @@ Each step is tested before the next one starts. Steps marked *blocked* wait on i
 | | 3.5 new building forms | twisted, stepped and curved masses | blender-asset-qa pass |
 | | 3.6 Makers District massing | build, export and preview of plain masses, status-coloured | QA + validator + viewer smoke test |
 | 4 Viewer | fly mode, mobile touch, labels and info, massing/masterplan/provenance modes, bookmarks | viewer update | Playwright desktop and mobile-emulation tests, frame-time budget |
-| 5 Visuals | photo textures (conceptual where from renders), sun from geo/date; GPU stills later | | |
+| 5 Architectural reference & photoreal | 5.1 reference collection + per-group plan (done for Makers District, awaiting approval) | `projects/<slug>/docs/phase5_reference_collection.md`, `phase5_architectural_plan.md` | each element classed: supported by references / estimated / conceptual AI |
+| | 5.2 architecture layer (*proposed, not built*): `architecture/<id>.json` skins (bands, fins, grids, podium screens) citing sources, separate `ARCH_*` objects and a second export | | `check` rejects confirmed or unsourced skins; verified GLB unchanged |
+| | 5.3 look-dev: PBR, sun from geo/date; GPU stills later | | |
 | 6 Cinematics | camera-path engine; video presets incl. 9:16 reels with captions and branding; opt-in Higgsfield stage | `videos/` | duration, resolution and fps checks; label present on AI footage |
 | 7 Platform | second, empty test project run end to end; combined report; delete/archive | | the-grounds and a new project pass `check` with no Makers District code paths |
 
@@ -138,3 +140,4 @@ Each step is tested before the next one starts. Steps marked *blocked* wait on i
 - **Plan views drop points below the base plane:** these are reflections in glossy water and acrylic.
 - **Higgsfield output is kept outside the geometry pipeline**, with status `conceptual`.
 - **Folder names are not renamed** to the suggested structure; they are mapped in §1.
+- **Phase 5 architecture detail is a separate layer.** Facade skins never alter `buildings/` or `site.json`. Developer renders and sales-model detail carry `conceptual` (the brochure disclaims itself), and so do counts read off renders, with the count noted as estimated. As-built architect photos can support `estimated`. AI enhancement stays in labelled presentation outputs only.

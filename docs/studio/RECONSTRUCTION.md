@@ -98,6 +98,8 @@ python3 -m studio geometry <slug> remove --ids B03 --note "merged into W02"
 
 A trace file is `{"note", "remove": [ids], "groups": [{id, note}], "buildings": [{"site_entry", "spec", "note"}]}`. Every building is validated before anything is written, so a trace with one bad fact changes nothing. Keep the trace file in the project as the record of how the pass was made.
 
+Site-level context (roads, pools, water, landscape, trees) goes in an optional `"site_layers": {"<layer>": [items]}` block: items are added or replaced by `id`, and `{"id": X, "remove": true}` removes one. Layers are validated against the site schema and the provenance rules together with the buildings, and logged per layer as `site:<layer>` (`studio.core.geometry.save_site_layers`). Refinement passes after the first are applied **without** `snapshot`, so the original reconstruction layer stays as delivered.
+
 Tools that help an agent trace (point bands, footprint extents per height band, frame contact sheets with candidate poles) are ordinary scripts over `points.json`, `detected.json` and `cameras.json`; the compare stage is the check: every building must sit on the footage in all of its sheet's views.
 
 Makers District has two passes: `trace_pass1.json` (Phase 3) and `trace_pass2.json` (Phase 4: S05 as stacked blocks and recesses from photo 2009, S06 as a curved slab fitted to its points, smoother twist, corrected notes). Pass 2 is the current "original reconstruction" snapshot.

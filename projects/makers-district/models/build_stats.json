@@ -1,5 +1,11 @@
 {
  "elements": {
+  "pool POOL_LAGOON": "estimated",
+  "pool POOL_N_BEACH": "estimated",
+  "pool POOL_E_BEACH": "estimated",
+  "pool POOL_W01": "estimated",
+  "pool POOL_PIXEL_S": "estimated",
+  "pool CANAL": "estimated",
   "ground": "measured"
  },
  "buildings": {
@@ -145,8 +151,8 @@
    "objects": [
     "SM_S02_T_Mass"
    ],
-   "tris": 132,
-   "top_m": 228.0,
+   "tris": 110,
+   "top_m": 225.0,
    "status_by_object": {
     "SM_S02_T_Mass": "estimated"
    }
@@ -155,7 +161,7 @@
    "objects": [
     "SM_S03_T_Mass"
    ],
-   "tris": 132,
+   "tris": 278,
    "top_m": 168.0,
    "status_by_object": {
     "SM_S03_T_Mass": "estimated"
@@ -181,7 +187,7 @@
     "SM_S05_R3_Mass",
     "SM_S05_B4_Mass"
    ],
-   "tris": 84,
+   "tris": 392,
    "top_m": 182.0,
    "status_by_object": {
     "SM_S05_B1_Mass": "estimated",
@@ -197,17 +203,37 @@
    "objects": [
     "SM_S06_T_Mass"
    ],
-   "tris": 100,
+   "tris": 108,
    "top_m": 138.0,
    "status_by_object": {
     "SM_S06_T_Mass": "estimated"
    }
+  },
+  "L01": {
+   "objects": [
+    "SM_L01_M_Mass"
+   ],
+   "tris": 10,
+   "top_m": 10.0,
+   "status_by_object": {
+    "SM_L01_M_Mass": "estimated"
+   }
+  },
+  "L02": {
+   "objects": [
+    "SM_L02_M_Mass"
+   ],
+   "tris": 10,
+   "top_m": 7.0,
+   "status_by_object": {
+    "SM_L02_M_Mass": "estimated"
+   }
   }
  },
  "ok": true,
- "tris_excl_trees": 855,
- "objects": 30,
+ "tris_excl_trees": 3629,
+ "objects": 66,
  "blend": "models/site.blend",
  "glb": "models/site.raw.glb",
- "glb_bytes": 110480
+ "glb_bytes": 363732
 }

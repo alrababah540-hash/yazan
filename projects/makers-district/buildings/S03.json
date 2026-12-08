@@ -7,10 +7,13 @@
    "D17",
    "D18"
   ],
-  "method": "second twisted tower (lower of the twin towers)",
+  "method": "twisted triangular tower",
   "frames": [
-   "f_00077",
-   "photo 2008"
+   "f_00069",
+   "f_00084",
+   "f_00111",
+   "f_00046",
+   "f_00127"
   ]
  },
  "masses": [
@@ -20,43 +23,39 @@
    "footprint": {
     "value": [
      [
-      -26.0,
-      -23.0
+      -4.4,
+      -28.4
      ],
      [
-      26.0,
-      -23.0
+      -21.1,
+      5.3
      ],
      [
-      26.0,
-      23.0
-     ],
-     [
-      -26.0,
-      23.0
+      25.5,
+      23.1
      ]
     ],
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "SfM points, per-height-band extents (P3-P97)"
+    "note": "triangular plan (rounded corners not modelled): roof corners picked in frame 063_f_00069 and back-projected at z=168; base triangle = roof triangle turned back by the twist"
    },
    "base": {
     "value": 36,
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "top of the mass below"
+    "note": "top of the podium S01"
    },
    "height": {
     "value": 132,
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "top = 97th-99th percentile of the building's SfM point heights"
+    "note": "top 168 u (97th percentile of SfM heights 166)"
    },
    "twist_deg": {
-    "value": 30,
+    "value": 90,
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "twist visible in frames and photos 2007/2008; magnitude and direction are a visual estimate (glass gives too few SfM points to measure it)"
+    "note": "anticlockwise seen from above, base to top. Shaded test renders in frames 077/104/043/120 match +75..+110. Visual estimate"
    }
   }
  ]

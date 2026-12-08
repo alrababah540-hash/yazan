@@ -344,6 +344,27 @@ class ModelUnits(unittest.TestCase):
         self.assertEqual(geometry.history(self.p, "T01")[-1]["action"], "remove")
         self.assertEqual(json.loads(self.p.path("site.json").read_text())["groups"], [{"id": "G"}])
 
+    def test_site_layers_trace(self):
+        from studio.core import geometry
+        est = lambda v: {"value": v, "status": "estimated", "note": "test"}
+        sq = [[0, 0], [10, 0], [10, 10], [0, 10]]
+        bad = {"note": "layers", "site_layers": {"landscape": [{"id": "X1", "kind": "volcano", "outline": est(sq)}]}}
+        with self.assertRaises(ValueError):                                   # schema enforced before writing
+            geometry.apply_trace(self.p, bad, who="test")
+        with self.assertRaises(ValueError):                                   # measured needs a source
+            geometry.apply_trace(self.p, {"site_layers": {"pools": [{"id": "PL", "outline": {"value": sq, "status": "measured"}}]}})
+        tr = {"note": "layers", "site_layers": {"landscape": [{"id": "L1", "kind": "lawn", "outline": est(sq)}, {"id": "L2", "kind": "hardscape", "outline": est(sq)}],
+                                                "roads": [{"id": "R1", "centerline": est([[0, 0], [50, 0]]), "width": est(8)}]}}
+        r = geometry.apply_trace(self.p, tr, who="test")
+        self.assertEqual(r["site_layers"]["landscape"], ["L1", "L2"])
+        geometry.save_site_layers(self.p, {"landscape": [{"id": "L2", "remove": True}, {"id": "L1", "kind": "planting", "outline": est(sq)}]}, "fix", "test")
+        site = json.loads(self.p.path("site.json").read_text())
+        self.assertEqual([(x["id"], x["kind"]) for x in site["landscape"]], [("L1", "planting")])
+        self.assertEqual([x["id"] for x in site["roads"]], ["R1"])
+        log = geometry.history(self.p, "site:landscape")
+        self.assertEqual(len(log), 2)
+        self.assertEqual(len(log[-1]["before"]), 2)                           # removed item kept in the log
+
     def test_projection_round_trip(self):
         import numpy as np
         from studio.core import reconstruction as R

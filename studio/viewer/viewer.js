@@ -184,7 +184,10 @@ function startWalk(at) {
   if (at) { x = at.x; z = at.z; }
   else if (cfg.start && Array.isArray(cfg.start.position)) { [x, z] = [cfg.start.position[0] * SC, -cfg.start.position[1] * SC]; }
   else { x = center.x; z = bounds.max.z - fp.eye * 2; }
-  const g = groundAt(x, z, bounds.max.y + 10);
+  let g = groundAt(x, z, bounds.max.y + 10);
+  if (g === null && !at) {                 // default start off the land (e.g. piers past the site edge): step inwards to ground
+    for (let i = 1; i <= 40 && g === null; i++) { z += (center.z - z) / (41 - i); g = groundAt(x, z, bounds.max.y + 10); }
+  }
   fp.feetY = g ?? 0;
   camera.position.set(x, fp.feetY + fp.eye, z);
   if (at && at.lookFrom) camera.lookAt(new THREE.Vector3(at.x * 2 - at.lookFrom.x, fp.feetY + fp.eye, at.z * 2 - at.lookFrom.z));

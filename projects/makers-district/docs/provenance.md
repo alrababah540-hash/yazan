@@ -7,12 +7,18 @@ Geometry built from `estimated`/`placeholder` facts is tinted amber/purple/red i
 |---|---|
 | confirmed | 0 |
 | measured | 2 |
-| estimated | 122 |
+| estimated | 164 |
 | conceptual | 0 |
 | placeholder | 0 |
 
 | status | element | fact | value | source | note |
 |---|---|---|---|---|---|
+| estimated | building L01 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | ground |
+| estimated | building L01 | `masses[0].footprint` | `[[-11.8, 85.4], [27.3, -81.8], [11.8, -85.4], [-27.3, 81....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | outline traced on the base-plane orthophoto (tolerance ≈3 u); terraces and canopies not modelled |
+| estimated | building L01 | `masses[0].height` | `10` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points over the outline: median 2, 97th percentile 11.6 u (few points; range 7-12) |
+| estimated | building L02 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | ground |
+| estimated | building L02 | `masses[0].footprint` | `[[-19.6, -21.8], [19.6, -21.8], [19.6, 21.9], [-19.6, 21....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | outline traced on the base-plane orthophoto (tolerance ≈3 u); the pool on its deck is not modelled |
+| estimated | building L02 | `masses[0].height` | `7` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points over the outline: 90th-97th percentile 5.6-8.2 u (few points) |
 | estimated | building P01 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
 | estimated | building P01 | `masses[0].footprint` | `[[-20.5, -17.5], [20.5, -17.5], [20.5, 17.5], [-20.5, 17....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004 |
 | estimated | building P01 | `masses[0].height` | `88` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
@@ -37,41 +43,41 @@ Geometry built from `estimated`/`placeholder` facts is tinted amber/purple/red i
 | estimated | building S01 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
 | estimated | building S01 | `masses[0].footprint` | `[[-93.0, -44.0], [93.0, -44.0], [93.0, 44.0], [-93.0, 44....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); shared podium of the twin twisted towers (z 20-40 band) |
 | estimated | building S01 | `masses[0].height` | `36` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
-| estimated | building S02 | `masses[0].base` | `36` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S02 | `masses[0].footprint` | `[[-32.0, -24.0], [32.0, -24.0], [32.0, 24.0], [-32.0, 24....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97) |
-| estimated | building S02 | `masses[0].height` | `192` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
-| estimated | building S02 | `masses[0].twist_deg` | `30` | model_videos/model_video_2026-12-08_11-21-44.mp4 | twist visible in frames and photos 2007/2008; magnitude and direction are a visual estimate (glass gives too few SfM points to measure it) |
-| estimated | building S03 | `masses[0].base` | `36` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S03 | `masses[0].footprint` | `[[-26.0, -23.0], [26.0, -23.0], [26.0, 23.0], [-26.0, 23....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97) |
-| estimated | building S03 | `masses[0].height` | `132` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
-| estimated | building S03 | `masses[0].twist_deg` | `30` | model_videos/model_video_2026-12-08_11-21-44.mp4 | twist visible in frames and photos 2007/2008; magnitude and direction are a visual estimate (glass gives too few SfM points to measure it) |
+| estimated | building S02 | `masses[0].base` | `36` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the podium S01 |
+| estimated | building S02 | `masses[0].footprint` | `[[27.4, -12.9], [-40.4, -19.0], [13.0, 31.9]]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | triangular plan (rounded corners not modelled): roof corners picked in frame 070_f_00077 and back-projected at z=225, then size/rotation/offset fitted to silhouette marks in 4 frames (070, 012, 103, 120; 8.4 px RMS); base triangle = roof triangle turned back by the twist |
+| estimated | building S02 | `masses[0].height` | `189` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top 225 u: roof corners and the 97th percentile of SfM heights (224); range 220-228 |
+| estimated | building S02 | `masses[0].twist_deg` | `-35` | model_videos/model_video_2026-12-08_11-21-44.mp4 | clockwise seen from above, base to top. Silhouettes cannot pin it (flat between -45 and +45); shaded test renders in frames 070/012/103 match -30..-45 (opposite hand to S03). Visual estimate |
+| estimated | building S03 | `masses[0].base` | `36` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the podium S01 |
+| estimated | building S03 | `masses[0].footprint` | `[[-4.4, -28.4], [-21.1, 5.3], [25.5, 23.1]]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | triangular plan (rounded corners not modelled): roof corners picked in frame 063_f_00069 and back-projected at z=168; base triangle = roof triangle turned back by the twist |
+| estimated | building S03 | `masses[0].height` | `132` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top 168 u (97th percentile of SfM heights 166) |
+| estimated | building S03 | `masses[0].twist_deg` | `90` | model_videos/model_video_2026-12-08_11-21-44.mp4 | anticlockwise seen from above, base to top. Shaded test renders in frames 077/104/043/120 match +75..+110. Visual estimate |
 | estimated | building S04 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
 | estimated | building S04 | `masses[0].footprint` | `[[-40.0, -124.0], [40.0, -124.0], [40.0, 124.0], [-40.0, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); low podium under the stacked and wavy towers (photo 2005) |
 | estimated | building S04 | `masses[0].height` | `30` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building S05 | `masses[0].base` | `30.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the podium S04 |
-| estimated | building S05 | `masses[0].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan extents from SfM point bands (balcony edges) |
+| estimated | building S05 | `masses[0].footprint` | `[[-8.7, -48.3], [-12.1, -50.0], [-15.9, -49.6], [-18.9, -...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled |
 | estimated | building S05 | `masses[0].height` | `57.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
 | estimated | building S05 | `masses[1].base` | `87.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S05 | `masses[1].footprint` | `[[-22.9, -34.8], [22.9, -34.8], [22.9, 34.8], [-22.9, 34....` | model_photos/model_photo_2009.jpg | recessed band: core ≈74% of the block width, measured on photo 2009 |
+| estimated | building S05 | `masses[1].footprint` | `[[-6.7, -36.0], [-9.1, -37.2], [-11.8, -36.9], [-14.0, -3...` | model_photos/model_photo_2009.jpg | recessed band: same triangle scaled to 74% (photo 2009 ratio), corner radius 5 |
 | estimated | building S05 | `masses[1].height` | `6.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
 | estimated | building S05 | `masses[2].base` | `93.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S05 | `masses[2].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan extents from SfM point bands (balcony edges) |
+| estimated | building S05 | `masses[2].footprint` | `[[-8.7, -48.3], [-12.1, -50.0], [-15.9, -49.6], [-18.9, -...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled |
 | estimated | building S05 | `masses[2].height` | `23.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
 | estimated | building S05 | `masses[3].base` | `116.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S05 | `masses[3].footprint` | `[[-22.9, -34.8], [22.9, -34.8], [22.9, 34.8], [-22.9, 34....` | model_photos/model_photo_2009.jpg | recessed band: core ≈74% of the block width, measured on photo 2009 |
+| estimated | building S05 | `masses[3].footprint` | `[[-6.7, -36.0], [-9.1, -37.2], [-11.8, -36.9], [-14.0, -3...` | model_photos/model_photo_2009.jpg | recessed band: same triangle scaled to 74% (photo 2009 ratio), corner radius 5 |
 | estimated | building S05 | `masses[3].height` | `6.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
 | estimated | building S05 | `masses[4].base` | `122.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S05 | `masses[4].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan extents from SfM point bands (balcony edges) |
+| estimated | building S05 | `masses[4].footprint` | `[[-8.7, -48.3], [-12.1, -50.0], [-15.9, -49.6], [-18.9, -...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled |
 | estimated | building S05 | `masses[4].height` | `27.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
 | estimated | building S05 | `masses[5].base` | `149.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S05 | `masses[5].footprint` | `[[-22.9, -34.8], [22.9, -34.8], [22.9, 34.8], [-22.9, 34....` | model_photos/model_photo_2009.jpg | recessed band: core ≈74% of the block width, measured on photo 2009 |
+| estimated | building S05 | `masses[5].footprint` | `[[-6.7, -36.0], [-9.1, -37.2], [-11.8, -36.9], [-14.0, -3...` | model_photos/model_photo_2009.jpg | recessed band: same triangle scaled to 74% (photo 2009 ratio), corner radius 5 |
 | estimated | building S05 | `masses[5].height` | `4.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
 | estimated | building S05 | `masses[6].base` | `153.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S05 | `masses[6].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan extents from SfM point bands (balcony edges) |
+| estimated | building S05 | `masses[6].footprint` | `[[-8.7, -48.3], [-12.1, -50.0], [-15.9, -49.6], [-18.9, -...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled |
 | estimated | building S05 | `masses[6].height` | `29.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
 | estimated | building S06 | `masses[0].base` | `30` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S06 | `masses[0].footprint` | `[[-45.0, -38.7], [-38.9, -32.0], [-33.2, -25.0], [-27.9, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | curved slab: centreline = quadratic fit to SfM points z 40-140 u (bows ≈8-10 u over 115 u), thickness 36 u (P5-P95 spread); the waisted/flared elevation in photos 2005/2009 is not modelled |
-| estimated | building S06 | `masses[0].height` | `108` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
+| estimated | building S06 | `masses[0].footprint` | `[[-33.6, -33.9], [-29.8, -27.3], [-25.7, -21.0], [-21.5, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | S-wave slab: cubic centreline, length 92 u, thickness 23 u, fitted to silhouette marks in 4 frames (012, 031, 052, 073; 3.2 px RMS, was 11 px). The waisted elevation was tested (stacked masses scaled 0.9-1.2) and is not measurable at this resolution, and the rising curved end of the roof is not modelled |
+| estimated | building S06 | `masses[0].height` | `108` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top 138 u: SfM 97th-99th percentile; checked against the roof line in 012/031/052 |
 | estimated | building W01 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
 | estimated | building W01 | `masses[0].footprint` | `[[-33.5, -26.0], [33.5, -26.0], [33.5, 26.0], [-33.5, 26....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); podium wider than the tower below z≈30 |
 | estimated | building W01 | `masses[0].height` | `30` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
@@ -107,16 +113,20 @@ Geometry built from `estimated`/`placeholder` facts is tinted amber/purple/red i
 | estimated | site | `buildings[11].rotation_deg` | `-6` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
 | estimated | site | `buildings[12].position` | `[194, 150]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
 | estimated | site | `buildings[12].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
-| estimated | site | `buildings[13].position` | `[231, 142]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
-| estimated | site | `buildings[13].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
-| estimated | site | `buildings[14].position` | `[131, 141]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
-| estimated | site | `buildings[14].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
+| estimated | site | `buildings[13].position` | `[241.5, 139.2]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centroid of the roof triangle (pass 3) |
+| estimated | site | `buildings[13].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan drawn directly in site axes |
+| estimated | site | `buildings[14].position` | `[127.0, 132.2]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centroid of the roof triangle (pass 3) |
+| estimated | site | `buildings[14].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan drawn directly in site axes |
 | estimated | site | `buildings[15].position` | `[341, -18]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
 | estimated | site | `buildings[15].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
-| estimated | site | `buildings[16].position` | `[340, 48]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
-| estimated | site | `buildings[16].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
-| estimated | site | `buildings[17].position` | `[346.7, -77.9]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centroid of the SfM points of the slab (z 40-140 u) |
+| estimated | site | `buildings[16].position` | `[332.1, 49.6]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centroid of the fitted plan triangle (pass 3) |
+| estimated | site | `buildings[16].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan drawn directly in site axes |
+| estimated | site | `buildings[17].position` | `[343.0, -79.1]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centroid of the fitted slab plan (pass 3) |
 | estimated | site | `buildings[17].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan drawn directly in site axes |
+| estimated | site | `buildings[18].position` | `[417.9, 182.0]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced outline, site frame (u) |
+| estimated | site | `buildings[18].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | outline drawn in site axes |
+| estimated | site | `buildings[19].position` | `[449.2, -67.2]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced outline, site frame (u) |
+| estimated | site | `buildings[19].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | outline drawn in site axes |
 | estimated | site | `buildings[1].position` | `[-350, 182]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
 | estimated | site | `buildings[1].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
 | estimated | site | `buildings[2].position` | `[-224, 184]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
@@ -135,6 +145,38 @@ Geometry built from `estimated`/`placeholder` facts is tinted amber/purple/red i
 | estimated | site | `buildings[8].rotation_deg` | `-14` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
 | estimated | site | `buildings[9].position` | `[-4, 44]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
 | estimated | site | `buildings[9].rotation_deg` | `-8` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
+| estimated | site | `landscape[0].outline` | `[[98.0, -83.2], [82.0, -76.7], [66.0, -78.2], [84.0, -108...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn |
+| estimated | site | `landscape[10].outline` | `[[512.8, 204.0], [512.5, 207.3], [511.7, 210.5], [510.3, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | ring pier traced on the orthophoto (renders/ortho.jpg) of the base plane: centre (493.8, 204.0), radii 13-19 u (tolerance ≈2 u); half A of the ring |
+| estimated | site | `landscape[11].outline` | `[[474.8, 204.0], [475.1, 200.7], [475.9, 197.5], [477.3, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | ring pier traced on the orthophoto (renders/ortho.jpg) of the base plane: centre (493.8, 204.0), radii 13-19 u (tolerance ≈2 u); half B of the ring |
+| estimated | site | `landscape[12].outline` | `[[420.7, 178.8], [475.4, 196.0], [477.8, 188.4], [423.1, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | walkway from the beach to the ring pier, orthophoto (renders/ortho.jpg) of the base plane |
+| estimated | site | `landscape[13].outline` | `[[339.8, 214.0], [338.3, 230.9], [348.9, 251.8], [372.1, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | rock edge (rip-rap) traced on the orthophoto (renders/ortho.jpg) of the base plane as a flat band 8 u wide; crest height not measured |
+| estimated | site | `landscape[14].outline` | `[[455.0, -4.3], [472.1, -5.9], [497.5, -6.0], [506.1, 1.1...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | rock edge (rip-rap) traced on the orthophoto (renders/ortho.jpg) of the base plane as a flat band 7 u wide; crest height not measured |
+| estimated | site | `landscape[15].outline` | `[[350.2, -159.3], [382.3, -149.7], [415.2, -152.9], [438....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | rock edge (rip-rap) traced on the orthophoto (renders/ortho.jpg) of the base plane as a flat band 10 u wide; crest height not measured |
+| estimated | site | `landscape[16].outline` | `[[226.4, -288.5], [225.8, -285.4], [244.9, -280.3], [237....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | marina pontoon (spine + arms) traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈3 u) |
+| estimated | site | `landscape[17].outline` | `[[345.6, -262.7], [335.8, -246.4], [320.6, -254.2], [319....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | marina pontoon (spine + arms) traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈3 u) |
+| estimated | site | `landscape[1].outline` | `[[150.5, 8.3], [150.5, -18.2], [144.5, -20.7], [147.0, -2...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn |
+| estimated | site | `landscape[2].outline` | `[[96.5, 40.8], [95.0, 27.3], [102.0, 27.8], [98.0, 14.3],...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn |
+| estimated | site | `landscape[3].outline` | `[[334.5, 152.3], [329.0, 153.3], [319.0, 145.3], [314.0, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; tree clusters, not a lawn |
+| estimated | site | `landscape[4].outline` | `[[-178.5, 31.8], [-174.5, 27.3], [-174.5, 21.3], [-169.0,...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn |
+| estimated | site | `landscape[5].outline` | `[[-289.0, 123.8], [-289.5, 116.8], [-285.0, 108.8], [-273...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn |
+| estimated | site | `landscape[6].outline` | `[[-111.0, -170.2], [-110.0, -176.7], [-117.5, -180.2], [-...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn |
+| estimated | site | `landscape[7].outline` | `[[-165.0, 104.8], [-167.0, 98.3], [-158.5, 99.3], [-157.5...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn |
+| estimated | site | `landscape[8].outline` | `[[294.0, 91.3], [288.0, 96.3], [279.0, 83.3], [266.5, 78....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; tree clusters, not a lawn |
+| estimated | site | `landscape[9].outline` | `[[289.0, 98.3], [287.5, 106.3], [257.0, 105.8], [267.0, 8...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; tree clusters, not a lawn |
+| estimated | site | `pools[0].outline` | `[[330.2, 189.6], [324.8, 196.1], [316.2, 200.6], [309.2, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u |
+| estimated | site | `pools[1].outline` | `[[271.2, 250.1], [264.2, 253.1], [258.2, 253.1], [227.2, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u |
+| estimated | site | `pools[2].outline` | `[[497.2, 18.1], [495.2, 21.1], [471.8, 16.6], [470.2, 14....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u |
+| estimated | site | `pools[3].outline` | `[[-419.2, 176.1], [-418.2, 160.6], [-406.8, 160.1], [-405...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u |
+| estimated | site | `pools[4].outline` | `[[-55.2, -171.9], [-58.2, -169.4], [-67.2, -170.9], [-68....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u |
+| estimated | site | `pools[5].outline` | `[[-461.9, -230.0], [-461.9, -155.8], [-461.1, -142.5], [-...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | turquoise canal loop traced on the orthophoto (renders/ortho.jpg) of the base plane: half-ellipse 85×96 u plus straight legs, width 15 u (tolerance ≈5 u); drawn as a pool cut into the ground |
+| estimated | site | `roads[0].centerline` | `[[-500.0, 44.1], [-441.2, 52.9], [-352.9, 61.8], [-276.5,...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | main curved avenue; centreline traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈4 u) |
+| estimated | site | `roads[0].width` | `18` | model_videos/model_video_2026-12-08_11-21-44.mp4 | carriageway + kerbs, orthophoto (renders/ortho.jpg) of the base plane (±3 u) |
+| estimated | site | `roads[1].centerline` | `[[-500.0, 91.2], [-411.8, 92.4], [-305.9, 86.5]]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | road along the north side of the loop (partly hidden by towers in the mosaic: partial); centreline traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈4 u) |
+| estimated | site | `roads[1].width` | `12` | model_videos/model_video_2026-12-08_11-21-44.mp4 | carriageway + kerbs, orthophoto (renders/ortho.jpg) of the base plane (±3 u) |
+| estimated | site | `roads[2].centerline` | `[[-441.2, -167.6], [-300.0, -165.0], [-147.1, -161.8]]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | cross road south of the loop; centreline traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈4 u) |
+| estimated | site | `roads[2].width` | `12` | model_videos/model_video_2026-12-08_11-21-44.mp4 | carriageway + kerbs, orthophoto (renders/ortho.jpg) of the base plane (±3 u) |
+| estimated | site | `roads[3].centerline` | `[[-391.2, 38.2], [-391.2, -50.0]]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | spine road between the avenue and the canal loop; centreline traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈4 u) |
+| estimated | site | `roads[3].width` | `12` | model_videos/model_video_2026-12-08_11-21-44.mp4 | carriageway + kerbs, orthophoto (renders/ortho.jpg) of the base plane (±3 u) |
 | measured | site | `boundary` | `[[-499.8, 268.6], [-499.8, -268.9], [243.2, -268.9], [243...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | land outline traced from the orthophoto (painted water segmented by colour); outlines follow the model's painted water; light, shallow-water paint near beaches can read as land |
 | measured | site | `water[0].outline` | `[[-500.0, -268.8183911397344], [500.0, -268.8183911397344...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | painted water of the model table (base-plane extent) |
 

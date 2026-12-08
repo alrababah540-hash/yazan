@@ -72,3 +72,59 @@ Low-rise elements are visible but not traced in this pass: beach clubs and caban
 Still simplified: S05's rounded-triangle plan and small lateral block offsets (drawn as rectangles, stacked straight); S06's waist (the curve is in plan only, constant section with height); the twist angle and direction of S02/S03. No facade, balcony or lighting detail is modelled on any tower.
 
 The interactive viewer's Compare mode (`/viewer/?project=makers-district`, select a building, "Compare with footage") draws these masses over every registered frame and is the quickest check of pass 2.
+
+# Pass 3 (Phase 3 refinement)
+
+Trace: `models/reconstruction/trace_pass3.json` (+ `trace_pass3b.json`, the pontoon fix), applied with
+`studio geometry makers-district apply` into the corrected layer. Every change is in `docs/geometry_log.jsonl`
+(before/after per building, and per site layer as `site:<layer>`). The reconstruction snapshot
+`models/reconstruction/reconstructed.json` was **not** re-taken and is unchanged (sha1 b68b2ffa…). Everything
+is still in uncalibrated model units and every new fact is `estimated`.
+
+Before-state for comparison: `renders/before_pass3/` (site.json, specs, views, compare sheets, report).
+Before/after sheets: `renders/pass3_before_after/` (see its README).
+
+## Methods used
+
+- **Roof-corner back-projection**: roof corners picked in a registered frame and intersected with the plane z = top
+  (camera rays from `cameras.json`). Gives the roof plan where the roof is visible.
+- **Silhouette fitting**: left/right edges of a building read at fixed image rows in 3–4 registered frames
+  (zoomed, gridded crops), then the shape parameters fitted (Nelder–Mead) to minimise the pixel RMS between those
+  marks and the model's projected silhouette.
+- **Shaded test renders**: candidate shapes drawn filled and lit over the footage, to judge what silhouettes cannot
+  (twist direction).
+- **Point-cloud check**: the 97th-percentile SfM height inside each footprint against the modelled top, and the
+  point extents around each footprint.
+- **Orthophoto tracing** of base-plane elements (`renders/ortho.jpg`, 2 px/u). Towers lean in the mosaic, so it
+  is used only for things at ground/water level.
+
+## Changes
+
+| element | before (pass 2) | after (pass 3) | evidence | remaining uncertainty |
+|---|---|---|---|---|
+| S02 | 64×48 rectangle, top 228, twist +30 | triangular plan (rounded corners not modelled), top 225, twist **−35°** | roof corners in 070 back-projected at z 225; size/offset fitted to 4 frames (8.4 px RMS); shaded tests in 070/012/103 | twist magnitude −30…−45 (silhouettes are flat in twist); corner rounding |
+| S03 | 52×46 rectangle, twist +30 | triangular plan, top 168, twist **+90°** (opposite hand to S02) | roof corners in 063 back-projected at z 168; shaded tests in 077/104/043/120 | twist +75…+110 |
+| S05 | 62×94 rectangle blocks | **rounded-triangle** blocks (sides 111/94/92 u, corner r 7) and recesses at 74 % | silhouette fit in 6 frames, 3 px RMS | small lateral offsets between blocks visible, not modelled |
+| S06 | C-curved slab 36 u thick, 115 u long | **S-wave** slab (cubic centreline) 23 u thick, 92 u long, top 138 | silhouette fit in 012/031/052/073: 3.2 px RMS (was 11 px) | waist tested (stacked masses ±10–20 %) and **not measurable**: not modelled; rising curved roof end not modelled |
+| W05 | one mass | unchanged | shifted blocks visible in 052/064, but offsets ≈2–4 px and lower floors hidden; point bands shift ≤3 u (noise level) | block offsets cannot be reconstructed reliably from this footage |
+| W01–W04, P01–P07, S01, S04 | — | unchanged | SfM top within 4 u of every modelled top; P-cluster SfM extents are polluted by neighbours, and the current footprints fit the footage better than the point extents (checked in 4 frames each) | heights ±5 u; P towers' stepped blocks |
+| L01, L02 (new) | — | two low-rise beach buildings (group "Waterfront low-rise"), heights 10 and 7 u | orthophoto outline; SfM 90th–97th percentile heights (few points) | heights ±3 u; terraces/canopies and L02's deck pool not modelled |
+
+## Site context layers (new, all `estimated`)
+
+- **Pools** (5): water colour segmentation of the orthophoto (`landcover.json`); sea pixels at the table edge and a
+  pool inside a podium footprint were rejected. **Canal**: half-ellipse 85×96 u with straight legs, 15 u wide
+  (tolerance ≈5 u), drawn as a pool.
+- **Lawns** (7) and **planting** (3, tree clusters in the S01 garden): green segmentation minus building footprints.
+- **Roads** (4, west loop only): R1 main curved avenue (18 u), R2 north road (partial), R3 cross road, R4 spine.
+  The roads in the middle and south of the mosaic are too ghosted to trace and are not drawn.
+- **Ring pier** (two half-rings, radii 13–19 u) + link walkway; **breakwaters** N/E/S as flat 7–10 u bands
+  (crest height not measured); **marina pontoons** A/B (spine + arms).
+- Not traced: trees (individual), beach furniture, the low buildings of the Pixel cluster (mosque etc.), podium
+  pools, the road ring around the canal.
+
+## Tools
+
+`studio.core.geometry.save_site_layers` (new): adds/replaces site-level items by id (`{"id": X, "remove": true}`
+removes one), validated against the site schema and provenance rules, logged as `site:<layer>`. `apply_trace`
+accepts a `site_layers` block, validated before anything is written.

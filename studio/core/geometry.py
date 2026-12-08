@@ -147,12 +147,55 @@ def remove_building(p, bid, note="", who="dashboard"):
     return {"removed": bid}
 
 
+SITE_LAYERS = ("roads", "pools", "water", "landscape", "trees")
+
+
+def _merge_layers(site, layers):
+    """site with each layer's items replaced (same id) or appended; other items are kept.
+    An item {"id": X, "remove": true} takes X out of the layer (the before-state stays in the log)."""
+    out = json.loads(json.dumps(site))
+    for key, items in layers.items():
+        if key not in SITE_LAYERS:
+            raise ValueError(f"site_layers: unknown layer {key} (one of {', '.join(SITE_LAYERS)})")
+        cur = out.setdefault(key, [])
+        for it in items:
+            cur[:] = [x for x in cur if x.get("id") != it.get("id")] + ([] if it.get("remove") is True else [it])
+    return out
+
+
+def _layer_problems(p, site):
+    ids = {f["path"][len("sources/"):] for f in Sources(p).files()}
+    lay = {k: site.get(k, []) for k in SITE_LAYERS}
+    return schemas.validate(site, "site", "site.json: ") + facts.validate(lay, ids, "site.json layers: ")
+
+
+def save_site_layers(p, layers, note="", who="dashboard"):
+    """Add or replace site-level context elements (roads, pools, water, landscape, trees) by id.
+    Validated against the site schema and the provenance rules, then logged per layer ("site:<layer>")."""
+    site = _site(p)
+    new = _merge_layers(site, layers)
+    probs = _layer_problems(p, new)
+    if probs:
+        raise ValueError("; ".join(probs[:8]))
+    _write_site(p, new)
+    for key in layers:
+        log(p, who, f"site:{key}", note, site.get(key, []), new[key], action="layers")
+    return {key: [("-" if it.get("remove") is True else "") + it["id"] for it in items] for key, items in layers.items()}
+
+
 def apply_trace(p, trace, who="reconstruction"):
-    """Apply a trace file: {"note", "remove": [ids], "groups": [...], "buildings": [{"site_entry", "spec", "note"}]}.
-    Each building goes through save_building (validated, logged); removals through remove_building.
-    Everything is validated before anything is written, so a bad trace changes nothing."""
+    """Apply a trace file: {"note", "remove": [ids], "groups": [...], "buildings": [{"site_entry", "spec", "note"}],
+    "site_layers": {"roads"|"pools"|"water"|"landscape"|"trees": [items]}}.
+    Each building goes through save_building (validated, logged); removals through remove_building; site layers
+    through save_site_layers (items replaced by id). Everything is validated before anything is written,
+    so a bad trace changes nothing."""
     ids = {f["path"][len("sources/"):] for f in Sources(p).files()}
     probs = []
+    if trace.get("site_layers"):
+        try:
+            probs += _layer_problems(p, _merge_layers(_site(p), trace["site_layers"]))
+        except ValueError as e:
+            probs.append(str(e))
     for b in trace.get("buildings", []):
         e, sp = b["site_entry"], {**b["spec"], "id": b["site_entry"]["id"]}
         probs += _validate(p, {**e, "spec": f"buildings/{e['id']}.json"}, sp)
@@ -169,7 +212,8 @@ def apply_trace(p, trace, who="reconstruction"):
         site = _site(p)
         site["groups"] = trace["groups"]
         _write_site(p, site)
-    return {"saved": out, "removed": trace.get("remove", [])}
+    layers = save_site_layers(p, trace["site_layers"], trace.get("note", ""), who) if trace.get("site_layers") else {}
+    return {"saved": out, "removed": trace.get("remove", []), "site_layers": layers}
 
 
 def weakest(spec, entry):

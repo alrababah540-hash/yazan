@@ -509,8 +509,10 @@
    "name": null,
    "group": "Southern point",
    "name_status": "unnamed",
-   "description": "tall twisted tower (taller of the twin towers)",
-   "simplifications": [],
+   "description": "twisted triangular tower",
+   "simplifications": [
+    "triangular plan (rounded corners not modelled): roof corners picked in frame 070_f_00077 and back-projected at z=225, then size/rotation/offset fitted to silhouette marks in 4 frames (070, 012, 103, 120"
+   ],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -520,9 +522,9 @@
    },
    "completeness": "partial",
    "masses": 1,
-   "top_u": 228.0,
+   "top_u": 225.0,
    "twist": true,
-   "visible_in": 87,
+   "visible_in": 88,
    "compare_image": "renders/compare/S02.jpg",
    "evidence": {
     "candidates": [
@@ -530,20 +532,22 @@
      "D23",
      "D24"
     ],
-    "method": "tall twisted tower (taller of the twin towers)",
+    "method": "twisted triangular tower",
     "frames": [
-     "f_00088",
      "f_00077",
+     "f_00001",
+     "f_00110",
+     "f_00127",
      "photo 2007",
      "photo 2008"
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T09:49:16+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: tall twisted tower (taller of the twin towers)"
+    "note": "pass 3: triangular twisted plan from roof back-projection + silhouette fit; twist -35 (range -30..-45)"
    }
   },
   {
@@ -551,8 +555,10 @@
    "name": null,
    "group": "Southern point",
    "name_status": "unnamed",
-   "description": "second twisted tower (lower of the twin towers)",
-   "simplifications": [],
+   "description": "twisted triangular tower",
+   "simplifications": [
+    "triangular plan (rounded corners not modelled): roof corners picked in frame 063_f_00069 and back-projected at z=168"
+   ],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -564,25 +570,28 @@
    "masses": 1,
    "top_u": 168.0,
    "twist": true,
-   "visible_in": 95,
+   "visible_in": 97,
    "compare_image": "renders/compare/S03.jpg",
    "evidence": {
     "candidates": [
      "D17",
      "D18"
     ],
-    "method": "second twisted tower (lower of the twin towers)",
+    "method": "twisted triangular tower",
     "frames": [
-     "f_00077",
-     "photo 2008"
+     "f_00069",
+     "f_00084",
+     "f_00111",
+     "f_00046",
+     "f_00127"
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T09:49:16+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: second twisted tower (lower of the twin towers)"
+    "note": "pass 3: triangular twisted plan from roof back-projection; twist +90 (range +75..+110)"
    }
   },
   {
@@ -628,8 +637,10 @@
    "name": null,
    "group": "Southern point",
    "name_status": "unnamed",
-   "description": "stacked tower: 4 wide blocks separated by 3 narrow recessed bands (photo 2009)",
-   "simplifications": [],
+   "description": "stacked tower on a rounded-triangle plan: 4 blocks separated by 3 recessed bands",
+   "simplifications": [
+    "rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled"
+   ],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -647,7 +658,7 @@
      "D28",
      "D31"
     ],
-    "method": "stacked tower: 4 wide blocks separated by 3 narrow recessed bands (photo 2009)",
+    "method": "stacked tower on a rounded-triangle plan: 4 blocks separated by 3 recessed bands",
     "frames": [
      "photo 2009",
      "photo 2005",
@@ -656,11 +667,11 @@
     ]
    },
    "notes": "",
-   "revision": 2,
+   "revision": 3,
    "edited": {
-    "t": "2026-12-08T08:37:31+00:00",
+    "t": "2026-12-08T09:49:16+00:00",
     "who": "reconstruction",
-    "note": "pass 2: stacked blocks and recesses from photo 2009 (rounded-triangle plan and small lateral offsets of the blocks are not modelled)"
+    "note": "pass 3: rounded-triangle plan fitted to silhouettes (was a 62x94 rectangle)"
    }
   },
   {
@@ -668,9 +679,9 @@
    "name": null,
    "group": "Southern point",
    "name_status": "unnamed",
-   "description": "wavy-facade tower: curved slab",
+   "description": "wavy-facade tower: S-curved slab",
    "simplifications": [
-    "the waisted/flared elevation in photos 2005/2009 is not modelled"
+    "3.2 px RMS, was 11 px). The waisted elevation was tested (stacked masses scaled 0.9-1.2) and is not measurable at this resolution, and the rising curved end of the roof is not modelled"
    ],
    "overall": "estimated",
    "status": {
@@ -689,20 +700,94 @@
      "D30",
      "D32"
     ],
-    "method": "wavy-facade tower: curved slab",
+    "method": "wavy-facade tower: S-curved slab",
     "frames": [
-     "f_00115",
-     "f_00125",
-     "photo 2006",
+     "f_00001",
+     "f_00029",
+     "f_00056",
+     "f_00080",
+     "photo 2005",
      "photo 2009"
     ]
    },
    "notes": "",
-   "revision": 2,
+   "revision": 3,
    "edited": {
-    "t": "2026-12-08T08:37:31+00:00",
+    "t": "2026-12-08T09:49:16+00:00",
     "who": "reconstruction",
-    "note": "pass 2: curved plan fitted to the SfM point arc"
+    "note": "pass 3: S-wave plan fitted to silhouettes; thinner and shorter slab"
+   }
+  },
+  {
+   "id": "L01",
+   "name": null,
+   "group": "Waterfront low-rise",
+   "name_status": "unnamed",
+   "description": "long low beach building on the east beach",
+   "simplifications": [
+    "terraces and canopies not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 10.0,
+   "twist": false,
+   "visible_in": 65,
+   "compare_image": "renders/compare/L01.jpg",
+   "evidence": {
+    "candidates": [],
+    "method": "long low beach building on the east beach",
+    "frames": [
+     "orthophoto"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T09:49:16+00:00",
+    "who": "reconstruction",
+    "note": "pass 3: new low-rise element L01"
+   }
+  },
+  {
+   "id": "L02",
+   "name": null,
+   "group": "Waterfront low-rise",
+   "name_status": "unnamed",
+   "description": "low beach-club building with a pool deck (south-east beach)",
+   "simplifications": [
+    "the pool on its deck is not modelled"
+   ],
+   "overall": "estimated",
+   "status": {
+    "footprint": "estimated",
+    "height": "estimated",
+    "position": "estimated"
+   },
+   "completeness": "partial",
+   "masses": 1,
+   "top_u": 7.0,
+   "twist": false,
+   "visible_in": 120,
+   "compare_image": "renders/compare/L02.jpg",
+   "evidence": {
+    "candidates": [],
+    "method": "low beach-club building with a pool deck (south-east beach)",
+    "frames": [
+     "orthophoto"
+    ]
+   },
+   "notes": "",
+   "revision": 1,
+   "edited": {
+    "t": "2026-12-08T09:49:16+00:00",
+    "who": "reconstruction",
+    "note": "pass 3: new low-rise element L02"
    }
   }
  ],

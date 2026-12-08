@@ -1,0 +1,3419 @@
+{
+ "note": "reconstruction pass 3 (Phase 3 refinement)",
+ "groups": [
+  {
+   "id": "Waterfront",
+   "note": "towers along the long water edge (+Y)"
+  },
+  {
+   "id": "Pixel",
+   "note": "zone name from brochure p9"
+  },
+  {
+   "id": "Southern point",
+   "note": "+X end of the table"
+  },
+  {
+   "id": "Waterfront low-rise",
+   "note": "low buildings on the east beaches (pass 3)"
+  }
+ ],
+ "buildings": [
+  {
+   "site_entry": {
+    "id": "S02",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D22,D23,D24",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      241.5,
+      139.2
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centroid of the roof triangle (pass 3)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "plan drawn directly in site axes"
+    },
+    "spec": "buildings/S02.json"
+   },
+   "spec": {
+    "id": "S02",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D22",
+      "D23",
+      "D24"
+     ],
+     "method": "twisted triangular tower",
+     "frames": [
+      "f_00077",
+      "f_00001",
+      "f_00110",
+      "f_00127",
+      "photo 2007",
+      "photo 2008"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         27.4,
+         -12.9
+        ],
+        [
+         -40.4,
+         -19.0
+        ],
+        [
+         13.0,
+         31.9
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "triangular plan (rounded corners not modelled): roof corners picked in frame 070_f_00077 and back-projected at z=225, then size/rotation/offset fitted to silhouette marks in 4 frames (070, 012, 103, 120; 8.4 px RMS); base triangle = roof triangle turned back by the twist"
+      },
+      "base": {
+       "value": 36,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the podium S01"
+      },
+      "height": {
+       "value": 189,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top 225 u: roof corners and the 97th percentile of SfM heights (224); range 220-228"
+      },
+      "twist_deg": {
+       "value": -35,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "clockwise seen from above, base to top. Silhouettes cannot pin it (flat between -45 and +45); shaded test renders in frames 070/012/103 match -30..-45 (opposite hand to S03). Visual estimate"
+      }
+     }
+    ]
+   },
+   "note": "pass 3: triangular twisted plan from roof back-projection + silhouette fit; twist -35 (range -30..-45)"
+  },
+  {
+   "site_entry": {
+    "id": "S03",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D17,D18",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      127.0,
+      132.2
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centroid of the roof triangle (pass 3)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "plan drawn directly in site axes"
+    },
+    "spec": "buildings/S03.json"
+   },
+   "spec": {
+    "id": "S03",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D17",
+      "D18"
+     ],
+     "method": "twisted triangular tower",
+     "frames": [
+      "f_00069",
+      "f_00084",
+      "f_00111",
+      "f_00046",
+      "f_00127"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -4.4,
+         -28.4
+        ],
+        [
+         -21.1,
+         5.3
+        ],
+        [
+         25.5,
+         23.1
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "triangular plan (rounded corners not modelled): roof corners picked in frame 063_f_00069 and back-projected at z=168; base triangle = roof triangle turned back by the twist"
+      },
+      "base": {
+       "value": 36,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the podium S01"
+      },
+      "height": {
+       "value": 132,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top 168 u (97th percentile of SfM heights 166)"
+      },
+      "twist_deg": {
+       "value": 90,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "anticlockwise seen from above, base to top. Shaded test renders in frames 077/104/043/120 match +75..+110. Visual estimate"
+      }
+     }
+    ]
+   },
+   "note": "pass 3: triangular twisted plan from roof back-projection; twist +90 (range +75..+110)"
+  },
+  {
+   "site_entry": {
+    "id": "S05",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D28,D31",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      332.1,
+      49.6
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centroid of the fitted plan triangle (pass 3)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "plan drawn directly in site axes"
+    },
+    "spec": "buildings/S05.json"
+   },
+   "spec": {
+    "id": "S05",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D28",
+      "D31"
+     ],
+     "method": "stacked tower on a rounded-triangle plan: 4 blocks separated by 3 recessed bands",
+     "frames": [
+      "photo 2009",
+      "photo 2005",
+      "photo 2006",
+      "f_00115"
+     ]
+    },
+    "masses": [
+     {
+      "id": "B1",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -8.7,
+         -48.3
+        ],
+        [
+         -12.1,
+         -50.0
+        ],
+        [
+         -15.9,
+         -49.6
+        ],
+        [
+         -18.9,
+         -47.4
+        ],
+        [
+         -20.3,
+         -43.8
+        ],
+        [
+         -29.3,
+         39.1
+        ],
+        [
+         -28.7,
+         42.9
+        ],
+        [
+         -26.1,
+         45.7
+        ],
+        [
+         -22.4,
+         46.8
+        ],
+        [
+         -18.7,
+         45.8
+        ],
+        [
+         41.6,
+         9.2
+        ],
+        [
+         44.0,
+         6.9
+        ],
+        [
+         45.0,
+         3.9
+        ],
+        [
+         44.5,
+         0.7
+        ],
+        [
+         42.7,
+         -2.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled"
+      },
+      "base": {
+       "value": 30.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the podium S04"
+      },
+      "height": {
+       "value": 57.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R1",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -6.7,
+         -36.0
+        ],
+        [
+         -9.1,
+         -37.2
+        ],
+        [
+         -11.8,
+         -36.9
+        ],
+        [
+         -14.0,
+         -35.3
+        ],
+        [
+         -15.0,
+         -32.8
+        ],
+        [
+         -21.7,
+         29.3
+        ],
+        [
+         -21.3,
+         32.0
+        ],
+        [
+         -19.4,
+         34.0
+        ],
+        [
+         -16.8,
+         34.8
+        ],
+        [
+         -14.2,
+         34.1
+        ],
+        [
+         31.0,
+         6.7
+        ],
+        [
+         32.7,
+         5.0
+        ],
+        [
+         33.4,
+         2.9
+        ],
+        [
+         33.1,
+         0.6
+        ],
+        [
+         31.8,
+         -1.3
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: same triangle scaled to 74% (photo 2009 ratio), corner radius 5"
+      },
+      "base": {
+       "value": 87.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 6.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B2",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -8.7,
+         -48.3
+        ],
+        [
+         -12.1,
+         -50.0
+        ],
+        [
+         -15.9,
+         -49.6
+        ],
+        [
+         -18.9,
+         -47.4
+        ],
+        [
+         -20.3,
+         -43.8
+        ],
+        [
+         -29.3,
+         39.1
+        ],
+        [
+         -28.7,
+         42.9
+        ],
+        [
+         -26.1,
+         45.7
+        ],
+        [
+         -22.4,
+         46.8
+        ],
+        [
+         -18.7,
+         45.8
+        ],
+        [
+         41.6,
+         9.2
+        ],
+        [
+         44.0,
+         6.9
+        ],
+        [
+         45.0,
+         3.9
+        ],
+        [
+         44.5,
+         0.7
+        ],
+        [
+         42.7,
+         -2.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled"
+      },
+      "base": {
+       "value": 93.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 23.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R2",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -6.7,
+         -36.0
+        ],
+        [
+         -9.1,
+         -37.2
+        ],
+        [
+         -11.8,
+         -36.9
+        ],
+        [
+         -14.0,
+         -35.3
+        ],
+        [
+         -15.0,
+         -32.8
+        ],
+        [
+         -21.7,
+         29.3
+        ],
+        [
+         -21.3,
+         32.0
+        ],
+        [
+         -19.4,
+         34.0
+        ],
+        [
+         -16.8,
+         34.8
+        ],
+        [
+         -14.2,
+         34.1
+        ],
+        [
+         31.0,
+         6.7
+        ],
+        [
+         32.7,
+         5.0
+        ],
+        [
+         33.4,
+         2.9
+        ],
+        [
+         33.1,
+         0.6
+        ],
+        [
+         31.8,
+         -1.3
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: same triangle scaled to 74% (photo 2009 ratio), corner radius 5"
+      },
+      "base": {
+       "value": 116.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 6.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B3",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -8.7,
+         -48.3
+        ],
+        [
+         -12.1,
+         -50.0
+        ],
+        [
+         -15.9,
+         -49.6
+        ],
+        [
+         -18.9,
+         -47.4
+        ],
+        [
+         -20.3,
+         -43.8
+        ],
+        [
+         -29.3,
+         39.1
+        ],
+        [
+         -28.7,
+         42.9
+        ],
+        [
+         -26.1,
+         45.7
+        ],
+        [
+         -22.4,
+         46.8
+        ],
+        [
+         -18.7,
+         45.8
+        ],
+        [
+         41.6,
+         9.2
+        ],
+        [
+         44.0,
+         6.9
+        ],
+        [
+         45.0,
+         3.9
+        ],
+        [
+         44.5,
+         0.7
+        ],
+        [
+         42.7,
+         -2.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled"
+      },
+      "base": {
+       "value": 122.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 27.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R3",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -6.7,
+         -36.0
+        ],
+        [
+         -9.1,
+         -37.2
+        ],
+        [
+         -11.8,
+         -36.9
+        ],
+        [
+         -14.0,
+         -35.3
+        ],
+        [
+         -15.0,
+         -32.8
+        ],
+        [
+         -21.7,
+         29.3
+        ],
+        [
+         -21.3,
+         32.0
+        ],
+        [
+         -19.4,
+         34.0
+        ],
+        [
+         -16.8,
+         34.8
+        ],
+        [
+         -14.2,
+         34.1
+        ],
+        [
+         31.0,
+         6.7
+        ],
+        [
+         32.7,
+         5.0
+        ],
+        [
+         33.4,
+         2.9
+        ],
+        [
+         33.1,
+         0.6
+        ],
+        [
+         31.8,
+         -1.3
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: same triangle scaled to 74% (photo 2009 ratio), corner radius 5"
+      },
+      "base": {
+       "value": 149.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 4.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B4",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -8.7,
+         -48.3
+        ],
+        [
+         -12.1,
+         -50.0
+        ],
+        [
+         -15.9,
+         -49.6
+        ],
+        [
+         -18.9,
+         -47.4
+        ],
+        [
+         -20.3,
+         -43.8
+        ],
+        [
+         -29.3,
+         39.1
+        ],
+        [
+         -28.7,
+         42.9
+        ],
+        [
+         -26.1,
+         45.7
+        ],
+        [
+         -22.4,
+         46.8
+        ],
+        [
+         -18.7,
+         45.8
+        ],
+        [
+         41.6,
+         9.2
+        ],
+        [
+         44.0,
+         6.9
+        ],
+        [
+         45.0,
+         3.9
+        ],
+        [
+         44.5,
+         0.7
+        ],
+        [
+         42.7,
+         -2.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled"
+      },
+      "base": {
+       "value": 153.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 29.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     }
+    ]
+   },
+   "note": "pass 3: rounded-triangle plan fitted to silhouettes (was a 62x94 rectangle)"
+  },
+  {
+   "site_entry": {
+    "id": "S06",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D30,D32",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      343.0,
+      -79.1
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centroid of the fitted slab plan (pass 3)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "plan drawn directly in site axes"
+    },
+    "spec": "buildings/S06.json"
+   },
+   "spec": {
+    "id": "S06",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D30",
+      "D32"
+     ],
+     "method": "wavy-facade tower: S-curved slab",
+     "frames": [
+      "f_00001",
+      "f_00029",
+      "f_00056",
+      "f_00080",
+      "photo 2005",
+      "photo 2009"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -33.6,
+         -33.9
+        ],
+        [
+         -29.8,
+         -27.3
+        ],
+        [
+         -25.7,
+         -21.0
+        ],
+        [
+         -21.5,
+         -14.9
+        ],
+        [
+         -17.3,
+         -9.1
+        ],
+        [
+         -13.3,
+         -3.4
+        ],
+        [
+         -9.5,
+         2.2
+        ],
+        [
+         -5.9,
+         7.8
+        ],
+        [
+         -2.7,
+         13.3
+        ],
+        [
+         -0.0,
+         18.9
+        ],
+        [
+         2.2,
+         24.6
+        ],
+        [
+         3.9,
+         30.6
+        ],
+        [
+         5.0,
+         36.8
+        ],
+        [
+         5.4,
+         43.4
+        ],
+        [
+         28.4,
+         43.2
+        ],
+        [
+         27.8,
+         34.0
+        ],
+        [
+         26.3,
+         25.4
+        ],
+        [
+         24.0,
+         17.3
+        ],
+        [
+         21.1,
+         9.7
+        ],
+        [
+         17.6,
+         2.5
+        ],
+        [
+         13.8,
+         -4.2
+        ],
+        [
+         9.7,
+         -10.6
+        ],
+        [
+         5.5,
+         -16.6
+        ],
+        [
+         1.4,
+         -22.5
+        ],
+        [
+         -2.7,
+         -28.2
+        ],
+        [
+         -6.6,
+         -33.8
+        ],
+        [
+         -10.2,
+         -39.4
+        ],
+        [
+         -13.4,
+         -44.9
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "S-wave slab: cubic centreline, length 92 u, thickness 23 u, fitted to silhouette marks in 4 frames (012, 031, 052, 073; 3.2 px RMS, was 11 px). The waisted elevation was tested (stacked masses scaled 0.9-1.2) and is not measurable at this resolution, and the rising curved end of the roof is not modelled"
+      },
+      "base": {
+       "value": 30,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 108,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top 138 u: SfM 97th-99th percentile; checked against the roof line in 012/031/052"
+      }
+     }
+    ]
+   },
+   "note": "pass 3: S-wave plan fitted to silhouettes; thinner and shorter slab"
+  },
+  {
+   "site_entry": {
+    "id": "L01",
+    "group": "Waterfront low-rise",
+    "origin": {
+     "candidate": "",
+     "method": "traced (pass 3): base-plane orthophoto + SfM heights"
+    },
+    "position": {
+     "value": [
+      417.9,
+      182.0
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced outline, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "outline drawn in site axes"
+    },
+    "spec": "buildings/L01.json"
+   },
+   "spec": {
+    "id": "L01",
+    "units": "model_units",
+    "completeness": "partial",
+    "description": "long low beach building on the east beach",
+    "evidence": {
+     "candidates": [],
+     "method": "long low beach building on the east beach",
+     "frames": [
+      "orthophoto"
+     ]
+    },
+    "masses": [
+     {
+      "id": "M",
+      "role": "low-rise",
+      "footprint": {
+       "value": [
+        [
+         -11.8,
+         85.4
+        ],
+        [
+         27.3,
+         -81.8
+        ],
+        [
+         11.8,
+         -85.4
+        ],
+        [
+         -27.3,
+         81.8
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "outline traced on the base-plane orthophoto (tolerance ≈3 u); terraces and canopies not modelled"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "ground"
+      },
+      "height": {
+       "value": 10,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points over the outline: median 2, 97th percentile 11.6 u (few points; range 7-12)"
+      }
+     }
+    ]
+   },
+   "note": "pass 3: new low-rise element L01"
+  },
+  {
+   "site_entry": {
+    "id": "L02",
+    "group": "Waterfront low-rise",
+    "origin": {
+     "candidate": "",
+     "method": "traced (pass 3): base-plane orthophoto + SfM heights"
+    },
+    "position": {
+     "value": [
+      449.2,
+      -67.2
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced outline, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "outline drawn in site axes"
+    },
+    "spec": "buildings/L02.json"
+   },
+   "spec": {
+    "id": "L02",
+    "units": "model_units",
+    "completeness": "partial",
+    "description": "low beach-club building with a pool deck (south-east beach)",
+    "evidence": {
+     "candidates": [],
+     "method": "low beach-club building with a pool deck (south-east beach)",
+     "frames": [
+      "orthophoto"
+     ]
+    },
+    "masses": [
+     {
+      "id": "M",
+      "role": "low-rise",
+      "footprint": {
+       "value": [
+        [
+         -19.6,
+         -21.8
+        ],
+        [
+         19.6,
+         -21.8
+        ],
+        [
+         19.6,
+         21.9
+        ],
+        [
+         -19.6,
+         21.9
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "outline traced on the base-plane orthophoto (tolerance ≈3 u); the pool on its deck is not modelled"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "ground"
+      },
+      "height": {
+       "value": 7,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points over the outline: 90th-97th percentile 5.6-8.2 u (few points)"
+      }
+     }
+    ]
+   },
+   "note": "pass 3: new low-rise element L02"
+  }
+ ],
+ "site_layers": {
+  "pools": [
+   {
+    "id": "POOL_LAGOON",
+    "outline": {
+     "value": [
+      [
+       330.2,
+       189.6
+      ],
+      [
+       324.8,
+       196.1
+      ],
+      [
+       316.2,
+       200.6
+      ],
+      [
+       309.2,
+       200.6
+      ],
+      [
+       301.8,
+       198.1
+      ],
+      [
+       294.8,
+       193.6
+      ],
+      [
+       266.8,
+       167.6
+      ],
+      [
+       265.2,
+       164.1
+      ],
+      [
+       266.8,
+       155.6
+      ],
+      [
+       269.8,
+       153.1
+      ],
+      [
+       275.8,
+       153.1
+      ],
+      [
+       281.2,
+       156.1
+      ],
+      [
+       298.2,
+       171.1
+      ],
+      [
+       303.2,
+       171.1
+      ],
+      [
+       310.2,
+       164.6
+      ],
+      [
+       313.2,
+       155.6
+      ],
+      [
+       319.8,
+       156.1
+      ],
+      [
+       321.8,
+       159.1
+      ],
+      [
+       321.8,
+       163.1
+      ],
+      [
+       326.8,
+       163.6
+      ],
+      [
+       330.2,
+       166.1
+      ],
+      [
+       334.2,
+       173.6
+      ],
+      [
+       333.8,
+       180.6
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u"
+    }
+   },
+   {
+    "id": "POOL_N_BEACH",
+    "outline": {
+     "value": [
+      [
+       271.2,
+       250.1
+      ],
+      [
+       264.2,
+       253.1
+      ],
+      [
+       258.2,
+       253.1
+      ],
+      [
+       227.2,
+       245.6
+      ],
+      [
+       225.8,
+       241.6
+      ],
+      [
+       226.2,
+       236.1
+      ],
+      [
+       231.8,
+       236.1
+      ],
+      [
+       245.2,
+       241.1
+      ],
+      [
+       271.2,
+       247.6
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u"
+    }
+   },
+   {
+    "id": "POOL_E_BEACH",
+    "outline": {
+     "value": [
+      [
+       497.2,
+       18.1
+      ],
+      [
+       495.2,
+       21.1
+      ],
+      [
+       471.8,
+       16.6
+      ],
+      [
+       470.2,
+       14.1
+      ],
+      [
+       471.2,
+       7.1
+      ],
+      [
+       474.8,
+       6.6
+      ],
+      [
+       494.8,
+       10.6
+      ],
+      [
+       497.2,
+       12.6
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u"
+    }
+   },
+   {
+    "id": "POOL_W01",
+    "outline": {
+     "value": [
+      [
+       -419.2,
+       176.1
+      ],
+      [
+       -418.2,
+       160.6
+      ],
+      [
+       -406.8,
+       160.1
+      ],
+      [
+       -405.2,
+       161.6
+      ],
+      [
+       -400.8,
+       161.6
+      ],
+      [
+       -401.8,
+       177.6
+      ],
+      [
+       -411.2,
+       178.1
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u"
+    }
+   },
+   {
+    "id": "POOL_PIXEL_S",
+    "outline": {
+     "value": [
+      [
+       -55.2,
+       -171.9
+      ],
+      [
+       -58.2,
+       -169.4
+      ],
+      [
+       -67.2,
+       -170.9
+      ],
+      [
+       -68.8,
+       -172.9
+      ],
+      [
+       -74.2,
+       -173.9
+      ],
+      [
+       -75.8,
+       -180.4
+      ],
+      [
+       -74.8,
+       -182.4
+      ],
+      [
+       -71.2,
+       -182.9
+      ],
+      [
+       -54.2,
+       -178.9
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "water colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane (landcover.json), tolerance ≈2 u"
+    }
+   },
+   {
+    "id": "CANAL",
+    "outline": {
+     "value": [
+      [
+       -461.9,
+       -230.0
+      ],
+      [
+       -461.9,
+       -155.8
+      ],
+      [
+       -461.1,
+       -142.5
+      ],
+      [
+       -458.8,
+       -129.3
+      ],
+      [
+       -455.0,
+       -116.6
+      ],
+      [
+       -449.7,
+       -104.5
+      ],
+      [
+       -443.0,
+       -93.2
+      ],
+      [
+       -435.1,
+       -83.0
+      ],
+      [
+       -426.1,
+       -74.1
+      ],
+      [
+       -416.0,
+       -66.5
+      ],
+      [
+       -405.1,
+       -60.4
+      ],
+      [
+       -393.6,
+       -56.0
+      ],
+      [
+       -381.6,
+       -53.3
+      ],
+      [
+       -369.4,
+       -52.4
+      ],
+      [
+       -357.2,
+       -53.3
+      ],
+      [
+       -345.2,
+       -56.0
+      ],
+      [
+       -333.7,
+       -60.4
+      ],
+      [
+       -322.8,
+       -66.5
+      ],
+      [
+       -312.7,
+       -74.1
+      ],
+      [
+       -303.7,
+       -83.0
+      ],
+      [
+       -295.8,
+       -93.2
+      ],
+      [
+       -289.1,
+       -104.5
+      ],
+      [
+       -283.8,
+       -116.6
+      ],
+      [
+       -280.0,
+       -129.3
+      ],
+      [
+       -277.7,
+       -142.5
+      ],
+      [
+       -276.9,
+       -155.8
+      ],
+      [
+       -276.9,
+       -230.0
+      ],
+      [
+       -291.9,
+       -230.0
+      ],
+      [
+       -291.9,
+       -156.0
+      ],
+      [
+       -292.6,
+       -144.2
+      ],
+      [
+       -294.6,
+       -132.8
+      ],
+      [
+       -297.9,
+       -121.7
+      ],
+      [
+       -302.5,
+       -111.3
+      ],
+      [
+       -308.2,
+       -101.7
+      ],
+      [
+       -314.9,
+       -93.0
+      ],
+      [
+       -322.6,
+       -85.4
+      ],
+      [
+       -331.0,
+       -79.0
+      ],
+      [
+       -340.0,
+       -74.0
+      ],
+      [
+       -349.6,
+       -70.3
+      ],
+      [
+       -359.4,
+       -68.1
+      ],
+      [
+       -369.4,
+       -67.4
+      ],
+      [
+       -379.4,
+       -68.1
+      ],
+      [
+       -389.2,
+       -70.3
+      ],
+      [
+       -398.8,
+       -74.0
+      ],
+      [
+       -407.8,
+       -79.0
+      ],
+      [
+       -416.2,
+       -85.4
+      ],
+      [
+       -423.9,
+       -93.0
+      ],
+      [
+       -430.6,
+       -101.7
+      ],
+      [
+       -436.3,
+       -111.3
+      ],
+      [
+       -440.9,
+       -121.7
+      ],
+      [
+       -444.2,
+       -132.8
+      ],
+      [
+       -446.2,
+       -144.2
+      ],
+      [
+       -446.9,
+       -156.0
+      ],
+      [
+       -446.9,
+       -230.0
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "turquoise canal loop traced on the orthophoto (renders/ortho.jpg) of the base plane: half-ellipse 85×96 u plus straight legs, width 15 u (tolerance ≈5 u); drawn as a pool cut into the ground"
+    }
+   }
+  ],
+  "landscape": [
+   {
+    "id": "LAWN_01",
+    "kind": "lawn",
+    "outline": {
+     "value": [
+      [
+       98.0,
+       -83.2
+      ],
+      [
+       82.0,
+       -76.7
+      ],
+      [
+       66.0,
+       -78.2
+      ],
+      [
+       84.0,
+       -108.7
+      ],
+      [
+       84.0,
+       -111.7
+      ],
+      [
+       80.5,
+       -112.2
+      ],
+      [
+       72.0,
+       -95.7
+      ],
+      [
+       67.0,
+       -92.7
+      ],
+      [
+       62.5,
+       -94.2
+      ],
+      [
+       63.5,
+       -99.7
+      ],
+      [
+       70.0,
+       -98.2
+      ],
+      [
+       74.0,
+       -107.7
+      ],
+      [
+       73.5,
+       -113.2
+      ],
+      [
+       68.5,
+       -114.2
+      ],
+      [
+       69.5,
+       -123.7
+      ],
+      [
+       66.5,
+       -123.7
+      ],
+      [
+       62.5,
+       -116.7
+      ],
+      [
+       66.0,
+       -109.2
+      ],
+      [
+       57.0,
+       -108.7
+      ],
+      [
+       55.5,
+       -101.7
+      ],
+      [
+       47.0,
+       -100.2
+      ],
+      [
+       45.5,
+       -121.7
+      ],
+      [
+       49.5,
+       -130.2
+      ],
+      [
+       48.0,
+       -158.2
+      ],
+      [
+       51.0,
+       -168.2
+      ],
+      [
+       87.0,
+       -151.2
+      ],
+      [
+       86.5,
+       -138.2
+      ],
+      [
+       80.5,
+       -126.7
+      ],
+      [
+       85.0,
+       -121.2
+      ],
+      [
+       85.5,
+       -114.7
+      ],
+      [
+       93.5,
+       -119.7
+      ],
+      [
+       101.5,
+       -132.2
+      ],
+      [
+       111.0,
+       -130.2
+      ],
+      [
+       129.0,
+       -117.2
+      ],
+      [
+       120.0,
+       -100.7
+      ],
+      [
+       113.0,
+       -101.7
+      ],
+      [
+       112.5,
+       -106.7
+      ],
+      [
+       108.0,
+       -105.7
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn"
+    }
+   },
+   {
+    "id": "LAWN_02",
+    "kind": "lawn",
+    "outline": {
+     "value": [
+      [
+       150.5,
+       8.3
+      ],
+      [
+       150.5,
+       -18.2
+      ],
+      [
+       144.5,
+       -20.7
+      ],
+      [
+       147.0,
+       -23.2
+      ],
+      [
+       145.5,
+       -31.2
+      ],
+      [
+       152.0,
+       -30.7
+      ],
+      [
+       157.5,
+       -73.2
+      ],
+      [
+       152.0,
+       -78.7
+      ],
+      [
+       134.0,
+       -77.2
+      ],
+      [
+       135.5,
+       -80.7
+      ],
+      [
+       143.5,
+       -81.7
+      ],
+      [
+       143.0,
+       -86.7
+      ],
+      [
+       126.5,
+       -92.7
+      ],
+      [
+       136.5,
+       -110.2
+      ],
+      [
+       171.5,
+       -80.2
+      ],
+      [
+       178.5,
+       -64.2
+      ],
+      [
+       176.5,
+       -36.2
+      ],
+      [
+       171.0,
+       -27.2
+      ],
+      [
+       165.5,
+       -24.7
+      ],
+      [
+       162.0,
+       -15.2
+      ],
+      [
+       153.0,
+       -9.2
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn"
+    }
+   },
+   {
+    "id": "LAWN_03",
+    "kind": "lawn",
+    "outline": {
+     "value": [
+      [
+       96.5,
+       40.8
+      ],
+      [
+       95.0,
+       27.3
+      ],
+      [
+       102.0,
+       27.8
+      ],
+      [
+       98.0,
+       14.3
+      ],
+      [
+       104.0,
+       4.3
+      ],
+      [
+       106.0,
+       -12.2
+      ],
+      [
+       101.5,
+       -13.7
+      ],
+      [
+       90.0,
+       0.3
+      ],
+      [
+       86.5,
+       -0.7
+      ],
+      [
+       91.0,
+       -10.7
+      ],
+      [
+       113.0,
+       -34.7
+      ],
+      [
+       120.0,
+       -32.7
+      ],
+      [
+       122.5,
+       -17.7
+      ],
+      [
+       111.5,
+       4.8
+      ],
+      [
+       115.0,
+       5.3
+      ],
+      [
+       115.5,
+       1.8
+      ],
+      [
+       127.0,
+       3.3
+      ],
+      [
+       129.5,
+       -9.2
+      ],
+      [
+       141.5,
+       -9.7
+      ],
+      [
+       136.5,
+       12.3
+      ],
+      [
+       112.5,
+       31.3
+      ],
+      [
+       104.0,
+       29.3
+      ],
+      [
+       102.0,
+       39.3
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn"
+    }
+   },
+   {
+    "id": "PLANTING_04",
+    "kind": "planting",
+    "outline": {
+     "value": [
+      [
+       334.5,
+       152.3
+      ],
+      [
+       329.0,
+       153.3
+      ],
+      [
+       319.0,
+       145.3
+      ],
+      [
+       314.0,
+       144.8
+      ],
+      [
+       319.0,
+       141.3
+      ],
+      [
+       317.5,
+       135.8
+      ],
+      [
+       314.0,
+       135.8
+      ],
+      [
+       313.5,
+       141.8
+      ],
+      [
+       310.5,
+       141.8
+      ],
+      [
+       310.5,
+       135.3
+      ],
+      [
+       306.0,
+       134.3
+      ],
+      [
+       302.5,
+       141.8
+      ],
+      [
+       303.0,
+       158.8
+      ],
+      [
+       296.0,
+       161.8
+      ],
+      [
+       295.5,
+       157.3
+      ],
+      [
+       288.5,
+       158.3
+      ],
+      [
+       287.5,
+       131.3
+      ],
+      [
+       292.5,
+       131.8
+      ],
+      [
+       288.0,
+       123.8
+      ],
+      [
+       289.0,
+       112.8
+      ],
+      [
+       294.0,
+       110.3
+      ],
+      [
+       298.0,
+       116.8
+      ],
+      [
+       309.0,
+       115.3
+      ],
+      [
+       308.5,
+       120.8
+      ],
+      [
+       318.5,
+       131.3
+      ],
+      [
+       330.0,
+       134.8
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; tree clusters, not a lawn"
+    }
+   },
+   {
+    "id": "LAWN_05",
+    "kind": "lawn",
+    "outline": {
+     "value": [
+      [
+       -178.5,
+       31.8
+      ],
+      [
+       -174.5,
+       27.3
+      ],
+      [
+       -174.5,
+       21.3
+      ],
+      [
+       -169.0,
+       20.3
+      ],
+      [
+       -168.5,
+       15.8
+      ],
+      [
+       -161.5,
+       11.8
+      ],
+      [
+       -156.0,
+       12.3
+      ],
+      [
+       -154.0,
+       16.3
+      ],
+      [
+       -145.5,
+       15.8
+      ],
+      [
+       -141.0,
+       21.8
+      ],
+      [
+       -131.5,
+       19.3
+      ],
+      [
+       -127.0,
+       28.8
+      ],
+      [
+       -129.5,
+       37.3
+      ],
+      [
+       -133.5,
+       36.8
+      ],
+      [
+       -135.0,
+       32.8
+      ],
+      [
+       -144.0,
+       33.3
+      ],
+      [
+       -146.0,
+       41.3
+      ],
+      [
+       -154.5,
+       39.8
+      ],
+      [
+       -158.0,
+       43.8
+      ],
+      [
+       -164.0,
+       39.8
+      ],
+      [
+       -162.0,
+       25.3
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn"
+    }
+   },
+   {
+    "id": "LAWN_06",
+    "kind": "lawn",
+    "outline": {
+     "value": [
+      [
+       -289.0,
+       123.8
+      ],
+      [
+       -289.5,
+       116.8
+      ],
+      [
+       -285.0,
+       108.8
+      ],
+      [
+       -273.0,
+       103.3
+      ],
+      [
+       -263.0,
+       93.8
+      ],
+      [
+       -251.0,
+       107.8
+      ],
+      [
+       -235.5,
+       102.3
+      ],
+      [
+       -237.5,
+       109.3
+      ],
+      [
+       -243.5,
+       109.8
+      ],
+      [
+       -243.0,
+       116.8
+      ],
+      [
+       -267.0,
+       114.3
+      ],
+      [
+       -269.5,
+       117.8
+      ],
+      [
+       -268.0,
+       128.8
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn"
+    }
+   },
+   {
+    "id": "LAWN_07",
+    "kind": "lawn",
+    "outline": {
+     "value": [
+      [
+       -111.0,
+       -170.2
+      ],
+      [
+       -110.0,
+       -176.7
+      ],
+      [
+       -117.5,
+       -180.2
+      ],
+      [
+       -114.0,
+       -202.2
+      ],
+      [
+       -99.5,
+       -203.2
+      ],
+      [
+       -98.0,
+       -197.7
+      ],
+      [
+       -104.5,
+       -196.7
+      ],
+      [
+       -105.0,
+       -193.2
+      ],
+      [
+       -99.0,
+       -191.2
+      ],
+      [
+       -97.5,
+       -196.7
+      ],
+      [
+       -89.5,
+       -194.7
+      ],
+      [
+       -86.0,
+       -181.7
+      ],
+      [
+       -93.5,
+       -173.7
+      ],
+      [
+       -100.5,
+       -173.2
+      ],
+      [
+       -103.0,
+       -169.2
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn"
+    }
+   },
+   {
+    "id": "LAWN_08",
+    "kind": "lawn",
+    "outline": {
+     "value": [
+      [
+       -165.0,
+       104.8
+      ],
+      [
+       -167.0,
+       98.3
+      ],
+      [
+       -158.5,
+       99.3
+      ],
+      [
+       -157.5,
+       93.3
+      ],
+      [
+       -171.0,
+       91.3
+      ],
+      [
+       -168.5,
+       74.3
+      ],
+      [
+       -160.5,
+       74.3
+      ],
+      [
+       -158.0,
+       55.3
+      ],
+      [
+       -153.5,
+       56.3
+      ],
+      [
+       -152.5,
+       71.8
+      ],
+      [
+       -140.5,
+       73.3
+      ],
+      [
+       -141.0,
+       87.8
+      ],
+      [
+       -152.0,
+       90.3
+      ],
+      [
+       -153.5,
+       101.8
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; lawn"
+    }
+   },
+   {
+    "id": "PLANTING_09",
+    "kind": "planting",
+    "outline": {
+     "value": [
+      [
+       294.0,
+       91.3
+      ],
+      [
+       288.0,
+       96.3
+      ],
+      [
+       279.0,
+       83.3
+      ],
+      [
+       266.5,
+       78.8
+      ],
+      [
+       258.5,
+       84.8
+      ],
+      [
+       256.5,
+       76.8
+      ],
+      [
+       264.0,
+       68.3
+      ],
+      [
+       284.5,
+       65.8
+      ],
+      [
+       295.5,
+       79.3
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; tree clusters, not a lawn"
+    }
+   },
+   {
+    "id": "PLANTING_10",
+    "kind": "planting",
+    "outline": {
+     "value": [
+      [
+       289.0,
+       98.3
+      ],
+      [
+       287.5,
+       106.3
+      ],
+      [
+       257.0,
+       105.8
+      ],
+      [
+       267.0,
+       85.8
+      ],
+      [
+       271.0,
+       86.3
+      ],
+      [
+       277.5,
+       98.8
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "green colour segmentation of the orthophoto (renders/ortho.jpg) of the base plane minus building footprints, simplified 2 u; tree clusters, not a lawn"
+    }
+   },
+   {
+    "id": "RING_PIER_A",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       512.8,
+       204.0
+      ],
+      [
+       512.5,
+       207.3
+      ],
+      [
+       511.7,
+       210.5
+      ],
+      [
+       510.3,
+       213.5
+      ],
+      [
+       508.4,
+       216.2
+      ],
+      [
+       506.0,
+       218.6
+      ],
+      [
+       503.3,
+       220.5
+      ],
+      [
+       500.3,
+       221.9
+      ],
+      [
+       497.1,
+       222.7
+      ],
+      [
+       493.8,
+       223.0
+      ],
+      [
+       490.5,
+       222.7
+      ],
+      [
+       487.3,
+       221.9
+      ],
+      [
+       484.3,
+       220.5
+      ],
+      [
+       481.6,
+       218.6
+      ],
+      [
+       479.2,
+       216.2
+      ],
+      [
+       477.3,
+       213.5
+      ],
+      [
+       475.9,
+       210.5
+      ],
+      [
+       475.1,
+       207.3
+      ],
+      [
+       474.8,
+       204.0
+      ],
+      [
+       480.8,
+       204.0
+      ],
+      [
+       481.0,
+       206.3
+      ],
+      [
+       481.6,
+       208.4
+      ],
+      [
+       482.5,
+       210.5
+      ],
+      [
+       483.8,
+       212.4
+      ],
+      [
+       485.4,
+       214.0
+      ],
+      [
+       487.3,
+       215.3
+      ],
+      [
+       489.4,
+       216.2
+      ],
+      [
+       491.5,
+       216.8
+      ],
+      [
+       493.8,
+       217.0
+      ],
+      [
+       496.1,
+       216.8
+      ],
+      [
+       498.2,
+       216.2
+      ],
+      [
+       500.3,
+       215.3
+      ],
+      [
+       502.2,
+       214.0
+      ],
+      [
+       503.8,
+       212.4
+      ],
+      [
+       505.1,
+       210.5
+      ],
+      [
+       506.0,
+       208.4
+      ],
+      [
+       506.6,
+       206.3
+      ],
+      [
+       506.8,
+       204.0
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "ring pier traced on the orthophoto (renders/ortho.jpg) of the base plane: centre (493.8, 204.0), radii 13-19 u (tolerance ≈2 u); half A of the ring"
+    }
+   },
+   {
+    "id": "RING_PIER_B",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       474.8,
+       204.0
+      ],
+      [
+       475.1,
+       200.7
+      ],
+      [
+       475.9,
+       197.5
+      ],
+      [
+       477.3,
+       194.5
+      ],
+      [
+       479.2,
+       191.8
+      ],
+      [
+       481.6,
+       189.4
+      ],
+      [
+       484.3,
+       187.5
+      ],
+      [
+       487.3,
+       186.1
+      ],
+      [
+       490.5,
+       185.3
+      ],
+      [
+       493.8,
+       185.0
+      ],
+      [
+       497.1,
+       185.3
+      ],
+      [
+       500.3,
+       186.1
+      ],
+      [
+       503.3,
+       187.5
+      ],
+      [
+       506.0,
+       189.4
+      ],
+      [
+       508.4,
+       191.8
+      ],
+      [
+       510.3,
+       194.5
+      ],
+      [
+       511.7,
+       197.5
+      ],
+      [
+       512.5,
+       200.7
+      ],
+      [
+       512.8,
+       204.0
+      ],
+      [
+       506.8,
+       204.0
+      ],
+      [
+       506.6,
+       201.7
+      ],
+      [
+       506.0,
+       199.6
+      ],
+      [
+       505.1,
+       197.5
+      ],
+      [
+       503.8,
+       195.6
+      ],
+      [
+       502.2,
+       194.0
+      ],
+      [
+       500.3,
+       192.7
+      ],
+      [
+       498.2,
+       191.8
+      ],
+      [
+       496.1,
+       191.2
+      ],
+      [
+       493.8,
+       191.0
+      ],
+      [
+       491.5,
+       191.2
+      ],
+      [
+       489.4,
+       191.8
+      ],
+      [
+       487.3,
+       192.7
+      ],
+      [
+       485.4,
+       194.0
+      ],
+      [
+       483.8,
+       195.6
+      ],
+      [
+       482.5,
+       197.5
+      ],
+      [
+       481.6,
+       199.6
+      ],
+      [
+       481.0,
+       201.7
+      ],
+      [
+       480.8,
+       204.0
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "ring pier traced on the orthophoto (renders/ortho.jpg) of the base plane: centre (493.8, 204.0), radii 13-19 u (tolerance ≈2 u); half B of the ring"
+    }
+   },
+   {
+    "id": "RING_PIER_LINK",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       420.7,
+       178.8
+      ],
+      [
+       475.4,
+       196.0
+      ],
+      [
+       477.8,
+       188.4
+      ],
+      [
+       423.1,
+       171.2
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "walkway from the beach to the ring pier, orthophoto (renders/ortho.jpg) of the base plane"
+    }
+   },
+   {
+    "id": "BREAKWATER_N",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       339.8,
+       214.0
+      ],
+      [
+       338.3,
+       230.9
+      ],
+      [
+       348.9,
+       251.8
+      ],
+      [
+       372.1,
+       261.9
+      ],
+      [
+       398.0,
+       268.4
+      ],
+      [
+       418.6,
+       266.6
+      ],
+      [
+       430.7,
+       256.4
+      ],
+      [
+       425.5,
+       250.4
+      ],
+      [
+       415.8,
+       259.0
+      ],
+      [
+       398.8,
+       260.4
+      ],
+      [
+       374.7,
+       254.3
+      ],
+      [
+       354.3,
+       245.8
+      ],
+      [
+       346.1,
+       229.1
+      ],
+      [
+       347.8,
+       214.8
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "rock edge (rip-rap) traced on the orthophoto (renders/ortho.jpg) of the base plane as a flat band 8 u wide; crest height not measured"
+    }
+   },
+   {
+    "id": "BREAKWATER_E",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       455.0,
+       -4.3
+      ],
+      [
+       472.1,
+       -5.9
+      ],
+      [
+       497.5,
+       -6.0
+      ],
+      [
+       506.1,
+       1.1
+      ],
+      [
+       504.5,
+       17.6
+      ],
+      [
+       493.9,
+       34.3
+      ],
+      [
+       467.4,
+       32.4
+      ],
+      [
+       467.0,
+       39.4
+      ],
+      [
+       496.7,
+       40.7
+      ],
+      [
+       511.1,
+       20.0
+      ],
+      [
+       512.7,
+       -1.1
+      ],
+      [
+       499.3,
+       -12.8
+      ],
+      [
+       471.9,
+       -12.9
+      ],
+      [
+       454.4,
+       -11.3
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "rock edge (rip-rap) traced on the orthophoto (renders/ortho.jpg) of the base plane as a flat band 7 u wide; crest height not measured"
+    }
+   },
+   {
+    "id": "BREAKWATER_S",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       350.2,
+       -159.3
+      ],
+      [
+       382.3,
+       -149.7
+      ],
+      [
+       415.2,
+       -152.9
+      ],
+      [
+       438.7,
+       -163.1
+      ],
+      [
+       458.6,
+       -182.7
+      ],
+      [
+       468.3,
+       -198.9
+      ],
+      [
+       472.8,
+       -204.8
+      ],
+      [
+       464.8,
+       -210.8
+      ],
+      [
+       459.9,
+       -204.3
+      ],
+      [
+       450.8,
+       -189.1
+      ],
+      [
+       433.1,
+       -171.3
+      ],
+      [
+       413.0,
+       -162.7
+      ],
+      [
+       383.3,
+       -159.7
+      ],
+      [
+       353.0,
+       -168.9
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "rock edge (rip-rap) traced on the orthophoto (renders/ortho.jpg) of the base plane as a flat band 10 u wide; crest height not measured"
+    }
+   },
+   {
+    "id": "PONTOON_A",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       226.4,
+       -288.5
+      ],
+      [
+       225.8,
+       -285.4
+      ],
+      [
+       244.9,
+       -280.3
+      ],
+      [
+       237.0,
+       -259.7
+      ],
+      [
+       220.5,
+       -264.4
+      ],
+      [
+       219.6,
+       -261.6
+      ],
+      [
+       235.8,
+       -257.0
+      ],
+      [
+       233.6,
+       -250.5
+      ],
+      [
+       236.3,
+       -249.5
+      ],
+      [
+       239.0,
+       -256.1
+      ],
+      [
+       254.6,
+       -251.6
+      ],
+      [
+       255.4,
+       -254.4
+      ],
+      [
+       240.2,
+       -258.7
+      ],
+      [
+       240.1,
+       -259.4
+      ],
+      [
+       247.9,
+       -279.6
+      ],
+      [
+       263.5,
+       -275.5
+      ],
+      [
+       264.4,
+       -278.5
+      ],
+      [
+       249.1,
+       -282.5
+      ],
+      [
+       250.4,
+       -286.5
+      ],
+      [
+       247.7,
+       -287.5
+      ],
+      [
+       246.1,
+       -283.5
+      ],
+      [
+       245.6,
+       -283.4
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "marina pontoon (spine + arms) traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈3 u)"
+    }
+   },
+   {
+    "id": "PONTOON_B",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       345.6,
+       -262.7
+      ],
+      [
+       335.8,
+       -246.4
+      ],
+      [
+       320.6,
+       -254.2
+      ],
+      [
+       319.4,
+       -251.6
+      ],
+      [
+       334.3,
+       -243.9
+      ],
+      [
+       323.2,
+       -225.7
+      ],
+      [
+       306.6,
+       -233.4
+      ],
+      [
+       305.4,
+       -230.6
+      ],
+      [
+       321.6,
+       -223.0
+      ],
+      [
+       316.7,
+       -214.8
+      ],
+      [
+       319.4,
+       -213.3
+      ],
+      [
+       324.5,
+       -221.7
+      ],
+      [
+       335.4,
+       -216.6
+      ],
+      [
+       336.6,
+       -219.4
+      ],
+      [
+       326.1,
+       -224.5
+      ],
+      [
+       337.0,
+       -242.5
+      ],
+      [
+       344.3,
+       -238.7
+      ],
+      [
+       345.6,
+       -241.4
+      ],
+      [
+       338.6,
+       -245.2
+      ],
+      [
+       348.3,
+       -261.2
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "marina pontoon (spine + arms) traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈3 u)"
+    }
+   }
+  ],
+  "roads": [
+   {
+    "id": "R1",
+    "centerline": {
+     "value": [
+      [
+       -500.0,
+       44.1
+      ],
+      [
+       -441.2,
+       52.9
+      ],
+      [
+       -352.9,
+       61.8
+      ],
+      [
+       -276.5,
+       47.1
+      ],
+      [
+       -235.3,
+       14.7
+      ],
+      [
+       -205.9,
+       -20.6
+      ],
+      [
+       -179.4,
+       -73.5
+      ],
+      [
+       -161.8,
+       -132.4
+      ],
+      [
+       -152.9,
+       -179.4
+      ],
+      [
+       -144.1,
+       -232.4
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "main curved avenue; centreline traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈4 u)"
+    },
+    "width": {
+     "value": 18,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "carriageway + kerbs, orthophoto (renders/ortho.jpg) of the base plane (±3 u)"
+    }
+   },
+   {
+    "id": "R2",
+    "centerline": {
+     "value": [
+      [
+       -500.0,
+       91.2
+      ],
+      [
+       -411.8,
+       92.4
+      ],
+      [
+       -305.9,
+       86.5
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "road along the north side of the loop (partly hidden by towers in the mosaic: partial); centreline traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈4 u)"
+    },
+    "width": {
+     "value": 12,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "carriageway + kerbs, orthophoto (renders/ortho.jpg) of the base plane (±3 u)"
+    }
+   },
+   {
+    "id": "R3",
+    "centerline": {
+     "value": [
+      [
+       -441.2,
+       -167.6
+      ],
+      [
+       -300.0,
+       -165.0
+      ],
+      [
+       -147.1,
+       -161.8
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "cross road south of the loop; centreline traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈4 u)"
+    },
+    "width": {
+     "value": 12,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "carriageway + kerbs, orthophoto (renders/ortho.jpg) of the base plane (±3 u)"
+    }
+   },
+   {
+    "id": "R4",
+    "centerline": {
+     "value": [
+      [
+       -391.2,
+       38.2
+      ],
+      [
+       -391.2,
+       -50.0
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "spine road between the avenue and the canal loop; centreline traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈4 u)"
+    },
+    "width": {
+     "value": 12,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "carriageway + kerbs, orthophoto (renders/ortho.jpg) of the base plane (±3 u)"
+    }
+   }
+  ]
+ }
+}

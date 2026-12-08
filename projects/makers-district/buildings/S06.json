@@ -7,11 +7,13 @@
    "D30",
    "D32"
   ],
-  "method": "wavy-facade tower: curved slab",
+  "method": "wavy-facade tower: S-curved slab",
   "frames": [
-   "f_00115",
-   "f_00125",
-   "photo 2006",
+   "f_00001",
+   "f_00029",
+   "f_00056",
+   "f_00080",
+   "photo 2005",
    "photo 2009"
   ]
  },
@@ -22,113 +24,121 @@
    "footprint": {
     "value": [
      [
-      -45.0,
-      -38.7
+      -33.6,
+      -33.9
      ],
      [
-      -38.9,
-      -32.0
+      -29.8,
+      -27.3
      ],
      [
-      -33.2,
-      -25.0
+      -25.7,
+      -21.0
      ],
      [
-      -27.9,
-      -17.9
+      -21.5,
+      -14.9
      ],
      [
-      -23.0,
+      -17.3,
+      -9.1
+     ],
+     [
+      -13.3,
+      -3.4
+     ],
+     [
+      -9.5,
+      2.2
+     ],
+     [
+      -5.9,
+      7.8
+     ],
+     [
+      -2.7,
+      13.3
+     ],
+     [
+      -0.0,
+      18.9
+     ],
+     [
+      2.2,
+      24.6
+     ],
+     [
+      3.9,
+      30.6
+     ],
+     [
+      5.0,
+      36.8
+     ],
+     [
+      5.4,
+      43.4
+     ],
+     [
+      28.4,
+      43.2
+     ],
+     [
+      27.8,
+      34.0
+     ],
+     [
+      26.3,
+      25.4
+     ],
+     [
+      24.0,
+      17.3
+     ],
+     [
+      21.1,
+      9.7
+     ],
+     [
+      17.6,
+      2.5
+     ],
+     [
+      13.8,
+      -4.2
+     ],
+     [
+      9.7,
       -10.6
      ],
      [
-      -18.5,
-      -3.2
+      5.5,
+      -16.6
      ],
      [
-      -14.3,
-      4.5
+      1.4,
+      -22.5
      ],
      [
-      -10.6,
-      12.3
+      -2.7,
+      -28.2
      ],
      [
-      -7.2,
-      20.4
+      -6.6,
+      -33.8
      ],
      [
-      -4.2,
-      28.6
+      -10.2,
+      -39.4
      ],
      [
-      -1.5,
-      37.1
-     ],
-     [
-      0.7,
-      45.8
-     ],
-     [
-      2.6,
-      54.7
-     ],
-     [
-      38.0,
-      48.1
-     ],
-     [
-      35.8,
-      37.6
-     ],
-     [
-      33.1,
-      27.2
-     ],
-     [
-      30.0,
-      17.1
-     ],
-     [
-      26.4,
-      7.2
-     ],
-     [
-      22.3,
-      -2.4
-     ],
-     [
-      17.8,
-      -11.9
-     ],
-     [
-      12.8,
-      -21.1
-     ],
-     [
-      7.4,
-      -30.1
-     ],
-     [
-      1.5,
-      -38.8
-     ],
-     [
-      -4.9,
-      -47.3
-     ],
-     [
-      -11.6,
-      -55.5
-     ],
-     [
-      -18.9,
-      -63.5
+      -13.4,
+      -44.9
      ]
     ],
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "curved slab: centreline = quadratic fit to SfM points z 40-140 u (bows ≈8-10 u over 115 u), thickness 36 u (P5-P95 spread); the waisted/flared elevation in photos 2005/2009 is not modelled"
+    "note": "S-wave slab: cubic centreline, length 92 u, thickness 23 u, fitted to silhouette marks in 4 frames (012, 031, 052, 073; 3.2 px RMS, was 11 px). The waisted elevation was tested (stacked masses scaled 0.9-1.2) and is not measurable at this resolution, and the rising curved end of the roof is not modelled"
    },
    "base": {
     "value": 30,
@@ -140,7 +150,7 @@
     "value": 108,
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "top = 97th-99th percentile of the building's SfM point heights"
+    "note": "top 138 u: SfM 97th-99th percentile; checked against the roof line in 012/031/052"
    }
   }
  ]

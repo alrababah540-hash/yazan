@@ -21,16 +21,18 @@ calibration, only in relative model units).
 | P06 | — (unnamed: no source names it) | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | Pixel | **estimated** | estimated | estimated | — | partial | 90 | uncalibrated | 91 |  |
 | P07 | — (unnamed: no source names it) | grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown) | Pixel | **estimated** | estimated | estimated | — | partial | 65 | uncalibrated | 95 |  |
 | S01 | — (unnamed: no source names it) | shared podium of the twin twisted towers | Southern point | **estimated** | estimated | estimated | — | partial | 36 | uncalibrated | 97 |  |
-| S02 | — (unnamed: no source names it) | tall twisted tower (taller of the twin towers) | Southern point | **estimated** | estimated | estimated | estimated | partial | 228 | uncalibrated | 87 |  |
-| S03 | — (unnamed: no source names it) | second twisted tower (lower of the twin towers) | Southern point | **estimated** | estimated | estimated | estimated | partial | 168 | uncalibrated | 95 |  |
+| S02 | — (unnamed: no source names it) | twisted triangular tower | Southern point | **estimated** | estimated | estimated | estimated | partial | 225 | uncalibrated | 88 | triangular plan (rounded corners not modelled): roof corners picked in frame 070_f_00077 and back-projected at z=225, then size/rotation/offset fitted to silhouette marks in 4 frames (070, 012, 103, 120 |
+| S03 | — (unnamed: no source names it) | twisted triangular tower | Southern point | **estimated** | estimated | estimated | estimated | partial | 168 | uncalibrated | 97 | triangular plan (rounded corners not modelled): roof corners picked in frame 063_f_00069 and back-projected at z=168 |
 | S04 | — (unnamed: no source names it) | podium of the stacked and wavy towers | Southern point | **estimated** | estimated | estimated | — | partial | 30 | uncalibrated | 119 |  |
-| S05 | — (unnamed: no source names it) | stacked tower: 4 wide blocks separated by 3 narrow recessed bands (photo 2009) | Southern point | **estimated** | estimated | estimated | — | partial | 182 | uncalibrated | 121 |  |
-| S06 | — (unnamed: no source names it) | wavy-facade tower: curved slab | Southern point | **estimated** | estimated | estimated | — | partial | 138 | uncalibrated | 120 | the waisted/flared elevation in photos 2005/2009 is not modelled |
+| S05 | — (unnamed: no source names it) | stacked tower on a rounded-triangle plan: 4 blocks separated by 3 recessed bands | Southern point | **estimated** | estimated | estimated | — | partial | 182 | uncalibrated | 121 | rounded-triangle plan (sides 111/94/92 u, corner radius 7): fitted to silhouette marks in 6 frames, 3 px RMS (pass 3). Small lateral offsets between the blocks are visible but not modelled |
+| S06 | — (unnamed: no source names it) | wavy-facade tower: S-curved slab | Southern point | **estimated** | estimated | estimated | — | partial | 138 | uncalibrated | 120 | 3.2 px RMS, was 11 px). The waisted elevation was tested (stacked masses scaled 0.9-1.2) and is not measurable at this resolution, and the rising curved end of the roof is not modelled |
+| L01 | — (unnamed: no source names it) | long low beach building on the east beach | Waterfront low-rise | **estimated** | estimated | estimated | — | partial | 10 | uncalibrated | 65 | terraces and canopies not modelled |
+| L02 | — (unnamed: no source names it) | low beach-club building with a pool deck (south-east beach) | Waterfront low-rise | **estimated** | estimated | estimated | — | partial | 7 | uncalibrated | 120 | the pool on its deck is not modelled |
 
 ## Summary
 
-- **estimated**: 18 (W01, W02, W03, W04, W05, P01, P02, P03, P04, P05, P06, P07, S01, S02, S03, S04, S05, S06)
-- **incomplete or partial**: 18 (W01, W02, W03, W04, W05, P01, P02, P03, P04, P05, P06, P07, S01, S02, S03, S04, S05, S06)
+- **estimated**: 20 (W01, W02, W03, W04, W05, P01, P02, P03, P04, P05, P06, P07, S01, S02, S03, S04, S05, S06, L01, L02)
+- **incomplete or partial**: 20 (W01, W02, W03, W04, W05, P01, P02, P03, P04, P05, P06, P07, S01, S02, S03, S04, S05, S06, L01, L02)
 
 Comparison images: `renders/compare/<id>.jpg` (the building highlighted in yellow over the frames that see it best)
 and `renders/compare/overview_*.jpg` (footage | model overlay).

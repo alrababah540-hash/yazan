@@ -1,0 +1,97 @@
+{
+ "id": "W03",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D04",
+   "D05"
+  ],
+  "method": "white grid-facade tower on a podium (roof pool seen in frames)",
+  "frames": [
+   "f_00016",
+   "f_00032",
+   "f_00047"
+  ]
+ },
+ "masses": [
+  {
+   "id": "P",
+   "role": "podium",
+   "footprint": {
+    "value": [
+     [
+      -50.0,
+      -28.0
+     ],
+     [
+      50.0,
+      -28.0
+     ],
+     [
+      50.0,
+      28.0
+     ],
+     [
+      -50.0,
+      28.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); podium below z≈40-45"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "on the model base plane"
+   },
+   "height": {
+    "value": 40,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  },
+  {
+   "id": "T",
+   "role": "tower",
+   "footprint": {
+    "value": [
+     [
+      -37.5,
+      -20.5
+     ],
+     [
+      37.5,
+      -20.5
+     ],
+     [
+      37.5,
+      20.5
+     ],
+     [
+      -37.5,
+      20.5
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97)"
+   },
+   "base": {
+    "value": 40,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 127,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

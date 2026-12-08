@@ -1,0 +1,91 @@
+{
+ "schema_version": 1,
+ "slug": "makers-district",
+ "name": "Makers District",
+ "developer": "IMKAN",
+ "city": "Abu Dhabi",
+ "country": "United Arab Emirates",
+ "project_type": "mixed-use",
+ "outputs": [
+  "interactive",
+  "cinematic"
+ ],
+ "model_scale": null,
+ "geo": {
+  "anchor": null,
+  "true_north_deg": null,
+  "crs": null,
+  "note": "site-local metres: +X east, +Y north in Blender (+X east, -Z north in three.js)"
+ },
+ "status": "sources_received",
+ "created": "2026-12-08T07:33:24+00:00",
+ "updated": "2026-12-08T08:05:40+00:00",
+ "notes": "",
+ "pipeline": {
+  "frames_fps": 6
+ },
+ "review": {
+  "closeups": [
+   "S02",
+   "S03",
+   "S05",
+   "S06"
+  ],
+  "context": [
+   {
+    "name": "east_waterfront",
+    "title": "East waterfront: ring pier, breakwaters N/E, beach pools, lagoon pool, low-rise L01/L02",
+    "ids": [
+     "RING_PIER_A",
+     "RING_PIER_B",
+     "RING_PIER_LINK",
+     "BREAKWATER_N",
+     "BREAKWATER_E",
+     "POOL_E_BEACH",
+     "POOL_N_BEACH",
+     "POOL_LAGOON",
+     "L01",
+     "L02"
+    ]
+   },
+   {
+    "name": "south_marina",
+    "title": "South-east: breakwater S and marina pontoons",
+    "ids": [
+     "BREAKWATER_S",
+     "PONTOON_A",
+     "PONTOON_B"
+    ]
+   },
+   {
+    "name": "west_canal_roads",
+    "title": "West: canal loop, roads R1–R4, pool",
+    "ids": [
+     "CANAL",
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "POOL_W01"
+    ]
+   },
+   {
+    "name": "lawns",
+    "title": "Lawns, planting and the Pixel pool",
+    "ids": [
+     "LAWN_01",
+     "LAWN_02",
+     "LAWN_03",
+     "LAWN_05",
+     "LAWN_06",
+     "LAWN_07",
+     "LAWN_08",
+     "PLANTING_04",
+     "PLANTING_09",
+     "PLANTING_10",
+     "POOL_PIXEL_S"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "L02",
+ "units": "model_units",
+ "completeness": "partial",
+ "description": "low beach-club building with a pool deck (south-east beach)",
+ "evidence": {
+  "candidates": [],
+  "method": "low beach-club building with a pool deck (south-east beach)",
+  "frames": [
+   "orthophoto"
+  ]
+ },
+ "masses": [
+  {
+   "id": "M",
+   "role": "low-rise",
+   "footprint": {
+    "value": [
+     [
+      -19.6,
+      -21.8
+     ],
+     [
+      19.6,
+      -21.8
+     ],
+     [
+      19.6,
+      21.9
+     ],
+     [
+      -19.6,
+      21.9
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "outline traced on the base-plane orthophoto (tolerance ≈3 u); the pool on its deck is not modelled"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "ground"
+   },
+   "height": {
+    "value": 7,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points over the outline: 90th-97th percentile 5.6-8.2 u (few points)"
+   }
+  }
+ ]
+}

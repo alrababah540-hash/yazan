@@ -333,3 +333,54 @@ def seed_ground(p, source=None):
     _write_site(p, site)
     log(p, "seed", "site", "ground and sea from landcover.json", before, {k: site.get(k) for k in ("boundary", "water")}, action="seed")
     return {"boundary_vertices": len(site["boundary"]["value"]), "other_land_parts": len(lc["land"]) - 1}
+
+
+# ---------------------------------------------------------------- checkpoints
+CHECKPOINT_FILES = ["site.json", "project.json", "buildings/*.json", "export/site.glb", "export/validation.json",
+                    "models/reconstruction/reconstructed.json", "models/reconstruction/trace_*.json", "models/qa_report.json",
+                    "models/build_stats.json", "docs/geometry_log.jsonl", "docs/buildings_report.md", "docs/buildings_report.json",
+                    "docs/provenance.md", "docs/reconstruction_notes.md", "docs/open_questions.md", "docs/accuracy_notes.md"]
+
+
+def checkpoint(p, name, note=""):
+    """Copy the current geometry, model, original reconstruction, change log and reports to checkpoints/<name>/
+    with a sha256 manifest. Never overwrites an existing checkpoint; changes nothing else."""
+    import re
+    import shutil
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", name or ""):
+        raise ValueError("checkpoint name: letters, digits, . _ - only")
+    dst = p.path("checkpoints", name)
+    if dst.exists():
+        raise FileExistsError(f"checkpoint {name} exists (checkpoints are never overwritten)")
+    files = {}
+    for pat in CHECKPOINT_FILES:
+        for f in sorted(p.root.glob(pat)):
+            if f.is_file():
+                files[f.relative_to(p.root).as_posix()] = f
+    if "export/site.glb" not in files:
+        raise FileNotFoundError("no export/site.glb (run build + export first)")
+    man = {"name": name, "t": now(), "note": note, "units": calibration.describe(p), "version": version(p),
+           "restore": "copy site.json and buildings/ back (or apply them as a trace), then run build and export; "
+                      "the original reconstruction snapshot is models/reconstruction/reconstructed.json", "files": {}}
+    for rel, f in files.items():
+        out = dst / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, out)
+        man["files"][rel] = {"bytes": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+    (dst / "CHECKPOINT.json").write_text(json.dumps(man, indent=1, ensure_ascii=False) + "\n")
+    return {"checkpoint": f"checkpoints/{name}", "files": len(man["files"]), "version": man["version"]}
+
+
+def checkpoints(p):
+    """List checkpoints and verify every file against its manifest."""
+    out = []
+    base = p.path("checkpoints")
+    for d in sorted(base.iterdir()) if base.is_dir() else []:
+        mf = d / "CHECKPOINT.json"
+        if not mf.is_file():
+            continue
+        man = json.loads(mf.read_text())
+        bad = [r for r, v in man["files"].items()
+               if not (d / r).is_file() or hashlib.sha256((d / r).read_bytes()).hexdigest() != v["sha256"]]
+        out.append({"name": man["name"], "t": man["t"], "files": len(man["files"]), "intact": not bad, "bad": bad, "note": man.get("note", "")})
+    return out

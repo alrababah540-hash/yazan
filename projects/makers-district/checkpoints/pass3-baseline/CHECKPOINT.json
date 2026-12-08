@@ -1,0 +1,162 @@
+{
+ "name": "pass3-baseline",
+ "t": "2026-12-08T10:34:27+00:00",
+ "note": "Pass 3 geometry approved as the baseline (accuracy summary reviewed). 20 buildings and all site elements estimated; W04 = Sunstone unconfirmed; uncalibrated model units.",
+ "units": "model units (u), UNCALIBRATED: relative sizes and positions only, no real-world metres",
+ "version": "524bdab67206fd3a",
+ "restore": "copy site.json and buildings/ back (or apply them as a trace), then run build and export; the original reconstruction snapshot is models/reconstruction/reconstructed.json",
+ "files": {
+  "site.json": {
+   "bytes": 49094,
+   "sha256": "f1ac247f3fe84b398a8ab6d2c742bb7de73fc4ec121e18a096d79fb8de95aeae"
+  },
+  "project.json": {
+   "bytes": 1701,
+   "sha256": "dc2cf68e2ceec661920ea69dd582b118168e0c822f17459ad7565f984c795a3b"
+  },
+  "buildings/L01.json": {
+   "bytes": 1110,
+   "sha256": "2f498d92bf5a04ff77e25b066bb65098edf704358ee62cc47b426062108c2c3d"
+  },
+  "buildings/L02.json": {
+   "bytes": 1133,
+   "sha256": "b158daa0fffc0d84ff3d1a5115ce1cf1a6b40699bec3666a18ac4fff05b3c026"
+  },
+  "buildings/P01.json": {
+   "bytes": 1111,
+   "sha256": "fe16ad000bd339e27824f0ed2e6b9eaf0fad8df626551af1d0157bbd300dc986"
+  },
+  "buildings/P02.json": {
+   "bytes": 1112,
+   "sha256": "b81f439aa8ff06781e01c92754bde4360807a42503f9f3832d83c77aedcb0936"
+  },
+  "buildings/P03.json": {
+   "bytes": 1111,
+   "sha256": "a2b0e20cc96ab720a5ce34e187451c8ccb72875d40122925a45205e2fa15f849"
+  },
+  "buildings/P04.json": {
+   "bytes": 1111,
+   "sha256": "f6322c7c1cc91e9d31b613e3132f81a4d6830fcea41a7c86d4c16538406826c3"
+  },
+  "buildings/P05.json": {
+   "bytes": 1111,
+   "sha256": "1d1ac44e29e203b02da7007db33e3352f1b5ac59191fec0514ac32cd82cbf589"
+  },
+  "buildings/P06.json": {
+   "bytes": 1111,
+   "sha256": "e0ea644fa3cd6cadc5f7a673f6298ab8dcaf6fb8b815ab13f4dead95685f2166"
+  },
+  "buildings/P07.json": {
+   "bytes": 1111,
+   "sha256": "5437126fd9712498fc305548bc367d886dba04504ffd8b4d224776b1289c825c"
+  },
+  "buildings/S01.json": {
+   "bytes": 1098,
+   "sha256": "23214379f7df800eec74f8fe01a7f02d0a59caec5263ee55f598f91375db230e"
+  },
+  "buildings/S02.json": {
+   "bytes": 1622,
+   "sha256": "9f53e9ff40c46c3ce2f767e09c7798fa1849e98f120ba5f94bd844a0cdc6b54d"
+  },
+  "buildings/S03.json": {
+   "bytes": 1385,
+   "sha256": "2c4fabe22b3c3cf6d6a037d03cc3348e0611314f3849c54458981f14c23aa00f"
+  },
+  "buildings/S04.json": {
+   "bytes": 1081,
+   "sha256": "4d278e5f216ef00730217bb3d1aca0d73102c7ac50c9228491267af1ea3d8418"
+  },
+  "buildings/S05.json": {
+   "bytes": 9492,
+   "sha256": "e2f09050ed56c38b70adb87b882ed1f6ba0a2b49af54cf66b7d22349ee38f5ec"
+  },
+  "buildings/S06.json": {
+   "bytes": 2266,
+   "sha256": "7244e2ef0720ea5ff47585c225c4e4fdfcea13149963972911606008f5b8afc9"
+  },
+  "buildings/W01.json": {
+   "bytes": 1819,
+   "sha256": "7836ede277bb1714561b50648715ec6cec3776a80991103841781576f0fcc5a4"
+  },
+  "buildings/W02.json": {
+   "bytes": 1820,
+   "sha256": "181c002bb3810def567e79538237b41aff51e2c12a9dfd332ee8217067521bab"
+  },
+  "buildings/W03.json": {
+   "bytes": 1847,
+   "sha256": "4e84c1b1843ad9bb2caf5242975ce1561c1a8123a48d9ccfd88ea1e2c296a05c"
+  },
+  "buildings/W04.json": {
+   "bytes": 2013,
+   "sha256": "0f7979db7802eb26818d022a7268c03f7157e7b0ce505d0b11725f8d122dc34e"
+  },
+  "buildings/W05.json": {
+   "bytes": 1377,
+   "sha256": "0048b1536823c843e771f71ce89169a16d3f8aea6c64fd44f0b7ef65da656908"
+  },
+  "export/site.glb": {
+   "bytes": 138344,
+   "sha256": "8e2fb02ade6baf436daabf56338484f721e9f17a0e47ddf79fbdb8a491a5efd2"
+  },
+  "export/validation.json": {
+   "bytes": 487,
+   "sha256": "411f498707a539c816450e103b589676385ba4233822438a0a84671d41febaaf"
+  },
+  "models/reconstruction/reconstructed.json": {
+   "bytes": 49325,
+   "sha256": "6a504d8cd45b95a5c4ebc0018661ab3a21425dd72805da5e51f756f56b811ad7"
+  },
+  "models/reconstruction/trace_pass1.json": {
+   "bytes": 40898,
+   "sha256": "a55c8b2e845c3466569d4637c6e95b493e606f7ccc81736ea1adffbbe7fc7327"
+  },
+  "models/reconstruction/trace_pass2.json": {
+   "bytes": 26957,
+   "sha256": "80ce933524b78e475754869d501809193592e5222ab41d0556c3350842b5f604"
+  },
+  "models/reconstruction/trace_pass3.json": {
+   "bytes": 56423,
+   "sha256": "06bd2f1142ca31c8187b4294c40d994b734053a149e5ac139458bf1cd97ed90b"
+  },
+  "models/reconstruction/trace_pass3b.json": {
+   "bytes": 3031,
+   "sha256": "b7aff309eb3a54fa796ac62bd0d9a34a65fb987685c6cf89ecaf07e8bb2187fa"
+  },
+  "models/qa_report.json": {
+   "bytes": 41322,
+   "sha256": "8344dff428ef0a3e7a0cfff940d9549bab349da1898927e4ac590b38fc774256"
+  },
+  "models/build_stats.json": {
+   "bytes": 4063,
+   "sha256": "8e8b66e3ca6c95a58097feddbb9fa2958e624fd60a1f135c1f5628450dbf9191"
+  },
+  "docs/geometry_log.jsonl": {
+   "bytes": 233723,
+   "sha256": "2b859a6fc9b58d7e270a2261d3dd8a512b1898b121567c1376d5f50195741923"
+  },
+  "docs/buildings_report.md": {
+   "bytes": 6384,
+   "sha256": "e6e3e44140312cec1fa61d70ded79c55ed7e2bb669e714bd4dcaaf0554413f31"
+  },
+  "docs/buildings_report.json": {
+   "bytes": 22773,
+   "sha256": "4cb942f7f31c1d863444d70c4682089c8f614e1d837bd04da7288dfa536ed786"
+  },
+  "docs/provenance.md": {
+   "bytes": 35031,
+   "sha256": "b5c9e8d2836ff5624031eaf681b8472a85b55894a654cef41c015bfd01fa905b"
+  },
+  "docs/reconstruction_notes.md": {
+   "bytes": 11464,
+   "sha256": "a7c407d673e6a21aac15092d316a86f8f175a1b3669d977c8cd767693ce4ca45"
+  },
+  "docs/open_questions.md": {
+   "bytes": 3062,
+   "sha256": "4801b56c1a9ce3e9c30cf1a9f0df23c045ce00c22180659ee562b9f0cfaff294"
+  },
+  "docs/accuracy_notes.md": {
+   "bytes": 3389,
+   "sha256": "410d32bc7bb48c63ca560528de0afcce0cf729d0b45bb079a1e7f2de27bd4004"
+  }
+ }
+}

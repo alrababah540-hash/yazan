@@ -1,0 +1,239 @@
+{
+ "elements": {
+  "pool POOL_LAGOON": "estimated",
+  "pool POOL_N_BEACH": "estimated",
+  "pool POOL_E_BEACH": "estimated",
+  "pool POOL_W01": "estimated",
+  "pool POOL_PIXEL_S": "estimated",
+  "pool CANAL": "estimated",
+  "ground": "measured"
+ },
+ "buildings": {
+  "W01": {
+   "objects": [
+    "SM_W01_P_Mass",
+    "SM_W01_T_Mass"
+   ],
+   "tris": 22,
+   "top_m": 171.0,
+   "status_by_object": {
+    "SM_W01_P_Mass": "estimated",
+    "SM_W01_T_Mass": "estimated"
+   }
+  },
+  "W02": {
+   "objects": [
+    "SM_W02_P_Mass",
+    "SM_W02_T_Mass"
+   ],
+   "tris": 22,
+   "top_m": 168.0,
+   "status_by_object": {
+    "SM_W02_P_Mass": "estimated",
+    "SM_W02_T_Mass": "estimated"
+   }
+  },
+  "W03": {
+   "objects": [
+    "SM_W03_P_Mass",
+    "SM_W03_T_Mass"
+   ],
+   "tris": 22,
+   "top_m": 167.0,
+   "status_by_object": {
+    "SM_W03_P_Mass": "estimated",
+    "SM_W03_T_Mass": "estimated"
+   }
+  },
+  "W04": {
+   "objects": [
+    "SM_W04_L_Mass",
+    "SM_W04_T_Mass"
+   ],
+   "tris": 22,
+   "top_m": 141.0,
+   "status_by_object": {
+    "SM_W04_L_Mass": "estimated",
+    "SM_W04_T_Mass": "estimated"
+   }
+  },
+  "W05": {
+   "objects": [
+    "SM_W05_T_Mass"
+   ],
+   "tris": 10,
+   "top_m": 142.0,
+   "status_by_object": {
+    "SM_W05_T_Mass": "estimated"
+   }
+  },
+  "P01": {
+   "objects": [
+    "SM_P01_T_Mass"
+   ],
+   "tris": 10,
+   "top_m": 88.0,
+   "status_by_object": {
+    "SM_P01_T_Mass": "estimated"
+   }
+  },
+  "P02": {
+   "objects": [
+    "SM_P02_T_Mass"
+   ],
+   "tris": 10,
+   "top_m": 104.0,
+   "status_by_object": {
+    "SM_P02_T_Mass": "estimated"
+   }
+  },
+  "P03": {
+   "objects": [
+    "SM_P03_T_Mass"
+   ],
+   "tris": 10,
+   "top_m": 78.0,
+   "status_by_object": {
+    "SM_P03_T_Mass": "estimated"
+   }
+  },
+  "P04": {
+   "objects": [
+    "SM_P04_T_Mass"
+   ],
+   "tris": 10,
+   "top_m": 97.0,
+   "status_by_object": {
+    "SM_P04_T_Mass": "estimated"
+   }
+  },
+  "P05": {
+   "objects": [
+    "SM_P05_T_Mass"
+   ],
+   "tris": 10,
+   "top_m": 74.0,
+   "status_by_object": {
+    "SM_P05_T_Mass": "estimated"
+   }
+  },
+  "P06": {
+   "objects": [
+    "SM_P06_T_Mass"
+   ],
+   "tris": 10,
+   "top_m": 90.0,
+   "status_by_object": {
+    "SM_P06_T_Mass": "estimated"
+   }
+  },
+  "P07": {
+   "objects": [
+    "SM_P07_T_Mass"
+   ],
+   "tris": 10,
+   "top_m": 65.0,
+   "status_by_object": {
+    "SM_P07_T_Mass": "estimated"
+   }
+  },
+  "S01": {
+   "objects": [
+    "SM_S01_P_Mass"
+   ],
+   "tris": 10,
+   "top_m": 36.0,
+   "status_by_object": {
+    "SM_S01_P_Mass": "estimated"
+   }
+  },
+  "S02": {
+   "objects": [
+    "SM_S02_T_Mass"
+   ],
+   "tris": 110,
+   "top_m": 225.0,
+   "status_by_object": {
+    "SM_S02_T_Mass": "estimated"
+   }
+  },
+  "S03": {
+   "objects": [
+    "SM_S03_T_Mass"
+   ],
+   "tris": 278,
+   "top_m": 168.0,
+   "status_by_object": {
+    "SM_S03_T_Mass": "estimated"
+   }
+  },
+  "S04": {
+   "objects": [
+    "SM_S04_P_Mass"
+   ],
+   "tris": 10,
+   "top_m": 30.0,
+   "status_by_object": {
+    "SM_S04_P_Mass": "estimated"
+   }
+  },
+  "S05": {
+   "objects": [
+    "SM_S05_B1_Mass",
+    "SM_S05_R1_Mass",
+    "SM_S05_B2_Mass",
+    "SM_S05_R2_Mass",
+    "SM_S05_B3_Mass",
+    "SM_S05_R3_Mass",
+    "SM_S05_B4_Mass"
+   ],
+   "tris": 392,
+   "top_m": 182.0,
+   "status_by_object": {
+    "SM_S05_B1_Mass": "estimated",
+    "SM_S05_R1_Mass": "estimated",
+    "SM_S05_B2_Mass": "estimated",
+    "SM_S05_R2_Mass": "estimated",
+    "SM_S05_B3_Mass": "estimated",
+    "SM_S05_R3_Mass": "estimated",
+    "SM_S05_B4_Mass": "estimated"
+   }
+  },
+  "S06": {
+   "objects": [
+    "SM_S06_T_Mass"
+   ],
+   "tris": 108,
+   "top_m": 138.0,
+   "status_by_object": {
+    "SM_S06_T_Mass": "estimated"
+   }
+  },
+  "L01": {
+   "objects": [
+    "SM_L01_M_Mass"
+   ],
+   "tris": 10,
+   "top_m": 10.0,
+   "status_by_object": {
+    "SM_L01_M_Mass": "estimated"
+   }
+  },
+  "L02": {
+   "objects": [
+    "SM_L02_M_Mass"
+   ],
+   "tris": 10,
+   "top_m": 7.0,
+   "status_by_object": {
+    "SM_L02_M_Mass": "estimated"
+   }
+  }
+ },
+ "ok": true,
+ "tris_excl_trees": 3629,
+ "objects": 66,
+ "blend": "models/site.blend",
+ "glb": "models/site.raw.glb",
+ "glb_bytes": 363732
+}

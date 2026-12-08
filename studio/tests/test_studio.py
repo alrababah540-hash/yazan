@@ -365,6 +365,27 @@ class ModelUnits(unittest.TestCase):
         self.assertEqual(len(log), 2)
         self.assertEqual(len(log[-1]["before"]), 2)                           # removed item kept in the log
 
+    def test_checkpoint(self):
+        from studio.core import geometry
+        e, sp = self.spec("C01")
+        geometry.save_building(self.p, "C01", e, sp, "seed", who="test")
+        with self.assertRaises(FileNotFoundError):                            # needs the exported model
+            geometry.checkpoint(self.p, "cp1")
+        self.p.path("export").mkdir(exist_ok=True)
+        self.p.path("export", "site.glb").write_bytes(b"glTF-test")
+        r = geometry.checkpoint(self.p, "cp1", "baseline")
+        self.assertTrue(self.p.path("checkpoints", "cp1", "buildings", "C01.json").is_file())
+        self.assertTrue(self.p.path("checkpoints", "cp1", "export", "site.glb").is_file())
+        with self.assertRaises(FileExistsError):                              # never overwritten
+            geometry.checkpoint(self.p, "cp1")
+        with self.assertRaises(ValueError):
+            geometry.checkpoint(self.p, "../x")
+        cps = geometry.checkpoints(self.p)
+        self.assertEqual([(c["name"], c["intact"]) for c in cps], [("cp1", True)])
+        self.p.path("checkpoints", "cp1", "site.json").write_text("{}")         # tampering is detected
+        self.assertEqual(geometry.checkpoints(self.p)[0]["bad"], ["site.json"])
+        self.assertGreater(r["files"], 2)
+
     def test_projection_round_trip(self):
         import numpy as np
         from studio.core import reconstruction as R

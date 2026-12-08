@@ -1,0 +1,221 @@
+{
+ "note": "pass 3 fix: pontoon spine and arms merged into one outline each (QA z-fighting between overlapping pieces)",
+ "site_layers": {
+  "landscape": [
+   {
+    "id": "PONTOON_A1",
+    "remove": true
+   },
+   {
+    "id": "PONTOON_A2",
+    "remove": true
+   },
+   {
+    "id": "PONTOON_A3",
+    "remove": true
+   },
+   {
+    "id": "PONTOON_B1",
+    "remove": true
+   },
+   {
+    "id": "PONTOON_B2",
+    "remove": true
+   },
+   {
+    "id": "PONTOON_B3",
+    "remove": true
+   },
+   {
+    "id": "PONTOON_A",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       226.4,
+       -288.5
+      ],
+      [
+       225.8,
+       -285.4
+      ],
+      [
+       244.9,
+       -280.3
+      ],
+      [
+       237.0,
+       -259.7
+      ],
+      [
+       220.5,
+       -264.4
+      ],
+      [
+       219.6,
+       -261.6
+      ],
+      [
+       235.8,
+       -257.0
+      ],
+      [
+       233.6,
+       -250.5
+      ],
+      [
+       236.3,
+       -249.5
+      ],
+      [
+       239.0,
+       -256.1
+      ],
+      [
+       254.6,
+       -251.6
+      ],
+      [
+       255.4,
+       -254.4
+      ],
+      [
+       240.2,
+       -258.7
+      ],
+      [
+       240.1,
+       -259.4
+      ],
+      [
+       247.9,
+       -279.6
+      ],
+      [
+       263.5,
+       -275.5
+      ],
+      [
+       264.4,
+       -278.5
+      ],
+      [
+       249.1,
+       -282.5
+      ],
+      [
+       250.4,
+       -286.5
+      ],
+      [
+       247.7,
+       -287.5
+      ],
+      [
+       246.1,
+       -283.5
+      ],
+      [
+       245.6,
+       -283.4
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "marina pontoon (spine + arms) traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈3 u)"
+    }
+   },
+   {
+    "id": "PONTOON_B",
+    "kind": "hardscape",
+    "outline": {
+     "value": [
+      [
+       345.6,
+       -262.7
+      ],
+      [
+       335.8,
+       -246.4
+      ],
+      [
+       320.6,
+       -254.2
+      ],
+      [
+       319.4,
+       -251.6
+      ],
+      [
+       334.3,
+       -243.9
+      ],
+      [
+       323.2,
+       -225.7
+      ],
+      [
+       306.6,
+       -233.4
+      ],
+      [
+       305.4,
+       -230.6
+      ],
+      [
+       321.6,
+       -223.0
+      ],
+      [
+       316.7,
+       -214.8
+      ],
+      [
+       319.4,
+       -213.3
+      ],
+      [
+       324.5,
+       -221.7
+      ],
+      [
+       335.4,
+       -216.6
+      ],
+      [
+       336.6,
+       -219.4
+      ],
+      [
+       326.1,
+       -224.5
+      ],
+      [
+       337.0,
+       -242.5
+      ],
+      [
+       344.3,
+       -238.7
+      ],
+      [
+       345.6,
+       -241.4
+      ],
+      [
+       338.6,
+       -245.2
+      ],
+      [
+       348.3,
+       -261.2
+      ]
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "marina pontoon (spine + arms) traced on the orthophoto (renders/ortho.jpg) of the base plane (tolerance ≈3 u)"
+    }
+   }
+  ]
+ }
+}

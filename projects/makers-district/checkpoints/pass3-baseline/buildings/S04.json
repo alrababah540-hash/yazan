@@ -1,0 +1,57 @@
+{
+ "id": "S04",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D27",
+   "D29"
+  ],
+  "method": "podium of the stacked and wavy towers",
+  "frames": [
+   "photo 2005",
+   "f_00115"
+  ]
+ },
+ "masses": [
+  {
+   "id": "P",
+   "role": "podium",
+   "footprint": {
+    "value": [
+     [
+      -40.0,
+      -124.0
+     ],
+     [
+      40.0,
+      -124.0
+     ],
+     [
+      40.0,
+      124.0
+     ],
+     [
+      -40.0,
+      124.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents (P3-P97); low podium under the stacked and wavy towers (photo 2005)"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "on the model base plane"
+   },
+   "height": {
+    "value": 30,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

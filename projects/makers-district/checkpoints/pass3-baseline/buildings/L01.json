@@ -1,0 +1,54 @@
+{
+ "id": "L01",
+ "units": "model_units",
+ "completeness": "partial",
+ "description": "long low beach building on the east beach",
+ "evidence": {
+  "candidates": [],
+  "method": "long low beach building on the east beach",
+  "frames": [
+   "orthophoto"
+  ]
+ },
+ "masses": [
+  {
+   "id": "M",
+   "role": "low-rise",
+   "footprint": {
+    "value": [
+     [
+      -11.8,
+      85.4
+     ],
+     [
+      27.3,
+      -81.8
+     ],
+     [
+      11.8,
+      -85.4
+     ],
+     [
+      -27.3,
+      81.8
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "outline traced on the base-plane orthophoto (tolerance ≈3 u); terraces and canopies not modelled"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "ground"
+   },
+   "height": {
+    "value": 10,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points over the outline: median 2, 97th percentile 11.6 u (few points; range 7-12)"
+   }
+  }
+ ]
+}

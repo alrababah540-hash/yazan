@@ -1,0 +1,2113 @@
+{
+ "t": "2026-12-08T08:38:23+00:00",
+ "units": "model_units",
+ "buildings": {
+  "W01": {
+   "entry": {
+    "id": "W01",
+    "group": "Waterfront",
+    "origin": {
+     "candidate": "D01",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -461,
+      191
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/W01.json",
+    "revision": 1,
+    "edited": {
+     "t": "2026-12-08T08:24:02+00:00",
+     "who": "reconstruction",
+     "note": "reconstruction pass 1: blue-lit tower on a podium"
+    }
+   },
+   "spec": {
+    "id": "W01",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D01"
+     ],
+     "method": "blue-lit tower on a podium",
+     "frames": [
+      "f_00016",
+      "f_00032",
+      "f_00047"
+     ]
+    },
+    "masses": [
+     {
+      "id": "P",
+      "role": "podium",
+      "footprint": {
+       "value": [
+        [
+         -33.5,
+         -26.0
+        ],
+        [
+         33.5,
+         -26.0
+        ],
+        [
+         33.5,
+         26.0
+        ],
+        [
+         -33.5,
+         26.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); podium wider than the tower below z≈30"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 30,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     },
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -26.0,
+         -20.0
+        ],
+        [
+         26.0,
+         -20.0
+        ],
+        [
+         26.0,
+         20.0
+        ],
+        [
+         -26.0,
+         20.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97)"
+      },
+      "base": {
+       "value": 30,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 141,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "W02": {
+   "entry": {
+    "id": "W02",
+    "group": "Waterfront",
+    "origin": {
+     "candidate": "D02,D03",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -350,
+      182
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/W02.json",
+    "revision": 1,
+    "edited": {
+     "t": "2026-12-08T08:24:02+00:00",
+     "who": "reconstruction",
+     "note": "reconstruction pass 1: white grid-facade tower on a podium"
+    }
+   },
+   "spec": {
+    "id": "W02",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D02",
+      "D03"
+     ],
+     "method": "white grid-facade tower on a podium",
+     "frames": [
+      "f_00016",
+      "f_00032",
+      "f_00047"
+     ]
+    },
+    "masses": [
+     {
+      "id": "P",
+      "role": "podium",
+      "footprint": {
+       "value": [
+        [
+         -52.0,
+         -28.0
+        ],
+        [
+         52.0,
+         -28.0
+        ],
+        [
+         52.0,
+         28.0
+        ],
+        [
+         -52.0,
+         28.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); podium below z≈40-45"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 40,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     },
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -38.0,
+         -21.0
+        ],
+        [
+         38.0,
+         -21.0
+        ],
+        [
+         38.0,
+         21.0
+        ],
+        [
+         -38.0,
+         21.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97)"
+      },
+      "base": {
+       "value": 40,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 128,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "W03": {
+   "entry": {
+    "id": "W03",
+    "group": "Waterfront",
+    "origin": {
+     "candidate": "D04,D05",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -224,
+      184
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/W03.json",
+    "revision": 1,
+    "edited": {
+     "t": "2026-12-08T08:24:02+00:00",
+     "who": "reconstruction",
+     "note": "reconstruction pass 1: white grid-facade tower on a podium (roof pool seen in frames)"
+    }
+   },
+   "spec": {
+    "id": "W03",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D04",
+      "D05"
+     ],
+     "method": "white grid-facade tower on a podium (roof pool seen in frames)",
+     "frames": [
+      "f_00016",
+      "f_00032",
+      "f_00047"
+     ]
+    },
+    "masses": [
+     {
+      "id": "P",
+      "role": "podium",
+      "footprint": {
+       "value": [
+        [
+         -50.0,
+         -28.0
+        ],
+        [
+         50.0,
+         -28.0
+        ],
+        [
+         50.0,
+         28.0
+        ],
+        [
+         -50.0,
+         28.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); podium below z≈40-45"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 40,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     },
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -37.5,
+         -20.5
+        ],
+        [
+         37.5,
+         -20.5
+        ],
+        [
+         37.5,
+         20.5
+        ],
+        [
+         -37.5,
+         20.5
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97)"
+      },
+      "base": {
+       "value": 40,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 127,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "W04": {
+   "entry": {
+    "id": "W04",
+    "group": "Waterfront",
+    "origin": {
+     "candidate": "D08,D09,D11",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -90,
+      173
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "name": "Sunstone",
+    "name_status": "estimated",
+    "name_source": "brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf#p3 (visual match with model_photos/model_photo_2000.jpg)",
+    "spec": "buildings/W04.json",
+    "revision": 1,
+    "edited": {
+     "t": "2026-12-08T08:24:02+00:00",
+     "who": "reconstruction",
+     "note": "reconstruction pass 1: stepped slab building: lower slab + taller slab"
+    }
+   },
+   "spec": {
+    "id": "W04",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D08",
+      "D09",
+      "D11"
+     ],
+     "method": "stepped slab building: lower slab + taller slab",
+     "frames": [
+      "f_00016",
+      "f_00032",
+      "photo 2000"
+     ]
+    },
+    "masses": [
+     {
+      "id": "L",
+      "role": "lower slab",
+      "footprint": {
+       "value": [
+        [
+         -50.5,
+         -33.0
+        ],
+        [
+         50.5,
+         -33.0
+        ],
+        [
+         50.5,
+         33.0
+        ],
+        [
+         -50.5,
+         33.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); full depth up to z≈75-80 (lower slab, roof pool in photo 2000)"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 78,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     },
+     {
+      "id": "T",
+      "role": "tower slab",
+      "footprint": {
+       "value": [
+        [
+         -50.5,
+         -33.0
+        ],
+        [
+         50.5,
+         -33.0
+        ],
+        [
+         50.5,
+         7.0
+        ],
+        [
+         -50.5,
+         7.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); above z≈80 only the water-side slab remains (twin slabs joined at the top in photo 2000 are drawn as one plain slab)"
+      },
+      "base": {
+       "value": 78,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 63,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "W05": {
+   "entry": {
+    "id": "W05",
+    "group": "Waterfront",
+    "origin": {
+     "candidate": "D15",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      28,
+      158
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/W05.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: note corrected from photo 2001"
+    }
+   },
+   "spec": {
+    "id": "W05",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D15"
+     ],
+     "method": "purple-lit tower of shifted stacked blocks (drawn as one mass)",
+     "frames": [
+      "f_00077",
+      "f_00047"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -29.0,
+         -23.5
+        ],
+        [
+         29.0,
+         -23.5
+        ],
+        [
+         29.0,
+         23.5
+        ],
+        [
+         -29.0,
+         23.5
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents; the shifted stacked blocks in photo 2001 are not modelled (photo 2001 is not registered, so their directions cannot be placed)"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 142,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "P01": {
+   "entry": {
+    "id": "P01",
+    "group": "Pixel",
+    "origin": {
+     "candidate": "D06",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -115,
+      -23
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": -2,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/P01.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
+    }
+   },
+   "spec": {
+    "id": "P01",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D06"
+     ],
+     "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+     "frames": [
+      "f_00032",
+      "f_00047",
+      "photo 2003"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -20.5,
+         -17.5
+        ],
+        [
+         20.5,
+         -17.5
+        ],
+        [
+         20.5,
+         17.5
+        ],
+        [
+         -20.5,
+         17.5
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 88,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "P02": {
+   "entry": {
+    "id": "P02",
+    "group": "Pixel",
+    "origin": {
+     "candidate": "D07",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -97,
+      -93
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 9,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/P02.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
+    }
+   },
+   "spec": {
+    "id": "P02",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D07"
+     ],
+     "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+     "frames": [
+      "f_00032",
+      "f_00047",
+      "photo 2003"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -24.0,
+         -21.0
+        ],
+        [
+         24.0,
+         -21.0
+        ],
+        [
+         24.0,
+         21.0
+        ],
+        [
+         -24.0,
+         21.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 104,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "P03": {
+   "entry": {
+    "id": "P03",
+    "group": "Pixel",
+    "origin": {
+     "candidate": "D10",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -68,
+      40
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 6,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/P03.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
+    }
+   },
+   "spec": {
+    "id": "P03",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D10"
+     ],
+     "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+     "frames": [
+      "f_00032",
+      "f_00047",
+      "photo 2003"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -22.0,
+         -19.5
+        ],
+        [
+         22.0,
+         -19.5
+        ],
+        [
+         22.0,
+         19.5
+        ],
+        [
+         -22.0,
+         19.5
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 78,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "P04": {
+   "entry": {
+    "id": "P04",
+    "group": "Pixel",
+    "origin": {
+     "candidate": "D12",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -33,
+      -72
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": -14,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/P04.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
+    }
+   },
+   "spec": {
+    "id": "P04",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D12"
+     ],
+     "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+     "frames": [
+      "f_00032",
+      "f_00047",
+      "photo 2003"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -26.5,
+         -25.0
+        ],
+        [
+         26.5,
+         -25.0
+        ],
+        [
+         26.5,
+         25.0
+        ],
+        [
+         -26.5,
+         25.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 97,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "P05": {
+   "entry": {
+    "id": "P05",
+    "group": "Pixel",
+    "origin": {
+     "candidate": "D13",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      -4,
+      44
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": -8,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/P05.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
+    }
+   },
+   "spec": {
+    "id": "P05",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D13"
+     ],
+     "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+     "frames": [
+      "f_00032",
+      "f_00047",
+      "photo 2003"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -22.0,
+         -20.5
+        ],
+        [
+         22.0,
+         -20.5
+        ],
+        [
+         22.0,
+         20.5
+        ],
+        [
+         -22.0,
+         20.5
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 74,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "P06": {
+   "entry": {
+    "id": "P06",
+    "group": "Pixel",
+    "origin": {
+     "candidate": "D14",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      10,
+      -41
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": -9,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/P06.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
+    }
+   },
+   "spec": {
+    "id": "P06",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D14"
+     ],
+     "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+     "frames": [
+      "f_00032",
+      "f_00047",
+      "photo 2003"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -25.5,
+         -22.5
+        ],
+        [
+         25.5,
+         -22.5
+        ],
+        [
+         25.5,
+         22.5
+        ],
+        [
+         -25.5,
+         22.5
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 90,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "P07": {
+   "entry": {
+    "id": "P07",
+    "group": "Pixel",
+    "origin": {
+     "candidate": "D16",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      59,
+      5
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": -6,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/P07.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
+    }
+   },
+   "spec": {
+    "id": "P07",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D16"
+     ],
+     "method": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
+     "frames": [
+      "f_00032",
+      "f_00047",
+      "photo 2003"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -23.0,
+         -21.0
+        ],
+        [
+         23.0,
+         -21.0
+        ],
+        [
+         23.0,
+         21.0
+        ],
+        [
+         -23.0,
+         21.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 65,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "S01": {
+   "entry": {
+    "id": "S01",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D19,D20,D21,D25",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      194,
+      150
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/S01.json",
+    "revision": 1,
+    "edited": {
+     "t": "2026-12-08T08:24:02+00:00",
+     "who": "reconstruction",
+     "note": "reconstruction pass 1: shared podium of the twin twisted towers"
+    }
+   },
+   "spec": {
+    "id": "S01",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D19",
+      "D20",
+      "D21",
+      "D25"
+     ],
+     "method": "shared podium of the twin twisted towers",
+     "frames": [
+      "photo 2008",
+      "f_00088"
+     ]
+    },
+    "masses": [
+     {
+      "id": "P",
+      "role": "podium",
+      "footprint": {
+       "value": [
+        [
+         -93.0,
+         -44.0
+        ],
+        [
+         93.0,
+         -44.0
+        ],
+        [
+         93.0,
+         44.0
+        ],
+        [
+         -93.0,
+         44.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); shared podium of the twin twisted towers (z 20-40 band)"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 36,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "S02": {
+   "entry": {
+    "id": "S02",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D22,D23,D24",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      231,
+      142
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/S02.json",
+    "revision": 1,
+    "edited": {
+     "t": "2026-12-08T08:24:02+00:00",
+     "who": "reconstruction",
+     "note": "reconstruction pass 1: tall twisted tower (taller of the twin towers)"
+    }
+   },
+   "spec": {
+    "id": "S02",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D22",
+      "D23",
+      "D24"
+     ],
+     "method": "tall twisted tower (taller of the twin towers)",
+     "frames": [
+      "f_00088",
+      "f_00077",
+      "photo 2007",
+      "photo 2008"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -32.0,
+         -24.0
+        ],
+        [
+         32.0,
+         -24.0
+        ],
+        [
+         32.0,
+         24.0
+        ],
+        [
+         -32.0,
+         24.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97)"
+      },
+      "base": {
+       "value": 36,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 192,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      },
+      "twist_deg": {
+       "value": 30,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "twist visible in frames and photos 2007/2008; magnitude and direction are a visual estimate (glass gives too few SfM points to measure it)"
+      }
+     }
+    ]
+   }
+  },
+  "S03": {
+   "entry": {
+    "id": "S03",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D17,D18",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      131,
+      141
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/S03.json",
+    "revision": 1,
+    "edited": {
+     "t": "2026-12-08T08:24:02+00:00",
+     "who": "reconstruction",
+     "note": "reconstruction pass 1: second twisted tower (lower of the twin towers)"
+    }
+   },
+   "spec": {
+    "id": "S03",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D17",
+      "D18"
+     ],
+     "method": "second twisted tower (lower of the twin towers)",
+     "frames": [
+      "f_00077",
+      "photo 2008"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -26.0,
+         -23.0
+        ],
+        [
+         26.0,
+         -23.0
+        ],
+        [
+         26.0,
+         23.0
+        ],
+        [
+         -26.0,
+         23.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97)"
+      },
+      "base": {
+       "value": 36,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 132,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      },
+      "twist_deg": {
+       "value": 30,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "twist visible in frames and photos 2007/2008; magnitude and direction are a visual estimate (glass gives too few SfM points to measure it)"
+      }
+     }
+    ]
+   }
+  },
+  "S04": {
+   "entry": {
+    "id": "S04",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D27,D29",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      341,
+      -18
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/S04.json",
+    "revision": 1,
+    "edited": {
+     "t": "2026-12-08T08:24:02+00:00",
+     "who": "reconstruction",
+     "note": "reconstruction pass 1: podium of the stacked and wavy towers"
+    }
+   },
+   "spec": {
+    "id": "S04",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D27",
+      "D29"
+     ],
+     "method": "podium of the stacked and wavy towers",
+     "frames": [
+      "photo 2005",
+      "f_00115"
+     ]
+    },
+    "masses": [
+     {
+      "id": "P",
+      "role": "podium",
+      "footprint": {
+       "value": [
+        [
+         -40.0,
+         -124.0
+        ],
+        [
+         40.0,
+         -124.0
+        ],
+        [
+         40.0,
+         124.0
+        ],
+        [
+         -40.0,
+         124.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "SfM points, per-height-band extents (P3-P97); low podium under the stacked and wavy towers (photo 2005)"
+      },
+      "base": {
+       "value": 0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "on the model base plane"
+      },
+      "height": {
+       "value": 30,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  },
+  "S05": {
+   "entry": {
+    "id": "S05",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D28,D31",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      340,
+      48
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centre of the traced footprint, site frame (u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "footprint axis from point bands"
+    },
+    "spec": "buildings/S05.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: stacked blocks and recesses from photo 2009 (rounded-triangle plan and small lateral offsets of the blocks are not modelled)"
+    }
+   },
+   "spec": {
+    "id": "S05",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D28",
+      "D31"
+     ],
+     "method": "stacked tower: 4 wide blocks separated by 3 narrow recessed bands (photo 2009)",
+     "frames": [
+      "photo 2009",
+      "photo 2005",
+      "photo 2006",
+      "f_00115"
+     ]
+    },
+    "masses": [
+     {
+      "id": "B1",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         47.0
+        ],
+        [
+         -31.0,
+         47.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "plan extents from SfM point bands (balcony edges)"
+      },
+      "base": {
+       "value": 30.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the podium S04"
+      },
+      "height": {
+       "value": 57.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R1",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         34.8
+        ],
+        [
+         -22.9,
+         34.8
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+      },
+      "base": {
+       "value": 87.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 6.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B2",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         47.0
+        ],
+        [
+         -31.0,
+         47.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "plan extents from SfM point bands (balcony edges)"
+      },
+      "base": {
+       "value": 93.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 23.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R2",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         34.8
+        ],
+        [
+         -22.9,
+         34.8
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+      },
+      "base": {
+       "value": 116.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 6.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B3",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         47.0
+        ],
+        [
+         -31.0,
+         47.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "plan extents from SfM point bands (balcony edges)"
+      },
+      "base": {
+       "value": 122.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 27.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R3",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         34.8
+        ],
+        [
+         -22.9,
+         34.8
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+      },
+      "base": {
+       "value": 149.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 4.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B4",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         47.0
+        ],
+        [
+         -31.0,
+         47.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "plan extents from SfM point bands (balcony edges)"
+      },
+      "base": {
+       "value": 153.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 29.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     }
+    ]
+   }
+  },
+  "S06": {
+   "entry": {
+    "id": "S06",
+    "group": "Southern point",
+    "origin": {
+     "candidate": "D30,D32",
+     "method": "traced (pass 1): SfM point bands + frame overlays"
+    },
+    "position": {
+     "value": [
+      346.7,
+      -77.9
+     ],
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "centroid of the SfM points of the slab (z 40-140 u)"
+    },
+    "rotation_deg": {
+     "value": 0,
+     "status": "estimated",
+     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+     "note": "plan drawn directly in site axes"
+    },
+    "spec": "buildings/S06.json",
+    "revision": 2,
+    "edited": {
+     "t": "2026-12-08T08:37:31+00:00",
+     "who": "reconstruction",
+     "note": "pass 2: curved plan fitted to the SfM point arc"
+    }
+   },
+   "spec": {
+    "id": "S06",
+    "units": "model_units",
+    "completeness": "partial",
+    "evidence": {
+     "candidates": [
+      "D30",
+      "D32"
+     ],
+     "method": "wavy-facade tower: curved slab",
+     "frames": [
+      "f_00115",
+      "f_00125",
+      "photo 2006",
+      "photo 2009"
+     ]
+    },
+    "masses": [
+     {
+      "id": "T",
+      "role": "tower",
+      "footprint": {
+       "value": [
+        [
+         -45.0,
+         -38.7
+        ],
+        [
+         -38.9,
+         -32.0
+        ],
+        [
+         -33.2,
+         -25.0
+        ],
+        [
+         -27.9,
+         -17.9
+        ],
+        [
+         -23.0,
+         -10.6
+        ],
+        [
+         -18.5,
+         -3.2
+        ],
+        [
+         -14.3,
+         4.5
+        ],
+        [
+         -10.6,
+         12.3
+        ],
+        [
+         -7.2,
+         20.4
+        ],
+        [
+         -4.2,
+         28.6
+        ],
+        [
+         -1.5,
+         37.1
+        ],
+        [
+         0.7,
+         45.8
+        ],
+        [
+         2.6,
+         54.7
+        ],
+        [
+         38.0,
+         48.1
+        ],
+        [
+         35.8,
+         37.6
+        ],
+        [
+         33.1,
+         27.2
+        ],
+        [
+         30.0,
+         17.1
+        ],
+        [
+         26.4,
+         7.2
+        ],
+        [
+         22.3,
+         -2.4
+        ],
+        [
+         17.8,
+         -11.9
+        ],
+        [
+         12.8,
+         -21.1
+        ],
+        [
+         7.4,
+         -30.1
+        ],
+        [
+         1.5,
+         -38.8
+        ],
+        [
+         -4.9,
+         -47.3
+        ],
+        [
+         -11.6,
+         -55.5
+        ],
+        [
+         -18.9,
+         -63.5
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "curved slab: centreline = quadratic fit to SfM points z 40-140 u (bows ≈8-10 u over 115 u), thickness 36 u (P5-P95 spread); the waisted/flared elevation in photos 2005/2009 is not modelled"
+      },
+      "base": {
+       "value": 30,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 108,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top = 97th-99th percentile of the building's SfM point heights"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

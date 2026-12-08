@@ -1,0 +1,58 @@
+{
+ "id": "W05",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D15"
+  ],
+  "method": "purple-lit tower of shifted stacked blocks (drawn as one mass)",
+  "frames": [
+   "f_00077",
+   "f_00047",
+   "f_00056",
+   "f_00070"
+  ]
+ },
+ "masses": [
+  {
+   "id": "T",
+   "role": "tower",
+   "footprint": {
+    "value": [
+     [
+      -29.0,
+      -23.5
+     ],
+     [
+      29.0,
+      -23.5
+     ],
+     [
+      29.0,
+      23.5
+     ],
+     [
+      -29.0,
+      23.5
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "SfM points, per-height-band extents. The shifted stacked blocks seen in photo 2001 and in registered frames 052 and 064 are not modelled: their offsets are only 2-4 px in the registered frames, the lower floors are hidden and the SfM height bands shift by at most about 3 u (noise level), so they cannot be reconstructed reliably from this footage (pass 3 review)"
+   },
+   "base": {
+    "value": 0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "on the model base plane"
+   },
+   "height": {
+    "value": 142,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top = 97th-99th percentile of the building's SfM point heights"
+   }
+  }
+ ]
+}

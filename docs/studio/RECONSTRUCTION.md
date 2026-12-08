@@ -120,3 +120,16 @@ The interactive viewer (`/viewer/?project=<slug>`, see `VIEWER.md`) follows the 
 - **Tall buildings lean in the orthophoto,** because it is a projection onto the base plane. Use it for the ground (roads, water, beach), not for roof outlines.
 - **Twist and taper** are read from outlines at several heights and checked in frames. They stay `estimated`.
 - **Only what the footage shows can be traced.** Unseen backs of buildings are completed as the simplest consistent mass, and the building is marked `partial`.
+
+## Checkpoints
+
+```
+python3 -m studio geometry <slug> checkpoint --name pass3-baseline --note "why"
+python3 -m studio geometry <slug> checkpoints          # list + verify every file against its sha256
+```
+
+A checkpoint copies `site.json`, `project.json`, `buildings/*.json`, `export/site.glb`, the original reconstruction
+snapshot, the trace files, the QA/build stats, the geometry change log and the reports into
+`checkpoints/<name>/` with `CHECKPOINT.json` (sha256 per file). It never overwrites an existing checkpoint and
+changes nothing else. Checkpoints are tracked in git (small). To restore: copy `site.json` and `buildings/` back,
+or apply them as a trace, then run `build` and `export`.

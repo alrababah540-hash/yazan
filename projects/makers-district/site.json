@@ -449,11 +449,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/W05.json",
-   "revision": 2,
+   "revision": 4,
    "edited": {
-    "t": "2026-12-08T08:37:31+00:00",
+    "t": "2026-12-08T10:33:19+00:00",
     "who": "reconstruction",
-    "note": "pass 2: note corrected from photo 2001"
+    "note": "documentation only: W05 note reworded (no separator inside the sentence); no geometric value changed"
    }
   },
   {

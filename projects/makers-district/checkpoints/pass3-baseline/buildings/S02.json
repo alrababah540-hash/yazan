@@ -1,0 +1,64 @@
+{
+ "id": "S02",
+ "units": "model_units",
+ "completeness": "partial",
+ "evidence": {
+  "candidates": [
+   "D22",
+   "D23",
+   "D24"
+  ],
+  "method": "twisted triangular tower",
+  "frames": [
+   "f_00077",
+   "f_00001",
+   "f_00110",
+   "f_00127",
+   "photo 2007",
+   "photo 2008"
+  ]
+ },
+ "masses": [
+  {
+   "id": "T",
+   "role": "tower",
+   "footprint": {
+    "value": [
+     [
+      27.4,
+      -12.9
+     ],
+     [
+      -40.4,
+      -19.0
+     ],
+     [
+      13.0,
+      31.9
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "triangular plan (rounded corners not modelled): roof corners picked in frame 070_f_00077 and back-projected at z=225, then size/rotation/offset fitted to silhouette marks in 4 frames (070, 012, 103, 120; 8.4 px RMS); base triangle = roof triangle turned back by the twist"
+   },
+   "base": {
+    "value": 36,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the podium S01"
+   },
+   "height": {
+    "value": 189,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top 225 u: roof corners and the 97th percentile of SfM heights (224); range 220-228"
+   },
+   "twist_deg": {
+    "value": -35,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "clockwise seen from above, base to top. Silhouettes cannot pin it (flat between -45 and +45); shaded test renders in frames 070/012/103 match -30..-45 (opposite hand to S03). Visual estimate"
+   }
+  }
+ ]
+}

@@ -307,14 +307,14 @@ def uv_all(objs):
             bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def add_lofted(bm, fp, z0, h, twist_deg=0.0, top_scale=1.0):
+def add_lofted(bm, fp, z0, h, twist_deg=0.0, top_scale=1.0, bottom=False):
     """Plain mass: footprint lofted from z0 to z0+h, rotated by twist_deg and scaled by top_scale about the
-    footprint centroid (linearly with height; one ring per ~6 degrees of twist). No bottom face."""
+    footprint centroid (linearly with height; one ring per 2 degrees of twist, so twisted towers read smoothly). No bottom face."""
     if poly_area(fp) < 0:
         fp = list(reversed(fp))
     cx = sum(p[0] for p in fp) / len(fp)
     cy = sum(p[1] for p in fp) / len(fp)
-    n = max(1, int(abs(twist_deg) / 6) + 1) if (twist_deg or top_scale != 1.0) else 1
+    n = max(1, int(abs(twist_deg) / 2) + 1) if (twist_deg or top_scale != 1.0) else 1
     rings = []
     for i in range(n + 1):
         f = i / n
@@ -331,6 +331,8 @@ def add_lofted(bm, fp, z0, h, twist_deg=0.0, top_scale=1.0):
             j = (i + 1) % m
             bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
     bm.faces.new(rings[-1])
+    if bottom:                     # underside of a mass that does not stand on the ground (overhangs stay closed)
+        bm.faces.new(list(reversed(rings[0])))
 
 
 def build_masses(s, B):
@@ -346,7 +348,7 @@ def build_masses(s, B):
         tw = float(s.get(f"{pre}.twist_deg")) if s.has(f"{pre}.twist_deg") else 0.0
         ts = float(s.get(f"{pre}.top_scale")) if s.has(f"{pre}.top_scale") else 1.0
         bm = bmesh.new()
-        add_lofted(bm, fp, z0, h, tw, ts)
+        add_lofted(bm, fp, z0, h, tw, ts, bottom=z0 > 0)
         ob = B.emit(f"SM_{bid}_{mid}_Mass", bm, mats()["massing"], s.take())
         if ob is not None:
             ob["mass_role"] = m.get("role", "")

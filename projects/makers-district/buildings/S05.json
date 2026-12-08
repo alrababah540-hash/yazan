@@ -7,18 +7,18 @@
    "D28",
    "D31"
   ],
-  "method": "gold-lit stacked tower",
+  "method": "stacked tower: 4 wide blocks separated by 3 narrow recessed bands (photo 2009)",
   "frames": [
-   "f_00115",
-   "f_00125",
+   "photo 2009",
    "photo 2005",
-   "photo 2009"
+   "photo 2006",
+   "f_00115"
   ]
  },
  "masses": [
   {
-   "id": "T",
-   "role": "tower",
+   "id": "B1",
+   "role": "block",
    "footprint": {
     "value": [
      [
@@ -40,19 +40,253 @@
     ],
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "SfM points, per-height-band extents (P3-P97); rounded-triangle plan with offset stacked blocks in frames, drawn as one plain mass"
+    "note": "plan extents from SfM point bands (balcony edges)"
    },
    "base": {
-    "value": 30,
+    "value": 30.0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the podium S04"
+   },
+   "height": {
+    "value": 57.0,
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+   }
+  },
+  {
+   "id": "R1",
+   "role": "recess",
+   "footprint": {
+    "value": [
+     [
+      -22.9,
+      -34.8
+     ],
+     [
+      22.9,
+      -34.8
+     ],
+     [
+      22.9,
+      34.8
+     ],
+     [
+      -22.9,
+      34.8
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+   },
+   "base": {
+    "value": 87.0,
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
     "note": "top of the mass below"
    },
    "height": {
-    "value": 152,
+    "value": 6.0,
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+   }
+  },
+  {
+   "id": "B2",
+   "role": "block",
+   "footprint": {
+    "value": [
+     [
+      -31.0,
+      -47.0
+     ],
+     [
+      31.0,
+      -47.0
+     ],
+     [
+      31.0,
+      47.0
+     ],
+     [
+      -31.0,
+      47.0
+     ]
+    ],
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "top = 97th-99th percentile of the building's SfM point heights"
+    "note": "plan extents from SfM point bands (balcony edges)"
+   },
+   "base": {
+    "value": 93.0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 23.0,
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+   }
+  },
+  {
+   "id": "R2",
+   "role": "recess",
+   "footprint": {
+    "value": [
+     [
+      -22.9,
+      -34.8
+     ],
+     [
+      22.9,
+      -34.8
+     ],
+     [
+      22.9,
+      34.8
+     ],
+     [
+      -22.9,
+      34.8
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+   },
+   "base": {
+    "value": 116.0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 6.0,
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+   }
+  },
+  {
+   "id": "B3",
+   "role": "block",
+   "footprint": {
+    "value": [
+     [
+      -31.0,
+      -47.0
+     ],
+     [
+      31.0,
+      -47.0
+     ],
+     [
+      31.0,
+      47.0
+     ],
+     [
+      -31.0,
+      47.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "plan extents from SfM point bands (balcony edges)"
+   },
+   "base": {
+    "value": 122.0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 27.0,
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+   }
+  },
+  {
+   "id": "R3",
+   "role": "recess",
+   "footprint": {
+    "value": [
+     [
+      -22.9,
+      -34.8
+     ],
+     [
+      22.9,
+      -34.8
+     ],
+     [
+      22.9,
+      34.8
+     ],
+     [
+      -22.9,
+      34.8
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+   },
+   "base": {
+    "value": 149.0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 4.0,
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+   }
+  },
+  {
+   "id": "B4",
+   "role": "block",
+   "footprint": {
+    "value": [
+     [
+      -31.0,
+      -47.0
+     ],
+     [
+      31.0,
+      -47.0
+     ],
+     [
+      31.0,
+      47.0
+     ],
+     [
+      -31.0,
+      47.0
+     ]
+    ],
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "plan extents from SfM point bands (balcony edges)"
+   },
+   "base": {
+    "value": 153.0,
+    "status": "estimated",
+    "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+    "note": "top of the mass below"
+   },
+   "height": {
+    "value": 29.0,
+    "status": "estimated",
+    "source": "model_photos/model_photo_2009.jpg",
+    "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
    }
   }
  ]

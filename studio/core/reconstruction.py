@@ -205,7 +205,7 @@ def mass_rings(m, segments=None):
     cx = sum(p[0] for p in fp) / len(fp)
     cy = sum(p[1] for p in fp) / len(fp)
     tw, ts = m.get("twist_deg", 0.0) or 0.0, m.get("top_scale", 1.0) or 1.0
-    n = segments or (max(1, int(abs(tw) / 6) + 1) if (tw or ts != 1.0) else 1)
+    n = segments or (max(1, int(abs(tw) / 2) + 1) if (tw or ts != 1.0) else 1)
     rings = []
     for i in range(n + 1):
         f = i / n

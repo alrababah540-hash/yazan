@@ -219,6 +219,36 @@ class Server(unittest.TestCase):
         self.assertEqual(self.req("DELETE", "/api/projects/geo-api/geometry/B01")[0], 404)
 
 
+    def test_viewer_data_and_version(self):
+        """The viewer's API: facts with statuses per building, and a version that changes with every saved edit."""
+        p = Project.create("Viewer API")
+        site = json.loads(p.path("site.json").read_text())
+        site["units"] = "model_units"
+        p.path("site.json").write_text(json.dumps(site))
+        e = {"status": "estimated"}
+        entry = {"id": "V1", "position": {"value": [5, 5], **e}, "name": "west block", "name_status": "estimated", "group": "g1"}
+        spec = {"id": "V1", "units": "model_units", "masses": [{"footprint": {"value": [[0, 0], [10, 0], [10, 10], [0, 10]], **e},
+                                                                "height": {"value": 30, **e}}]}
+        st, b = self.req("PUT", "/api/projects/viewer-api/geometry/V1", json.dumps({"site_entry": entry, "spec": spec, "note": "t"}))
+        self.assertEqual(st, 200, b)
+        st, b = self.req("GET", "/api/projects/viewer-api/geometry/version")
+        self.assertEqual(st, 200)
+        v1 = json.loads(b)["version"]
+        st, b = self.req("GET", "/api/projects/viewer-api/viewer-data")
+        self.assertEqual(st, 200)
+        d = json.loads(b)
+        self.assertEqual(d["version"], v1)
+        bv = d["buildings"][0]
+        self.assertEqual((bv["id"], bv["name"], bv["name_status"], bv["group"], bv["status"]), ("V1", "west block", "estimated", "g1", "estimated"))
+        self.assertEqual(bv["masses"][0]["height"], 30)
+        spec["masses"][0]["height"]["value"] = 40
+        self.req("PUT", "/api/projects/viewer-api/geometry/V1", json.dumps({"site_entry": entry, "spec": spec}))
+        self.assertNotEqual(json.loads(self.req("GET", "/api/projects/viewer-api/geometry/version")[1])["version"], v1)
+        for f in ["/viewer/", "/viewer/viewer.js", "/viewer/nav.js", "/viewer/footage.js", "/web/massing.js"]:
+            self.assertEqual(self.req("GET", f)[0], 200, f)
+        self.assertEqual(self.req("GET", "/api/projects/nope/viewer-data")[0], 404)
+
+
 class ModelUnits(unittest.TestCase):
     """Uncalibrated reconstructions: model units, calibration, corrections log, massing specs, projection."""
 
@@ -329,6 +359,23 @@ class ModelUnits(unittest.TestCase):
         self.assertGreater(len(rings), 2)                                       # twist -> several rings
         self.assertAlmostEqual(rings[-1][0], 135.0)
 
+    def test_glb_to_gltf_json(self):
+        """The static bundle's .glb -> glTF JSON copy keeps the scene and embeds the binary chunk."""
+        import base64
+        import struct
+        from studio.stages.webviewer import glb_to_gltf_json
+        doc = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": 8}], "nodes": [{"name": "B_X", "extras": {"status": "estimated"}}]}
+        js = json.dumps(doc).encode()
+        js += b" " * (-len(js) % 4)
+        binary = bytes(range(8))
+        glb = struct.pack("<4sII", b"glTF", 2, 12 + 8 + len(js) + 8 + len(binary))
+        glb += struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(binary), 0x004E4942) + binary
+        out = json.loads(glb_to_gltf_json(glb))
+        self.assertEqual(out["nodes"][0]["extras"]["status"], "estimated")
+        self.assertEqual(base64.b64decode(out["buffers"][0]["uri"].split(",", 1)[1]), binary)
+        with self.assertRaises(ValueError):
+            glb_to_gltf_json(b"nope" + bytes(20))
+
     def test_site_frame_from_synthetic_cloud(self):
         import numpy as np
         from studio.core import reconstruction as R
@@ -383,6 +430,31 @@ class EndToEnd(unittest.TestCase):
         self.assertTrue(r["qa_pass"], json.loads(p.path("models", "qa_report.json").read_text())["errors"][:5])
         self.assertAlmostEqual(r["buildings"]["T1"]["top_u"], 102.0)  # uncalibrated: model units, never labelled metres
         self.assertIn("UNCALIBRATED", r["units"])
+        # interactive viewer: served by the studio and as the static bundle, desktop + phone navigation
+        from studio.stages import export, webviewer
+        export.run(p, lambda *a: None)
+        wv = webviewer.run(p, lambda *a: None)
+        self.assertTrue(p.path("export", "web", "index.html").is_file())
+        self.assertTrue(p.path("export", "web", "export", "site.gltf.json").is_file())
+        self.assertGreaterEqual(wv["three_files"], 5)
+        self.assertNotIn("/node_modules/", p.path("export", "web", "index.html").read_text())
+        from studio.server import background_server
+        srv, base = background_server()
+        import functools
+        import http.server
+        import threading
+        static = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler,
+                                                                                       directory=str(p.path("export", "web"))))
+        threading.Thread(target=static.serve_forever, daemon=True).start()
+        try:
+            env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
+            for url in [f"{base}/viewer/?project={p.slug}", f"http://127.0.0.1:{static.server_address[1]}/"]:
+                r = subprocess.run(["node", str(REPO / "studio" / "tests" / "viewer_nav.cjs"), url], capture_output=True, text=True,
+                                   timeout=600, env=env)
+                res = json.loads(r.stdout.strip().splitlines()[-1])
+                self.assertTrue(res["ok"], (url, res["failures"], res["errors"][:3]))
+        finally:
+            srv.shutdown(); srv.server_close(); static.shutdown(); static.server_close()
 
 
 def tearDownModule():

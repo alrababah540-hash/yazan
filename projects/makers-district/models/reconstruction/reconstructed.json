@@ -1,5 +1,5 @@
 {
- "t": "2026-12-08T08:25:05+00:00",
+ "t": "2026-12-08T08:38:23+00:00",
  "units": "model_units",
  "buildings": {
   "W01": {
@@ -545,11 +545,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/W05.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: purple-lit tower (setbacks seen in frames are not modelled)"
+     "note": "pass 2: note corrected from photo 2001"
     }
    },
    "spec": {
@@ -560,7 +560,7 @@
      "candidates": [
       "D15"
      ],
-     "method": "purple-lit tower (setbacks seen in frames are not modelled)",
+     "method": "purple-lit tower of shifted stacked blocks (drawn as one mass)",
      "frames": [
       "f_00077",
       "f_00047"
@@ -591,7 +591,7 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); constant plan up the height"
+       "note": "SfM points, per-height-band extents; the shifted stacked blocks in photo 2001 are not modelled (photo 2001 is not registered, so their directions cannot be placed)"
       },
       "base": {
        "value": 0,
@@ -633,11 +633,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/P01.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
     }
    },
    "spec": {
@@ -680,7 +680,7 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
       },
       "base": {
        "value": 0,
@@ -722,11 +722,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/P02.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
     }
    },
    "spec": {
@@ -769,7 +769,7 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
       },
       "base": {
        "value": 0,
@@ -811,11 +811,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/P03.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
     }
    },
    "spec": {
@@ -858,7 +858,7 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
       },
       "base": {
        "value": 0,
@@ -900,11 +900,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/P04.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
     }
    },
    "spec": {
@@ -947,7 +947,7 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
       },
       "base": {
        "value": 0,
@@ -989,11 +989,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/P05.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
     }
    },
    "spec": {
@@ -1036,7 +1036,7 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
       },
       "base": {
        "value": 0,
@@ -1078,11 +1078,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/P06.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
     }
    },
    "spec": {
@@ -1125,7 +1125,7 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
       },
       "base": {
        "value": 0,
@@ -1167,11 +1167,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/P07.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+     "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
     }
    },
    "spec": {
@@ -1214,7 +1214,7 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+       "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
       },
       "base": {
        "value": 0,
@@ -1629,11 +1629,11 @@
      "note": "footprint axis from point bands"
     },
     "spec": "buildings/S05.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: gold-lit stacked tower"
+     "note": "pass 2: stacked blocks and recesses from photo 2009 (rounded-triangle plan and small lateral offsets of the blocks are not modelled)"
     }
    },
    "spec": {
@@ -1645,18 +1645,18 @@
       "D28",
       "D31"
      ],
-     "method": "gold-lit stacked tower",
+     "method": "stacked tower: 4 wide blocks separated by 3 narrow recessed bands (photo 2009)",
      "frames": [
-      "f_00115",
-      "f_00125",
+      "photo 2009",
       "photo 2005",
-      "photo 2009"
+      "photo 2006",
+      "f_00115"
      ]
     },
     "masses": [
      {
-      "id": "T",
-      "role": "tower",
+      "id": "B1",
+      "role": "block",
       "footprint": {
        "value": [
         [
@@ -1678,19 +1678,253 @@
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); rounded-triangle plan with offset stacked blocks in frames, drawn as one plain mass"
+       "note": "plan extents from SfM point bands (balcony edges)"
       },
       "base": {
-       "value": 30,
+       "value": 30.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the podium S04"
+      },
+      "height": {
+       "value": 57.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R1",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         34.8
+        ],
+        [
+         -22.9,
+         34.8
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+      },
+      "base": {
+       "value": 87.0,
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
        "note": "top of the mass below"
       },
       "height": {
-       "value": 152,
+       "value": 6.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B2",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         47.0
+        ],
+        [
+         -31.0,
+         47.0
+        ]
+       ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "top = 97th-99th percentile of the building's SfM point heights"
+       "note": "plan extents from SfM point bands (balcony edges)"
+      },
+      "base": {
+       "value": 93.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 23.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R2",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         34.8
+        ],
+        [
+         -22.9,
+         34.8
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+      },
+      "base": {
+       "value": 116.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 6.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B3",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         47.0
+        ],
+        [
+         -31.0,
+         47.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "plan extents from SfM point bands (balcony edges)"
+      },
+      "base": {
+       "value": 122.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 27.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "R3",
+      "role": "recess",
+      "footprint": {
+       "value": [
+        [
+         -22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         -34.8
+        ],
+        [
+         22.9,
+         34.8
+        ],
+        [
+         -22.9,
+         34.8
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "recessed band: core ≈74% of the block width, measured on photo 2009"
+      },
+      "base": {
+       "value": 149.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 4.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
+      }
+     },
+     {
+      "id": "B4",
+      "role": "block",
+      "footprint": {
+       "value": [
+        [
+         -31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         -47.0
+        ],
+        [
+         31.0,
+         47.0
+        ],
+        [
+         -31.0,
+         47.0
+        ]
+       ],
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "plan extents from SfM point bands (balcony edges)"
+      },
+      "base": {
+       "value": 153.0,
+       "status": "estimated",
+       "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
+       "note": "top of the mass below"
+      },
+      "height": {
+       "value": 29.0,
+       "status": "estimated",
+       "source": "model_photos/model_photo_2009.jpg",
+       "note": "block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u)"
       }
      }
     ]
@@ -1706,25 +1940,25 @@
     },
     "position": {
      "value": [
-      344,
-      -79
+      346.7,
+      -77.9
      ],
      "status": "estimated",
      "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-     "note": "centre of the traced footprint, site frame (u)"
+     "note": "centroid of the SfM points of the slab (z 40-140 u)"
     },
     "rotation_deg": {
-     "value": -20,
+     "value": 0,
      "status": "estimated",
      "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-     "note": "footprint axis from point bands"
+     "note": "plan drawn directly in site axes"
     },
     "spec": "buildings/S06.json",
-    "revision": 1,
+    "revision": 2,
     "edited": {
-     "t": "2026-12-08T08:24:02+00:00",
+     "t": "2026-12-08T08:37:31+00:00",
      "who": "reconstruction",
-     "note": "reconstruction pass 1: wavy-facade tower"
+     "note": "pass 2: curved plan fitted to the SfM point arc"
     }
    },
    "spec": {
@@ -1736,7 +1970,7 @@
       "D30",
       "D32"
      ],
-     "method": "wavy-facade tower",
+     "method": "wavy-facade tower: curved slab",
      "frames": [
       "f_00115",
       "f_00125",
@@ -1751,25 +1985,113 @@
       "footprint": {
        "value": [
         [
-         -19.0,
-         -52.0
+         -45.0,
+         -38.7
         ],
         [
-         19.0,
-         -52.0
+         -38.9,
+         -32.0
         ],
         [
-         19.0,
-         52.0
+         -33.2,
+         -25.0
         ],
         [
-         -19.0,
-         52.0
+         -27.9,
+         -17.9
+        ],
+        [
+         -23.0,
+         -10.6
+        ],
+        [
+         -18.5,
+         -3.2
+        ],
+        [
+         -14.3,
+         4.5
+        ],
+        [
+         -10.6,
+         12.3
+        ],
+        [
+         -7.2,
+         20.4
+        ],
+        [
+         -4.2,
+         28.6
+        ],
+        [
+         -1.5,
+         37.1
+        ],
+        [
+         0.7,
+         45.8
+        ],
+        [
+         2.6,
+         54.7
+        ],
+        [
+         38.0,
+         48.1
+        ],
+        [
+         35.8,
+         37.6
+        ],
+        [
+         33.1,
+         27.2
+        ],
+        [
+         30.0,
+         17.1
+        ],
+        [
+         26.4,
+         7.2
+        ],
+        [
+         22.3,
+         -2.4
+        ],
+        [
+         17.8,
+         -11.9
+        ],
+        [
+         12.8,
+         -21.1
+        ],
+        [
+         7.4,
+         -30.1
+        ],
+        [
+         1.5,
+         -38.8
+        ],
+        [
+         -4.9,
+         -47.3
+        ],
+        [
+         -11.6,
+         -55.5
+        ],
+        [
+         -18.9,
+         -63.5
         ]
        ],
        "status": "estimated",
        "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-       "note": "SfM points, per-height-band extents (P3-P97); curved (wavy) slab in frames, drawn as a straight slab"
+       "note": "curved slab: centreline = quadratic fit to SfM points z 40-140 u (bows ≈8-10 u over 115 u), thickness 36 u (P5-P95 spread); the waisted/flared elevation in photos 2005/2009 is not modelled"
       },
       "base": {
        "value": 30,

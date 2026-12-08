@@ -22,6 +22,8 @@ API:
   GET   /api/projects/<slug>/geometry               editor data: original reconstruction + corrected site/buildings + cameras
   PUT   /api/projects/<slug>/geometry/<building_id> {site_entry, spec, note}   save a corrected building (logged)
   POST  /api/projects/<slug>/geometry/<building_id>/reset   back to the original reconstruction (logged)
+  GET   /api/projects/<slug>/geometry/version        token that changes with any geometry change (live viewer)
+  GET   /api/projects/<slug>/viewer-data             buildings (facts + world masses), groups, units, cameras, ortho
   DELETE /api/projects/<slug>/geometry/<building_id>?note=  remove a building (spec kept in buildings/removed/, logged)
 Binds to 127.0.0.1 by default: there is no authentication.
 """
@@ -238,6 +240,8 @@ class Handler(BaseHTTPRequestHandler):
                 from .core import geometry
                 if rest == ["geometry"] and method == "GET":
                     return self._json(geometry.editor_data(p))
+                if rest == ["geometry", "version"] and method == "GET":
+                    return self._json({"version": geometry.version(p)})
                 if len(rest) == 2 and method == "PUT":
                     b = self._body_json()
                     return self._json(geometry.save_building(p, rest[1], b.get("site_entry"), b.get("spec"), b.get("note", ""), who="dashboard"))
@@ -245,6 +249,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(geometry.reset_building(p, rest[1], who="dashboard"))
                 if len(rest) == 2 and method == "DELETE":
                     return self._json(geometry.remove_building(p, rest[1], (q.get("note") or [""])[0], who="dashboard"))
+            if rest == ["viewer-data"] and method == "GET":
+                from .core import geometry
+                return self._json(geometry.viewer_data(p))
             if rest == ["events"] and method == "GET":
                 n = min(int((q.get("n") or ["50"])[0]), 1000)
                 ev = p.path("logs", "events.jsonl")

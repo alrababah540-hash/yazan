@@ -1,6 +1,6 @@
 # Real Estate 3D Studio: what works vs what is still a prototype
 
-Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Linux container with no GPU, and the result was checked. Re-run everything with `STUDIO_E2E=1 python3 -m unittest studio.tests.test_studio` (21 fast tests + 2 end-to-end; Phase 3 added the model-units, geometry and trace tests).
+Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Linux container with no GPU, and the result was checked. Re-run everything with `STUDIO_E2E=1 python3 -m unittest studio.tests.test_studio` (21 fast tests + 2 end-to-end; Phase 3 added the model-units, geometry and trace tests; Phase 4 the viewer API, bundle and browser navigation tests).
 
 ## Working (tested)
 
@@ -18,7 +18,8 @@ Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Lin
 | `export` stage | 904 KB → 146 KB (meshopt + quantisation + GPU instancing); Khronos validator 0 errors / 0 warnings; all 23 provenance nodes kept |
 | `preview` stage | 2 stills; 25 meshes / 25 draw calls / 10.6 k tris; no console errors; scripted walk moved 4.2 m at 1.6 m eye height |
 | `cinematic` stage | 240 frames, 1280×720, H.264, 8 s; about 35 s to render on CPU (SwiftShader) |
-| Viewer | orbit, walk (ground follow; wall collision stopped at the podium face, 26.65 m of 27 m, so the 0.35 m radius was honoured), fly-through, provenance shading, click-to-inspect panel |
+| Viewer (Phase 4, `docs/studio/VIEWER.md`) | orbit, walk (ground follow, wall collision with sliding), free fly, tour; Plan/A–D/Low/Fit views with eased moves; massing, masterplan (groups, outlines, orthophoto) and status display modes; building list, labels and a details panel with every fact's status and source; live link to the editor (saved edits by version polling, unsaved drafts over BroadcastChannel); compare with the footage from each frame's reconstructed camera (opacity, swipe, outline). Responsive: drawer + bottom sheet + touch joystick under 760 px. `studio/tests/viewer_nav.cjs` passes on desktop and iPhone 13 emulation, served and static, with no console errors (Makers District and the E2E project). |
+| `webviewer` stage | static bundle in `export/web/` (Makers District: 141 files, 12 MB incl. 122 footage frames; 7 three.js files vendored); `index.cdn.html` variant with three.js from jsDelivr and the model as glTF JSON |
 | Server/API | create, upload, patch, run (async), status, events; traversal and private-folder requests return 404; Range requests return 206 |
 | `detect` stage | Makers District: site frame from the SfM model (table plane, long axis = 1000 u), 122 cameras, 43,047 points, orthophoto (2 px/u), land/sea outline, 32 raw candidates. Keeps the frame when the SfM fingerprint is unchanged; refuses to move traced geometry if it changed. |
 | Calibration (CLI, API, dashboard card) | model scale + one physical length → metres per unit, with history (unit tests). Uncalibrated geometry is labelled "u (uncalibrated)" in the build summary, report, viewer banner and editor; `build` converts a copy to metres only after calibration. |
@@ -39,6 +40,8 @@ Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Lin
 | Materials / look | flat PBR colours; fixed illustrative sun (not a solar study); real-time only | textures from photos; `stills` with Blender Cycles (CPU is slow here); sun from `geo` + date |
 | Cinematic | one orbit path, real-time (SwiftShader) quality | keyframed camera paths in `scenes/`; Cycles or Unreal renders |
 | Walk mode | ray-based collision, no stairs/doors/interiors; starts at the south edge or `scenes/walkthrough.json.start` | navmesh; entrances; per-building tours |
+| Viewer on phones | works (tested in emulation, not on a physical phone); labels can overlap | test on real devices; label decluttering |
+| Footage comparison | pose from SfM; lens distortion (1–2 px) not applied; only registered frames (122 of 129 for Makers District) | undistort the frames or apply k1 in a shader |
 | Dashboard | no authentication; localhost only; no project delete/archive | auth, roles and a deployment target if it is used beyond one machine |
 
 ## Not implemented

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Real Estate 3D Studio · Viewer</title>
 <link rel="stylesheet" href="viewer.css">
 <script type="importmap">
@@ -13,37 +13,93 @@
 </script>
 </head>
 <body>
-<canvas id="c" aria-label="3D site model"></canvas>
-<div id="hud" class="panel">
-  <div class="title" id="ptitle">Loading…</div>
-  <div class="row" role="group" aria-label="Navigation mode">
-    <button data-mode="orbit" class="on">Orbit</button>
-    <button data-mode="walk">Walk</button>
-    <button data-mode="cine">Fly-through</button>
-  </div>
-  <div id="units" class="warnline" hidden></div>
-  <div class="row" role="group" aria-label="Views">
-    <button data-view="top">Top</button>
-    <button data-view="persp_a">View A</button>
-    <button data-view="persp_b">View B</button>
-    <button data-labels>Labels</button>
-  </div>
-  <select id="bsel" hidden aria-label="Select a building"><option value="">Buildings…</option></select>
-  <div class="row" role="group" aria-label="Shading">
-    <button data-shade="material" class="on">Materials</button>
-    <button data-shade="provenance">Provenance</button>
-  </div>
-  <div id="legend" hidden>
-    <div><i style="background:var(--confirmed)"></i>confirmed</div>
-    <div><i style="background:var(--measured)"></i>measured</div>
-    <div><i style="background:var(--estimated)"></i>estimated</div>
-    <div><i style="background:var(--conceptual)"></i>conceptual (illustrative)</div>
-    <div><i style="background:var(--placeholder)"></i>placeholder</div>
-    <div><i style="background:var(--symbolic)"></i>symbolic (not to scale)</div>
-  </div>
-  <div class="help" id="help">Drag to orbit · scroll to zoom · click an element for its sources</div>
+<div id="stage">
+  <img id="footimg" alt="" hidden>
+  <canvas id="c" aria-label="3D site model" tabindex="0"></canvas>
+  <div id="swipe" hidden><span></span></div>
 </div>
-<div id="info" class="panel" hidden aria-live="polite"></div>
+
+<header id="top" class="ui">
+  <button id="menuBtn" class="icon" aria-label="Show tools" aria-expanded="false">☰</button>
+  <div class="ttl"><b id="ptitle">Loading…</b><span id="units" class="badge warn" hidden></span></div>
+  <span id="live" class="badge" hidden></span>
+  <nav class="links" id="links"></nav>
+</header>
+
+<aside id="tools" class="panel ui" aria-label="Viewer tools">
+  <section>
+    <h4>Navigate</h4>
+    <div class="seg" role="group" aria-label="Navigation mode">
+      <button data-mode="orbit" class="on" title="Orbit (drag, pinch, scroll)">Orbit</button>
+      <button data-mode="walk" title="Walk at eye level (WASD / joystick)">Walk</button>
+      <button data-mode="fly" title="Free fly (WASD + E/Q, joystick + ▲▼)">Fly</button>
+      <button data-mode="cine" title="Automatic tour (same path as the rendered video)">Tour</button>
+    </div>
+    <div class="row" id="speedRow" hidden><label>Speed <input id="speed" type="range" min="-2" max="2.5" step="0.1" value="0"></label></div>
+  </section>
+  <section>
+    <h4>Views</h4>
+    <div class="grid4" role="group" aria-label="Camera views">
+      <button data-view="top" title="Aerial plan">Plan</button>
+      <button data-view="persp_a">A</button><button data-view="persp_b">B</button><button data-view="persp_c">C</button>
+      <button data-view="persp_d">D</button><button data-view="low_a" title="Low eye-level view">Low</button>
+      <button data-view="fit" title="Whole site">Fit</button>
+    </div>
+  </section>
+  <section>
+    <h4>Display</h4>
+    <div class="seg" role="group" aria-label="Display mode">
+      <button data-display="massing" class="on" title="Plain massing">Massing</button>
+      <button data-display="masterplan" title="Plan with groups, outlines and the footage orthophoto">Masterplan</button>
+      <button data-display="provenance" title="Colour by the weakest status of each element">Status</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="optLabels" checked> Labels</label>
+    <label class="chk"><input type="checkbox" id="optOrtho"> Footage orthophoto on the ground</label>
+    <label class="chk"><input type="checkbox" id="optShadows" checked> Shadows</label>
+    <div id="legend" hidden></div>
+  </section>
+  <section>
+    <h4>Compare</h4>
+    <button id="cmpBtn" class="wide">Compare with original footage</button>
+  </section>
+  <p id="help" class="help"></p>
+</aside>
+
+<aside id="side" class="panel ui" aria-label="Buildings">
+  <div class="handle" id="sheetHandle" role="button" tabindex="0" aria-label="Expand or collapse the building panel"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="list" class="on">Buildings <span id="nb" class="muted"></span></button>
+    <button role="tab" data-tab="info" id="infoTab" disabled>Details</button>
+  </div>
+  <div id="pane-list">
+    <input id="bfilter" type="search" placeholder="Filter by id, name, group, status…" aria-label="Filter buildings">
+    <ul id="blist" class="blist"></ul>
+    <p class="muted small" id="statusSummary"></p>
+  </div>
+  <div id="pane-info" hidden aria-live="polite"></div>
+</aside>
+
+<div id="touch" class="ui" hidden>
+  <div id="joy" aria-label="Move"><div id="knob"></div></div>
+  <div id="updn"><button id="flyUp" aria-label="Up">▲</button><button id="flyDn" aria-label="Down">▼</button></div>
+</div>
+
+<div id="cmpbar" class="panel ui" hidden>
+  <div class="cmprow">
+    <button id="cmpPrev" aria-label="Previous frame">‹</button>
+    <div id="cmpCap" class="small"></div>
+    <button id="cmpNext" aria-label="Next frame">›</button>
+    <button id="cmpClose" class="primary">Close</button>
+  </div>
+  <div class="cmprow">
+    <label>Model <input id="cmpOpacity" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+    <label class="chk"><input type="checkbox" id="cmpSwipe"> Swipe</label>
+    <label class="chk"><input type="checkbox" id="cmpOutline"> Outline</label>
+    <label class="chk"><input type="checkbox" id="cmpGround"> Ground</label>
+  </div>
+  <div id="cmpStrip" class="strip"></div>
+</div>
+
 <div id="msg" class="panel" hidden></div>
 <script type="module" src="viewer.js"></script>
 </body>

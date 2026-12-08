@@ -42,3 +42,5 @@ dialog#big canvas { max-width: 92vw; max-height: 82vh; }
   #side { max-height: none; }
 }
 button.danger { color: #e88; border-color: #a55; }
+.btnlink { margin-left: auto; padding: 4px 10px; border: 1px solid #556; border-radius: 6px; color: inherit; text-decoration: none; font-size: 13px; }
+.btnlink:hover { background: rgba(255,255,255,.08); }

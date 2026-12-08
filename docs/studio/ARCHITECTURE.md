@@ -86,6 +86,7 @@ Each stage is a module in `studio/stages/` that exposes `TITLE`, `REQUIRES`, `av
 | `build` | site + buildings in Blender from `site.json`/`buildings/*.json`; blender-asset-qa gate; `docs/provenance.md` | bpy 5.3 wheel, blender-core runner, blender-asset-qa |
 | `export` | dedup → weld → prune → meshopt; Khronos glTF-Validator; provenance-survival check | gltf-transform 4.5, gltf-validator |
 | `preview` | stills (materials + provenance) and a scripted walk check through the real viewer | Playwright + SwiftShader |
+| `webviewer` | static viewer bundle in `export/web/` (vendored three.js, model, facts, footage frames) | Python only |
 | `cinematic` | fly-through MP4: the viewer's deterministic `renderAt(t)`, frame by frame, into H.264 | Playwright, ffmpeg |
 | `unreal` | reports availability only (needs an Unreal workstation) | — |
 
@@ -103,7 +104,7 @@ The viewer is plain ES modules plus three.js 0.170, using the same `node_modules
 - **Fly-through:** the same deterministic path the cinematic stage renders.
 - **Provenance:** shading toggle and click-to-inspect panel.
 - **Rendering:** logarithmic depth buffer, because site layers sit millimetres apart and a near plane of 5 cm would otherwise z-fight at site scale.
-- **Hooks** on `window.__studio`, used by the preview and cinematic stages and the tests: `ready`, `renderAt`, `renderStill`, `setMode`, `setShade`, `stats`, `teleport`, `walkTest`.
+- **Hooks** on `window.__studio`, used by the preview and cinematic stages and the tests (full list and the Phase 4 viewer design in `VIEWER.md`): `ready`, `renderAt`, `renderStill`, `setMode`, `setShade`, `stats`, `teleport`, `walkTest`, `state`, `setView`, `setDisplay`, `openCompare`, `applyDraft`, `fpStep`.
 
 ## 7. Server and dashboard (`studio/server.py`, `studio/web/`)
 

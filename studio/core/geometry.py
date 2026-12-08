@@ -8,6 +8,7 @@ Three layers, all in the site frame (model units for uncalibrated reconstruction
 Every save/reset appends {time, who, building, note, before, after} to docs/geometry_log.jsonl, so any
 manual correction can be traced and undone. "Reset" restores a building from the reconstruction snapshot.
 """
+import hashlib
 import json
 
 from . import calibration, facts, schemas
@@ -169,6 +170,52 @@ def apply_trace(p, trace, who="reconstruction"):
         site["groups"] = trace["groups"]
         _write_site(p, site)
     return {"saved": out, "removed": trace.get("remove", [])}
+
+
+def weakest(spec, entry):
+    """Weakest status of every fact a building is made from (its overall status)."""
+    sts = [f["status"] for _, f in facts.walk(spec)] + [f["status"] for _, f in facts.walk({k: v for k, v in entry.items() if k != "edited"})]
+    return min(sts, key=facts.RANK.get) if sts else "placeholder"
+
+
+def version(p):
+    """Short token that changes whenever site.json or any building spec changes (viewer live-update polling)."""
+    h = hashlib.sha1()
+    for f in [p.path("site.json")] + sorted(p.path("buildings").glob("*.json")) if p.path("buildings").is_dir() else [p.path("site.json")]:
+        try:
+            h.update(f.name.encode() + f.read_bytes())
+        except FileNotFoundError:
+            pass
+    return h.hexdigest()[:16]
+
+
+CAMERA_FIELDS = ("name", "width", "height", "K", "R", "t", "image", "image_scale", "source", "kind",
+                 "view_azimuth_deg", "view_elevation_deg", "view_group", "centre")
+
+
+def viewer_data(p):
+    """What the interactive viewer needs besides the GLB: every building's facts and world masses (so edits show
+    without a rebuild), groups, units/calibration, the registered source cameras (footage comparison) and the
+    orthophoto. Works for metre projects too (cameras/ortho are then simply absent)."""
+    site = _site(p)
+    out = []
+    for e in site.get("buildings", []):
+        spec = _spec(p, e)
+        if not spec:
+            continue
+        out.append({"id": e["id"], "name": e.get("name") or spec.get("name"), "name_status": e.get("name_status"),
+                    "group": e.get("group", ""), "completeness": spec.get("completeness", "partial"),
+                    "status": weakest(spec, e), "revision": e.get("revision", 0), "edited": e.get("edited"),
+                    "description": (spec.get("evidence") or {}).get("method", ""),
+                    "entry": e, "spec": spec, "masses": R.world_masses(e, spec)})
+    cams = (R.load(p, "cameras.json") or {}).get("cameras", [])
+    cal = calibration.get(p)
+    return {"project": {"slug": p.slug, "name": p.config.get("name", p.slug), "status": p.config.get("status")},
+            "units": site.get("units", "m"), "describe": calibration.describe(p),
+            "metres_per_unit": cal.get("metres_per_unit") if cal.get("status") == "calibrated" else None,
+            "groups": site.get("groups", []), "buildings": out, "version": version(p),
+            "cameras": [{k: c[k] for k in CAMERA_FIELDS if k in c} for c in cams],
+            "ortho": R.load(p, "ortho.json")}
 
 
 def editor_data(p):

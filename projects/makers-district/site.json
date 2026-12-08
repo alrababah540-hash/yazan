@@ -449,11 +449,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/W05.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: purple-lit tower (setbacks seen in frames are not modelled)"
+    "note": "pass 2: note corrected from photo 2001"
    }
   },
   {
@@ -479,11 +479,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/P01.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -509,11 +509,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/P02.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -539,11 +539,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/P03.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -569,11 +569,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/P04.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -599,11 +599,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/P05.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -629,11 +629,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/P06.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -659,11 +659,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/P07.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -809,11 +809,11 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/S05.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: gold-lit stacked tower"
+    "note": "pass 2: stacked blocks and recesses from photo 2009 (rounded-triangle plan and small lateral offsets of the blocks are not modelled)"
    }
   },
   {
@@ -825,25 +825,25 @@
    },
    "position": {
     "value": [
-     344,
-     -79
+     346.7,
+     -77.9
     ],
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "centre of the traced footprint, site frame (u)"
+    "note": "centroid of the SfM points of the slab (z 40-140 u)"
    },
    "rotation_deg": {
-    "value": -20,
+    "value": 0,
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "footprint axis from point bands"
+    "note": "plan drawn directly in site axes"
    },
    "spec": "buildings/S06.json",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: wavy-facade tower"
+    "note": "pass 2: curved plan fitted to the SfM point arc"
    }
   }
  ],

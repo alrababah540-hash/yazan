@@ -6,7 +6,7 @@
   "candidates": [
    "D15"
   ],
-  "method": "purple-lit tower (setbacks seen in frames are not modelled)",
+  "method": "purple-lit tower of shifted stacked blocks (drawn as one mass)",
   "frames": [
    "f_00077",
    "f_00047"
@@ -37,7 +37,7 @@
     ],
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "SfM points, per-height-band extents (P3-P97); constant plan up the height"
+    "note": "SfM points, per-height-band extents; the shifted stacked blocks in photo 2001 are not modelled (photo 2001 is not registered, so their directions cannot be placed)"
    },
    "base": {
     "value": 0,

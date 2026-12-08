@@ -54,8 +54,8 @@ def _mass_faces(m):
 
 
 def _weakest(spec, entry):
-    sts = [f["status"] for _, f in facts.walk(spec)] + [f["status"] for _, f in facts.walk({k: v for k, v in entry.items() if k != "edited"})]
-    return min(sts, key=facts.RANK.get) if sts else "placeholder"
+    from ..core.geometry import weakest
+    return weakest(spec, entry)
 
 
 def _visibility(cam, masses):

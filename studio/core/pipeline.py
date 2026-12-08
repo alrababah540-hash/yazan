@@ -14,7 +14,7 @@ import traceback
 
 from .project import now
 
-STAGE_ORDER = ["frames", "gallery", "reconstruct", "detect", "build", "compare", "export", "preview", "cinematic", "unreal"]
+STAGE_ORDER = ["frames", "gallery", "reconstruct", "detect", "build", "compare", "export", "preview", "webviewer", "cinematic", "unreal"]
 _locks = {}
 _status_lock = threading.Lock()   # status.json is read-modify-written by concurrent stage threads
 

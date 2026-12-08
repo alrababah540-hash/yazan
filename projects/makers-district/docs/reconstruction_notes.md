@@ -50,9 +50,25 @@ W04 is labelled Sunstone with `name_status: estimated`: a visual match between `
 
 - Every building is a plain mass: no facades, balconies, setbacks or lighting.
 - Twin twisted towers (S02, S03): twist of 30° is a **visual estimate**; glass gives too few points to measure it, and the direction is not verified.
-- Wavy tower (S06): its curved/waisted plan is drawn as a straight slab. Stacked tower (S05): offset stacked blocks are drawn as one mass. Pixel towers: stepped blocks are not modelled. W04: the twin slabs joined at the top are one slab.
+- Pass 1 drew the wavy tower (S06) as a straight slab and the stacked tower (S05) as one mass; pass 2 refines both (below). W04: the twin slabs joined at the top are one slab.
 - Podiums (S01, S04 and the waterfront podiums) are extents of the low point bands; their edges are approximate.
 
 ## Not modelled (incomplete coverage)
 
 Low-rise elements are visible but not traced in this pass: beach clubs and cabanas, the ring pier, breakwaters, the mosque and low buildings in the Pixel cluster, roads, parks and landscape, the north basin loops. See `open_questions.md`.
+
+# Pass 2 (Phase 4)
+
+2026-12-08. Trace file `models/reconstruction/trace_pass2.json`, applied and frozen as the new "original reconstruction" snapshot. Still **model units, uncalibrated**, all values `estimated`.
+
+| id | change | evidence |
+|---|---|---|
+| S05 | stacked tower as 4 blocks with 3 recessed bands between them (base 30 u → top 182 u; blocks 57/23/27/29 u, recesses 6/6/4 u; recess core ≈ 74 % of the block width) | `model_photo_2009.jpg` (band heights read on the photo, scaled to the SfM top) and the SfM point bands |
+| S06 | curved slab: centreline = quadratic fit to the SfM points between 40 and 140 u (bows ≈ 8–10 u over 115 u), half-thickness 18 u | SfM points; frames of the southern point |
+| W05 | unchanged geometry; note states that the shifted stacked blocks visible in `model_photo_2001.jpg` are **not modelled** because that photo is not registered in the reconstruction | photo 2001 (unregistered) |
+| P01–P07 | unchanged geometry; notes corrected: the Pixel towers are straight prisms | `model_photo_2003.jpg`, `model_photo_2004.jpg` |
+| all twisted masses | smoother lofting (one ring per 2° of twist instead of 6°); masses above the ground get a bottom face | builder change, QA pass |
+
+Still simplified: S05's rounded-triangle plan and small lateral block offsets (drawn as rectangles, stacked straight); S06's waist (the curve is in plan only, constant section with height); the twist angle and direction of S02/S03. No facade, balcony or lighting detail is modelled on any tower.
+
+The interactive viewer's Compare mode (`/viewer/?project=makers-district`, select a building, "Compare with footage") draws these masses over every registered frame and is the quickest check of pass 2.

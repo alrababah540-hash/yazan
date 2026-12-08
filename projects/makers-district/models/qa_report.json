@@ -24,14 +24,91 @@
   "SM_S02_T_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
   "SM_S03_T_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
   "SM_S04_P_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
-  "SM_S05_T_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+  "SM_S05_B1_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+  "SM_S05_R1_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+  "SM_S05_B2_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+  "SM_S05_R2_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+  "SM_S05_B3_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+  "SM_S05_R3_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+  "SM_S05_B4_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
   "SM_S06_T_Mass: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+  "hidden back-to-back faces: SM_S04_P_Mass<->SM_S06_T_Mass (30 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S01_P_Mass<->SM_S02_T_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_W04_L_Mass<->SM_W04_T_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S05_B2_Mass<->SM_S05_R2_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S05_B3_Mass<->SM_S05_R3_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_W02_P_Mass<->SM_W02_T_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_W03_P_Mass<->SM_W03_T_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S05_R1_Mass<->SM_S05_B2_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S04_P_Mass<->SM_S05_B1_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S05_R3_Mass<->SM_S05_B4_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_W01_P_Mass<->SM_W01_T_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S05_B1_Mass<->SM_S05_R1_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S05_R2_Mass<->SM_S05_B3_Mass (4 pairs) - delete to save tris",
+  "hidden back-to-back faces: SM_S01_P_Mass<->SM_S03_T_Mass (2 pairs) - delete to save tris",
   "asset lowest point z=-0.6 (not resting on ground plane z=0)"
  ],
  "ground_z": -0.6,
  "zfighting": [],
  "floating": [],
- "back_to_back": [],
+ "back_to_back": [
+  {
+   "where": "SM_S04_P_Mass<->SM_S06_T_Mass",
+   "tri_pairs": 30
+  },
+  {
+   "where": "SM_S01_P_Mass<->SM_S02_T_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_W04_L_Mass<->SM_W04_T_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_S05_B2_Mass<->SM_S05_R2_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_S05_B3_Mass<->SM_S05_R3_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_W02_P_Mass<->SM_W02_T_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_W03_P_Mass<->SM_W03_T_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_S05_R1_Mass<->SM_S05_B2_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_S04_P_Mass<->SM_S05_B1_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_S05_R3_Mass<->SM_S05_B4_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_W01_P_Mass<->SM_W01_T_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_S05_B1_Mass<->SM_S05_R1_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_S05_R2_Mass<->SM_S05_B3_Mass",
+   "tri_pairs": 4
+  },
+  {
+   "where": "SM_S01_P_Mass<->SM_S03_T_Mass",
+   "tri_pairs": 2
+  }
+ ],
  "enclosed": [],
  "objects": {
   "SM_Ground": {
@@ -117,10 +194,10 @@
   },
   "SM_W01_T_Mass": {
    "verts": 8,
-   "faces": 5,
-   "tris": 10,
+   "faces": 6,
+   "tris": 12,
    "ngons": 0,
-   "boundary_edges": 4,
+   "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "wire_edges": 0,
    "loose_verts": 0,
@@ -171,10 +248,10 @@
   },
   "SM_W02_T_Mass": {
    "verts": 8,
-   "faces": 5,
-   "tris": 10,
+   "faces": 6,
+   "tris": 12,
    "ngons": 0,
-   "boundary_edges": 4,
+   "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "wire_edges": 0,
    "loose_verts": 0,
@@ -225,10 +302,10 @@
   },
   "SM_W03_T_Mass": {
    "verts": 8,
-   "faces": 5,
-   "tris": 10,
+   "faces": 6,
+   "tris": 12,
    "ngons": 0,
-   "boundary_edges": 4,
+   "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "wire_edges": 0,
    "loose_verts": 0,
@@ -279,10 +356,10 @@
   },
   "SM_W04_T_Mass": {
    "verts": 8,
-   "faces": 5,
-   "tris": 10,
+   "faces": 6,
+   "tris": 12,
    "ngons": 0,
-   "boundary_edges": 4,
+   "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "wire_edges": 0,
    "loose_verts": 0,
@@ -548,11 +625,11 @@
    "uv_coverage_pct": 100.0
   },
   "SM_S02_T_Mass": {
-   "verts": 28,
-   "faces": 25,
-   "tris": 50,
+   "verts": 68,
+   "faces": 66,
+   "tris": 132,
    "ngons": 0,
-   "boundary_edges": 4,
+   "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "wire_edges": 0,
    "loose_verts": 0,
@@ -575,11 +652,11 @@
    "uv_coverage_pct": 100.0
   },
   "SM_S03_T_Mass": {
-   "verts": 28,
-   "faces": 25,
-   "tris": 50,
+   "verts": 68,
+   "faces": 66,
+   "tris": 132,
    "ngons": 0,
-   "boundary_edges": 4,
+   "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "wire_edges": 0,
    "loose_verts": 0,
@@ -628,12 +705,174 @@
    "uv_overlap_pct": 100.0,
    "uv_coverage_pct": 100.0
   },
-  "SM_S05_T_Mass": {
+  "SM_S05_B1_Mass": {
    "verts": 8,
-   "faces": 5,
-   "tris": 10,
+   "faces": 6,
+   "tris": 12,
    "ngons": 0,
-   "boundary_edges": 4,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 0,
+   "islands": 1,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 2,
+   "uv_oob_pct": 100.0,
+   "uv_zero_area_faces": 0,
+   "uv_overlap_pct": 100.0,
+   "uv_coverage_pct": 100.0
+  },
+  "SM_S05_R1_Mass": {
+   "verts": 8,
+   "faces": 6,
+   "tris": 12,
+   "ngons": 0,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 0,
+   "islands": 1,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 2,
+   "uv_oob_pct": 100.0,
+   "uv_zero_area_faces": 0,
+   "uv_overlap_pct": 100.0,
+   "uv_coverage_pct": 100.0
+  },
+  "SM_S05_B2_Mass": {
+   "verts": 8,
+   "faces": 6,
+   "tris": 12,
+   "ngons": 0,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 0,
+   "islands": 1,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 2,
+   "uv_oob_pct": 100.0,
+   "uv_zero_area_faces": 0,
+   "uv_overlap_pct": 100.0,
+   "uv_coverage_pct": 100.0
+  },
+  "SM_S05_R2_Mass": {
+   "verts": 8,
+   "faces": 6,
+   "tris": 12,
+   "ngons": 0,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 0,
+   "islands": 1,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 2,
+   "uv_oob_pct": 100.0,
+   "uv_zero_area_faces": 0,
+   "uv_overlap_pct": 100.0,
+   "uv_coverage_pct": 100.0
+  },
+  "SM_S05_B3_Mass": {
+   "verts": 8,
+   "faces": 6,
+   "tris": 12,
+   "ngons": 0,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 0,
+   "islands": 1,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 2,
+   "uv_oob_pct": 100.0,
+   "uv_zero_area_faces": 0,
+   "uv_overlap_pct": 100.0,
+   "uv_coverage_pct": 100.0
+  },
+  "SM_S05_R3_Mass": {
+   "verts": 8,
+   "faces": 6,
+   "tris": 12,
+   "ngons": 0,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 0,
+   "islands": 1,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 2,
+   "uv_oob_pct": 100.0,
+   "uv_zero_area_faces": 0,
+   "uv_overlap_pct": 100.0,
+   "uv_coverage_pct": 100.0
+  },
+  "SM_S05_B4_Mass": {
+   "verts": 8,
+   "faces": 6,
+   "tris": 12,
+   "ngons": 0,
+   "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "wire_edges": 0,
    "loose_verts": 0,
@@ -656,11 +895,11 @@
    "uv_coverage_pct": 100.0
   },
   "SM_S06_T_Mass": {
-   "verts": 8,
-   "faces": 5,
-   "tris": 10,
-   "ngons": 0,
-   "boundary_edges": 4,
+   "verts": 52,
+   "faces": 28,
+   "tris": 100,
+   "ngons": 2,
+   "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "wire_edges": 0,
    "loose_verts": 0,

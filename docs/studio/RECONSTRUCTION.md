@@ -100,6 +100,12 @@ A trace file is `{"note", "remove": [ids], "groups": [{id, note}], "buildings": 
 
 Tools that help an agent trace (point bands, footprint extents per height band, frame contact sheets with candidate poles) are ordinary scripts over `points.json`, `detected.json` and `cameras.json`; the compare stage is the check: every building must sit on the footage in all of its sheet's views.
 
+Makers District has two passes: `trace_pass1.json` (Phase 3) and `trace_pass2.json` (Phase 4: S05 as stacked blocks and recesses from photo 2009, S06 as a curved slab fitted to its points, smoother twist, corrected notes). Pass 2 is the current "original reconstruction" snapshot.
+
+## Checking in the viewer
+
+The interactive viewer (`/viewer/?project=<slug>`, see `VIEWER.md`) follows the editor live and can draw the model over any registered frame (Compare). Use it to check a correction from eye level and from every source camera before saving.
+
 ## Compare sheets and the buildings report
 
 - `renders/compare/<id>.jpg`: the 4 best views with different azimuths; the building is tinted yellow, the rest outlined.

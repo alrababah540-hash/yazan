@@ -262,6 +262,7 @@ def run(project_dir, input_dir=None):
             broot["name"] = b["name"]
         if spec.get("completeness"):
             broot["completeness"] = spec["completeness"]
+        broot["revision"] = int(b.get("revision", 0))            # lets the viewer tell when the GLB is older than site.json
         stats["buildings"][bid] = BB.build(spec, broot, placement)
 
     BB.uv_all([o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("SM_") and not o.data.uv_layers])

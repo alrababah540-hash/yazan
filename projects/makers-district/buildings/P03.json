@@ -38,7 +38,7 @@
     ],
     "status": "estimated",
     "source": "model_videos/model_video_2026-12-08_11-21-44.mp4",
-    "note": "SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled"
+    "note": "SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004"
    },
    "base": {
     "value": 0,

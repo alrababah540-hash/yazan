@@ -164,8 +164,10 @@
    "name": null,
    "group": "Waterfront",
    "name_status": "unnamed",
-   "description": "purple-lit tower (setbacks seen in frames are not modelled)",
-   "simplifications": [],
+   "description": "purple-lit tower of shifted stacked blocks (drawn as one mass)",
+   "simplifications": [
+    "the shifted stacked blocks in photo 2001 are not modelled (photo 2001 is not registered, so their directions cannot be placed)"
+   ],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -182,18 +184,18 @@
     "candidates": [
      "D15"
     ],
-    "method": "purple-lit tower (setbacks seen in frames are not modelled)",
+    "method": "purple-lit tower of shifted stacked blocks (drawn as one mass)",
     "frames": [
      "f_00077",
      "f_00047"
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: purple-lit tower (setbacks seen in frames are not modelled)"
+    "note": "pass 2: note corrected from photo 2001"
    }
   },
   {
@@ -202,9 +204,7 @@
    "group": "Pixel",
    "name_status": "unnamed",
    "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
-   "simplifications": [
-    "stepped/stacked blocks seen in frames are not modelled"
-   ],
+   "simplifications": [],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -229,11 +229,11 @@
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -242,9 +242,7 @@
    "group": "Pixel",
    "name_status": "unnamed",
    "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
-   "simplifications": [
-    "stepped/stacked blocks seen in frames are not modelled"
-   ],
+   "simplifications": [],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -269,11 +267,11 @@
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -282,9 +280,7 @@
    "group": "Pixel",
    "name_status": "unnamed",
    "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
-   "simplifications": [
-    "stepped/stacked blocks seen in frames are not modelled"
-   ],
+   "simplifications": [],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -309,11 +305,11 @@
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -322,9 +318,7 @@
    "group": "Pixel",
    "name_status": "unnamed",
    "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
-   "simplifications": [
-    "stepped/stacked blocks seen in frames are not modelled"
-   ],
+   "simplifications": [],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -349,11 +343,11 @@
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -362,9 +356,7 @@
    "group": "Pixel",
    "name_status": "unnamed",
    "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
-   "simplifications": [
-    "stepped/stacked blocks seen in frames are not modelled"
-   ],
+   "simplifications": [],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -389,11 +381,11 @@
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -402,9 +394,7 @@
    "group": "Pixel",
    "name_status": "unnamed",
    "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
-   "simplifications": [
-    "stepped/stacked blocks seen in frames are not modelled"
-   ],
+   "simplifications": [],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -429,11 +419,11 @@
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -442,9 +432,7 @@
    "group": "Pixel",
    "name_status": "unnamed",
    "description": "grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)",
-   "simplifications": [
-    "stepped/stacked blocks seen in frames are not modelled"
-   ],
+   "simplifications": [],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -469,11 +457,11 @@
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: grid-facade tower of the Pixel cluster (zone name per brochure p9; building names unknown)"
+    "note": "pass 2: note corrected (photos 2003/2004 show straight prisms)"
    }
   },
   {
@@ -640,10 +628,8 @@
    "name": null,
    "group": "Southern point",
    "name_status": "unnamed",
-   "description": "gold-lit stacked tower",
-   "simplifications": [
-    "rounded-triangle plan with offset stacked blocks in frames, drawn as one plain mass"
-   ],
+   "description": "stacked tower: 4 wide blocks separated by 3 narrow recessed bands (photo 2009)",
+   "simplifications": [],
    "overall": "estimated",
    "status": {
     "footprint": "estimated",
@@ -651,7 +637,7 @@
     "position": "estimated"
    },
    "completeness": "partial",
-   "masses": 1,
+   "masses": 7,
    "top_u": 182.0,
    "twist": false,
    "visible_in": 121,
@@ -661,20 +647,20 @@
      "D28",
      "D31"
     ],
-    "method": "gold-lit stacked tower",
+    "method": "stacked tower: 4 wide blocks separated by 3 narrow recessed bands (photo 2009)",
     "frames": [
-     "f_00115",
-     "f_00125",
+     "photo 2009",
      "photo 2005",
-     "photo 2009"
+     "photo 2006",
+     "f_00115"
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: gold-lit stacked tower"
+    "note": "pass 2: stacked blocks and recesses from photo 2009 (rounded-triangle plan and small lateral offsets of the blocks are not modelled)"
    }
   },
   {
@@ -682,9 +668,9 @@
    "name": null,
    "group": "Southern point",
    "name_status": "unnamed",
-   "description": "wavy-facade tower",
+   "description": "wavy-facade tower: curved slab",
    "simplifications": [
-    "curved (wavy) slab in frames, drawn as a straight slab"
+    "the waisted/flared elevation in photos 2005/2009 is not modelled"
    ],
    "overall": "estimated",
    "status": {
@@ -703,7 +689,7 @@
      "D30",
      "D32"
     ],
-    "method": "wavy-facade tower",
+    "method": "wavy-facade tower: curved slab",
     "frames": [
      "f_00115",
      "f_00125",
@@ -712,11 +698,11 @@
     ]
    },
    "notes": "",
-   "revision": 1,
+   "revision": 2,
    "edited": {
-    "t": "2026-12-08T08:24:02+00:00",
+    "t": "2026-12-08T08:37:31+00:00",
     "who": "reconstruction",
-    "note": "reconstruction pass 1: wavy-facade tower"
+    "note": "pass 2: curved plan fitted to the SfM point arc"
    }
   }
  ],

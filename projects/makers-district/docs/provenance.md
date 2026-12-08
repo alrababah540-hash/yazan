@@ -7,32 +7,32 @@ Geometry built from `estimated`/`placeholder` facts is tinted amber/purple/red i
 |---|---|
 | confirmed | 0 |
 | measured | 2 |
-| estimated | 104 |
+| estimated | 122 |
 | conceptual | 0 |
 | placeholder | 0 |
 
 | status | element | fact | value | source | note |
 |---|---|---|---|---|---|
 | estimated | building P01 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
-| estimated | building P01 | `masses[0].footprint` | `[[-20.5, -17.5], [20.5, -17.5], [20.5, 17.5], [-20.5, 17....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled |
+| estimated | building P01 | `masses[0].footprint` | `[[-20.5, -17.5], [20.5, -17.5], [20.5, 17.5], [-20.5, 17....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004 |
 | estimated | building P01 | `masses[0].height` | `88` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building P02 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
-| estimated | building P02 | `masses[0].footprint` | `[[-24.0, -21.0], [24.0, -21.0], [24.0, 21.0], [-24.0, 21....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled |
+| estimated | building P02 | `masses[0].footprint` | `[[-24.0, -21.0], [24.0, -21.0], [24.0, 21.0], [-24.0, 21....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004 |
 | estimated | building P02 | `masses[0].height` | `104` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building P03 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
-| estimated | building P03 | `masses[0].footprint` | `[[-22.0, -19.5], [22.0, -19.5], [22.0, 19.5], [-22.0, 19....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled |
+| estimated | building P03 | `masses[0].footprint` | `[[-22.0, -19.5], [22.0, -19.5], [22.0, 19.5], [-22.0, 19....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004 |
 | estimated | building P03 | `masses[0].height` | `78` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building P04 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
-| estimated | building P04 | `masses[0].footprint` | `[[-26.5, -25.0], [26.5, -25.0], [26.5, 25.0], [-26.5, 25....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled |
+| estimated | building P04 | `masses[0].footprint` | `[[-26.5, -25.0], [26.5, -25.0], [26.5, 25.0], [-26.5, 25....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004 |
 | estimated | building P04 | `masses[0].height` | `97` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building P05 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
-| estimated | building P05 | `masses[0].footprint` | `[[-22.0, -20.5], [22.0, -20.5], [22.0, 20.5], [-22.0, 20....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled |
+| estimated | building P05 | `masses[0].footprint` | `[[-22.0, -20.5], [22.0, -20.5], [22.0, 20.5], [-22.0, 20....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004 |
 | estimated | building P05 | `masses[0].height` | `74` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building P06 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
-| estimated | building P06 | `masses[0].footprint` | `[[-25.5, -22.5], [25.5, -22.5], [25.5, 22.5], [-25.5, 22....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled |
+| estimated | building P06 | `masses[0].footprint` | `[[-25.5, -22.5], [25.5, -22.5], [25.5, 22.5], [-25.5, 22....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004 |
 | estimated | building P06 | `masses[0].height` | `90` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building P07 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
-| estimated | building P07 | `masses[0].footprint` | `[[-23.0, -21.0], [23.0, -21.0], [23.0, 21.0], [-23.0, 21....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); stepped/stacked blocks seen in frames are not modelled |
+| estimated | building P07 | `masses[0].footprint` | `[[-23.0, -21.0], [23.0, -21.0], [23.0, 21.0], [-23.0, 21....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); straight prisms in photos 2003/2004 |
 | estimated | building P07 | `masses[0].height` | `65` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building S01 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
 | estimated | building S01 | `masses[0].footprint` | `[[-93.0, -44.0], [93.0, -44.0], [93.0, 44.0], [-93.0, 44....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); shared podium of the twin twisted towers (z 20-40 band) |
@@ -48,11 +48,29 @@ Geometry built from `estimated`/`placeholder` facts is tinted amber/purple/red i
 | estimated | building S04 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
 | estimated | building S04 | `masses[0].footprint` | `[[-40.0, -124.0], [40.0, -124.0], [40.0, 124.0], [-40.0, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); low podium under the stacked and wavy towers (photo 2005) |
 | estimated | building S04 | `masses[0].height` | `30` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
-| estimated | building S05 | `masses[0].base` | `30` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S05 | `masses[0].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); rounded-triangle plan with offset stacked blocks in frames, drawn as one plain mass |
-| estimated | building S05 | `masses[0].height` | `152` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
+| estimated | building S05 | `masses[0].base` | `30.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the podium S04 |
+| estimated | building S05 | `masses[0].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan extents from SfM point bands (balcony edges) |
+| estimated | building S05 | `masses[0].height` | `57.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
+| estimated | building S05 | `masses[1].base` | `87.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
+| estimated | building S05 | `masses[1].footprint` | `[[-22.9, -34.8], [22.9, -34.8], [22.9, 34.8], [-22.9, 34....` | model_photos/model_photo_2009.jpg | recessed band: core ≈74% of the block width, measured on photo 2009 |
+| estimated | building S05 | `masses[1].height` | `6.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
+| estimated | building S05 | `masses[2].base` | `93.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
+| estimated | building S05 | `masses[2].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan extents from SfM point bands (balcony edges) |
+| estimated | building S05 | `masses[2].height` | `23.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
+| estimated | building S05 | `masses[3].base` | `116.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
+| estimated | building S05 | `masses[3].footprint` | `[[-22.9, -34.8], [22.9, -34.8], [22.9, 34.8], [-22.9, 34....` | model_photos/model_photo_2009.jpg | recessed band: core ≈74% of the block width, measured on photo 2009 |
+| estimated | building S05 | `masses[3].height` | `6.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
+| estimated | building S05 | `masses[4].base` | `122.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
+| estimated | building S05 | `masses[4].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan extents from SfM point bands (balcony edges) |
+| estimated | building S05 | `masses[4].height` | `27.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
+| estimated | building S05 | `masses[5].base` | `149.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
+| estimated | building S05 | `masses[5].footprint` | `[[-22.9, -34.8], [22.9, -34.8], [22.9, 34.8], [-22.9, 34....` | model_photos/model_photo_2009.jpg | recessed band: core ≈74% of the block width, measured on photo 2009 |
+| estimated | building S05 | `masses[5].height` | `4.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
+| estimated | building S05 | `masses[6].base` | `153.0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
+| estimated | building S05 | `masses[6].footprint` | `[[-31.0, -47.0], [31.0, -47.0], [31.0, 47.0], [-31.0, 47....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan extents from SfM point bands (balcony edges) |
+| estimated | building S05 | `masses[6].height` | `29.0` | model_photos/model_photo_2009.jpg | block/recess heights measured on photo 2009 (pixels), scaled so the top matches the SfM top (182 u) |
 | estimated | building S06 | `masses[0].base` | `30` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top of the mass below |
-| estimated | building S06 | `masses[0].footprint` | `[[-19.0, -52.0], [19.0, -52.0], [19.0, 52.0], [-19.0, 52....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); curved (wavy) slab in frames, drawn as a straight slab |
+| estimated | building S06 | `masses[0].footprint` | `[[-45.0, -38.7], [-38.9, -32.0], [-33.2, -25.0], [-27.9, ...` | model_videos/model_video_2026-12-08_11-21-44.mp4 | curved slab: centreline = quadratic fit to SfM points z 40-140 u (bows ≈8-10 u over 115 u), thickness 36 u (P5-P95 spread); the waisted/flared elevation in photos 2005/2009 is not modelled |
 | estimated | building S06 | `masses[0].height` | `108` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building W01 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
 | estimated | building W01 | `masses[0].footprint` | `[[-33.5, -26.0], [33.5, -26.0], [33.5, 26.0], [-33.5, 26....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); podium wider than the tower below z≈30 |
@@ -79,7 +97,7 @@ Geometry built from `estimated`/`placeholder` facts is tinted amber/purple/red i
 | estimated | building W04 | `masses[1].footprint` | `[[-50.5, -33.0], [50.5, -33.0], [50.5, 7.0], [-50.5, 7.0]]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); above z≈80 only the water-side slab remains (twin slabs joined at the top in photo 2000 are drawn as one plain slab) |
 | estimated | building W04 | `masses[1].height` | `63` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | building W05 | `masses[0].base` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | on the model base plane |
-| estimated | building W05 | `masses[0].footprint` | `[[-29.0, -23.5], [29.0, -23.5], [29.0, 23.5], [-29.0, 23....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents (P3-P97); constant plan up the height |
+| estimated | building W05 | `masses[0].footprint` | `[[-29.0, -23.5], [29.0, -23.5], [29.0, 23.5], [-29.0, 23....` | model_videos/model_video_2026-12-08_11-21-44.mp4 | SfM points, per-height-band extents; the shifted stacked blocks in photo 2001 are not modelled (photo 2001 is not registered, so their directions cannot be placed) |
 | estimated | building W05 | `masses[0].height` | `142` | model_videos/model_video_2026-12-08_11-21-44.mp4 | top = 97th-99th percentile of the building's SfM point heights |
 | estimated | site | `buildings[0].position` | `[-461, 191]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
 | estimated | site | `buildings[0].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
@@ -97,8 +115,8 @@ Geometry built from `estimated`/`placeholder` facts is tinted amber/purple/red i
 | estimated | site | `buildings[15].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
 | estimated | site | `buildings[16].position` | `[340, 48]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
 | estimated | site | `buildings[16].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
-| estimated | site | `buildings[17].position` | `[344, -79]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
-| estimated | site | `buildings[17].rotation_deg` | `-20` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
+| estimated | site | `buildings[17].position` | `[346.7, -77.9]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centroid of the SfM points of the slab (z 40-140 u) |
+| estimated | site | `buildings[17].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | plan drawn directly in site axes |
 | estimated | site | `buildings[1].position` | `[-350, 182]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |
 | estimated | site | `buildings[1].rotation_deg` | `0` | model_videos/model_video_2026-12-08_11-21-44.mp4 | footprint axis from point bands |
 | estimated | site | `buildings[2].position` | `[-224, 184]` | model_videos/model_video_2026-12-08_11-21-44.mp4 | centre of the traced footprint, site frame (u) |

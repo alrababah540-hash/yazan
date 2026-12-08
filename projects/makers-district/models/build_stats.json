@@ -8,7 +8,7 @@
     "SM_W01_P_Mass",
     "SM_W01_T_Mass"
    ],
-   "tris": 20,
+   "tris": 22,
    "top_m": 171.0,
    "status_by_object": {
     "SM_W01_P_Mass": "estimated",
@@ -20,7 +20,7 @@
     "SM_W02_P_Mass",
     "SM_W02_T_Mass"
    ],
-   "tris": 20,
+   "tris": 22,
    "top_m": 168.0,
    "status_by_object": {
     "SM_W02_P_Mass": "estimated",
@@ -32,7 +32,7 @@
     "SM_W03_P_Mass",
     "SM_W03_T_Mass"
    ],
-   "tris": 20,
+   "tris": 22,
    "top_m": 167.0,
    "status_by_object": {
     "SM_W03_P_Mass": "estimated",
@@ -44,7 +44,7 @@
     "SM_W04_L_Mass",
     "SM_W04_T_Mass"
    ],
-   "tris": 20,
+   "tris": 22,
    "top_m": 141.0,
    "status_by_object": {
     "SM_W04_L_Mass": "estimated",
@@ -145,7 +145,7 @@
    "objects": [
     "SM_S02_T_Mass"
    ],
-   "tris": 50,
+   "tris": 132,
    "top_m": 228.0,
    "status_by_object": {
     "SM_S02_T_Mass": "estimated"
@@ -155,7 +155,7 @@
    "objects": [
     "SM_S03_T_Mass"
    ],
-   "tris": 50,
+   "tris": 132,
    "top_m": 168.0,
    "status_by_object": {
     "SM_S03_T_Mass": "estimated"
@@ -173,19 +173,31 @@
   },
   "S05": {
    "objects": [
-    "SM_S05_T_Mass"
+    "SM_S05_B1_Mass",
+    "SM_S05_R1_Mass",
+    "SM_S05_B2_Mass",
+    "SM_S05_R2_Mass",
+    "SM_S05_B3_Mass",
+    "SM_S05_R3_Mass",
+    "SM_S05_B4_Mass"
    ],
-   "tris": 10,
+   "tris": 84,
    "top_m": 182.0,
    "status_by_object": {
-    "SM_S05_T_Mass": "estimated"
+    "SM_S05_B1_Mass": "estimated",
+    "SM_S05_R1_Mass": "estimated",
+    "SM_S05_B2_Mass": "estimated",
+    "SM_S05_R2_Mass": "estimated",
+    "SM_S05_B3_Mass": "estimated",
+    "SM_S05_R3_Mass": "estimated",
+    "SM_S05_B4_Mass": "estimated"
    }
   },
   "S06": {
    "objects": [
     "SM_S06_T_Mass"
    ],
-   "tris": 10,
+   "tris": 100,
    "top_m": 138.0,
    "status_by_object": {
     "SM_S06_T_Mass": "estimated"
@@ -193,9 +205,9 @@
   }
  },
  "ok": true,
- "tris_excl_trees": 519,
- "objects": 24,
+ "tris_excl_trees": 855,
+ "objects": 30,
  "blend": "models/site.blend",
  "glb": "models/site.raw.glb",
- "glb_bytes": 76160
+ "glb_bytes": 110480
 }

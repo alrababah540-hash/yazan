@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "slug": "the-grounds",
+  "name": "The Grounds",
+  "developer": "Aldar",
+  "city": "Abu Dhabi",
+  "country": "United Arab Emirates",
+  "project_type": "residential",
+  "outputs": [
+    "interactive",
+    "cinematic"
+  ],
+  "model_scale": null,
+  "geo": {
+    "anchor": null,
+    "true_north_deg": null,
+    "crs": null,
+    "note": "site-local metres: +X east, +Y north in Blender (+X east, -Z north in three.js)"
+  },
+  "status": "awaiting_sources",
+  "created": "2026-12-08T07:04:54+00:00",
+  "updated": "2026-12-08T07:04:54+00:00",
+  "notes": ""
+}

@@ -1,0 +1,91 @@
+{
+  "$id": "project.schema.json",
+  "title": "Project config (project.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "slug",
+    "name",
+    "outputs",
+    "status",
+    "created"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "developer": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "project_type": {
+      "type": "string"
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "interactive",
+          "cinematic",
+          "stills",
+          "unreal",
+          "interiors"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "model_scale": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^1:[0-9]+$"
+    },
+    "geo": {
+      "type": "object",
+      "properties": {
+        "anchor": {},
+        "true_north_deg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "crs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "created": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

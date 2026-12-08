@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate 3D Studio · Viewer</title>
+<link rel="stylesheet" href="viewer.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c" aria-label="3D site model"></canvas>
+<div id="hud" class="panel">
+  <div class="title" id="ptitle">Loading…</div>
+  <div class="row" role="group" aria-label="Navigation mode">
+    <button data-mode="orbit" class="on">Orbit</button>
+    <button data-mode="walk">Walk</button>
+    <button data-mode="cine">Fly-through</button>
+  </div>
+  <div class="row" role="group" aria-label="Shading">
+    <button data-shade="material" class="on">Materials</button>
+    <button data-shade="provenance">Provenance</button>
+  </div>
+  <div id="legend" hidden>
+    <div><i style="background:var(--confirmed)"></i>confirmed</div>
+    <div><i style="background:var(--measured)"></i>measured</div>
+    <div><i style="background:var(--estimated)"></i>estimated</div>
+    <div><i style="background:var(--placeholder)"></i>placeholder</div>
+    <div><i style="background:var(--symbolic)"></i>symbolic (not to scale)</div>
+  </div>
+  <div class="help" id="help">Drag to orbit · scroll to zoom · click an element for its sources</div>
+</div>
+<div id="info" class="panel" hidden aria-live="polite"></div>
+<div id="msg" class="panel" hidden></div>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

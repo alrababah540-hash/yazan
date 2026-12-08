@@ -1,0 +1,12 @@
+{
+  "$schema": "../../studio/schema/site.schema.json",
+  "units": "m",
+  "origin_note": "Site-local origin. Record here which masterplan point is (0,0) and how true north relates to +Y.",
+  "boundary": null,
+  "buildings": [],
+  "roads": [],
+  "pools": [],
+  "water": [],
+  "landscape": [],
+  "trees": []
+}

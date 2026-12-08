@@ -1,16 +1,13 @@
-"""Build one building from a recon/buildings/<ID>.json spec and export an (unoptimised) GLB.
+"""Building geometry from a buildings/<ID>.json spec (library; driven by build_site.py).
 
-    blender -b --factory-startup --python-exit-code 1 -P recon/blender/build_building.py -- \
-        recon/buildings/TEST-B01.json --glb recon/build/TEST-B01.raw.glb [--blend recon/build/TEST-B01.blend]
-
-Rules (see docs/recon/reconstruction_pipeline.md):
-  * Geometry comes only from spec values; the script invents nothing. A section that is absent is not built.
+Rules (docs/studio/ARCHITECTURE.md):
+  * Geometry comes only from spec values; nothing is invented. A section that is absent is not built.
+  * If the facade rhythm is unknown (no `facade` section) the volume is emitted as a plain MASS,
+    not as made-up windows. Height may be given as floors x floor_height, or as a single `height`.
   * Every generated object gets custom properties  provenance_status  (weakest status of the facts it
-    used: confirmed > measured > estimated > placeholder)  and  provenance_facts  (which facts).
-    They are exported as glTF node extras and arrive in three.js as object.userData.
+    used, placement facts included)  and  provenance_facts. They are exported as glTF node extras and
+    arrive in three.js as object.userData.
   * Blender is Z-up metres; the glTF exporter converts to Y-up (three.js: +X east, +Y up, -Z north).
-  * Output meshes are merged per component+material to keep draw calls low (one mesh per part type).
-Prints one @@JSON@@ line with counts, dimensions and the status of every object.
 """
 import json
 import math
@@ -154,14 +151,15 @@ def mats():
             mullion=material("M_Mullion", (0.55, 0.56, 0.58), metallic=0.9, roughness=0.35),
             balustrade=material("M_BalustradeGlass", (0.6, 0.72, 0.78), metallic=0.1, roughness=0.05, alpha=0.35),
             roof=material("M_Roof", (0.45, 0.45, 0.44), roughness=0.9),
+            massing=material("M_Massing", (0.86, 0.85, 0.82), roughness=0.85),
         )
     return MATS
 
 
 # ---------------------------------------------------------------- object assembly
 class Builder:
-    def __init__(self, spec, root):
-        self.s, self.root, self.objs = spec, root, []
+    def __init__(self, spec, root, extra_used=()):
+        self.s, self.root, self.objs, self.extra = spec, root, [], list(extra_used)
 
     def emit(self, name, bm, mat, used):
         # winding is constructed outward-facing; no recalc (it can flip single-sided glass quads)
@@ -176,10 +174,12 @@ class Builder:
         ob = bpy.data.objects.new(name, me)
         bpy.context.scene.collection.objects.link(ob)
         ob.parent = self.root
+        used = list(used) + self.extra          # placement facts (position/rotation/ground level) count too
         worst = min((u[1] for u in used), key=RANK.get) if used else "placeholder"
         ob["provenance_status"] = worst
         ob["provenance_facts"] = ";".join(f"{p}={st}" + (f"@{src}" if src else "") for p, st, src in sorted(set(used)))
         ob["component"] = name.split("_")[-1]
+        ob["building_id"] = self.s.d["id"]
         self.objs.append(ob)
         return ob
 
@@ -189,9 +189,19 @@ class Builder:
         fp = s.get(f"{prefix}.footprint")
         if poly_area(fp) < 0:
             fp = list(reversed(fp))
-        n = int(s.get(f"{prefix}.floors"))
-        fh = float(s.get(f"{prefix}.floor_height"))
+        P = prefix.upper()
+        bid = s.d["id"]
+        if s.has(f"{prefix}.floors") and s.has(f"{prefix}.floor_height"):
+            n = int(s.get(f"{prefix}.floors"))
+            fh = float(s.get(f"{prefix}.floor_height"))
+        else:
+            n, fh = 1, float(s.get(f"{prefix}.height"))
         geo_used = s.take()
+        if not s.has(f"{prefix}.facade") or n == 1 and s.has(f"{prefix}.height"):
+            bm = bmesh.new()                       # massing only: facade rhythm unknown -> no invented windows
+            add_prism(bm, fp, base_z, base_z + n * fh, bottom=False)
+            self.emit(f"SM_{bid}_{P}_Mass", bm, mats()["massing"], geo_used)
+            return fp, base_z + n * fh, fh
         st = float(s.get("tower.slab_thickness")) if s.has("tower.slab_thickness") else 0.3
         proj = float(s.get("tower.slab_projection")) if s.has("tower.slab_projection") else 0.0
         slab_used = s.take()
@@ -200,8 +210,6 @@ class Builder:
         mw, md = s.get(f"{prefix}.facade.mullion")
         rec = float(s.get(f"{prefix}.facade.glass_recess"))
         fac_used = s.take()
-        P = prefix.upper()
-        bid = s.d["id"]
 
         slab_fp = offset_polygon(fp, proj)
         glass_fp = offset_polygon(fp, -rec)
@@ -293,57 +301,23 @@ def uv_all(objs):
             bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def run(spec_path, glb=None, blend=None):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    data = json.load(open(spec_path))
+def build(data, parent, placement_used=()):
+    """Build one building under `parent` (an Empty already placed on the site). Returns stats."""
     s = Spec(data)
-    bid = data["id"]
-    root = bpy.data.objects.new(f"B_{bid}", None)
-    bpy.context.scene.collection.objects.link(root)
-    x, y = s.get("site.position")
-    rot = s.get("site.rotation_deg")
-    gl = s.get("site.ground_level")
-    site_used = s.take()
-    root.location = (x, y, gl)
-    root.rotation_euler.z = math.radians(rot)
-    root["building_id"] = bid
-    root["kind"] = data.get("kind", "building")
-    root["site_provenance"] = ";".join(f"{p}={st}" for p, st, _ in site_used)
-    root["spec_file"] = os.path.relpath(spec_path)
-    MATS.clear()
-    B = Builder(s, root)
+    B = Builder(s, parent, placement_used)
     z = 0.0
     if s.has("podium"):
         _, z, _ = B.volume("podium", 0.0)
     fp, top, fh = B.volume("tower", z)
-    B.balconies(fp, z, fh)
+    if s.has("tower.facade"):
+        B.balconies(fp, z, fh)
     B.roof(fp, top)
     uv_all(B.objs)
-    bpy.context.view_layer.update()
-    for ob in B.objs:   # smooth-by-angle would add a modifier; flat shading is correct for architecture
+    for ob in B.objs:   # flat shading is correct for architecture
         ob.data.shade_flat()
     tris = 0
     for ob in B.objs:
         ob.data.calc_loop_triangles()
         tris += len(ob.data.loop_triangles)
-    statuses = {ob.name: ob["provenance_status"] for ob in B.objs}
-    out = {"ok": True, "building": bid, "objects": len(B.objs), "tris": tris, "materials": len(MATS),
-           "height_m": round(top + (s.d["tower"].get("roof", {}).get("parapet_height", {}).get("value", 0)), 2),
-           "status_by_object": statuses}
-    if blend:
-        os.makedirs(os.path.dirname(os.path.abspath(blend)), exist_ok=True)
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(blend))
-        out["blend"] = blend
-    if glb:
-        os.makedirs(os.path.dirname(os.path.abspath(glb)), exist_ok=True)
-        r = bpy.ops.export_scene.gltf(filepath=os.path.abspath(glb), export_format="GLB", export_yup=True, export_extras=True,
-                                      export_apply=True, use_selection=False, export_cameras=False, export_lights=False,
-                                      export_texcoords=True, export_normals=True, export_materials="EXPORT")
-        out["glb"], out["glb_bytes"], out["export"] = glb, os.path.getsize(glb), list(r)
-    return out
-
-
-if __name__ == "__main__":
-    a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    opt = lambda k: a[a.index(k) + 1] if k in a else None  # noqa: E731
-    print("@@JSON@@" + json.dumps(run(a[0], glb=opt("--glb"), blend=opt("--blend"))))
+    return {"objects": [ob.name for ob in B.objs], "tris": tris, "top_m": round(top, 2),
+            "status_by_object": {ob.name: ob["provenance_status"] for ob in B.objs}}

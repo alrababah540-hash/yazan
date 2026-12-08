@@ -1,0 +1,4 @@
+# System-Python deps of Real Estate 3D Studio (studio/). The Blender side runs in .venv-blender (tools/blender).
+pycolmap==4.2.1             # reconstruct stage (SfM of the physical model)
+opencv-python-headless      # frames stage (sharpness filter)
+numpy

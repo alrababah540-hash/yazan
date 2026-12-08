@@ -1,0 +1,7 @@
+{
+  "eye_height_m": 1.6,
+  "walk_speed_mps": 1.4,
+  "run_multiplier": 3,
+  "start": null,
+  "cinematic": { "seconds": 8, "fps": 30, "width": 1280, "height": 720, "orbit_turns": 0.35 }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../studio/schema/building.schema.json",
+  "id": "B02",
+  "name": "Sample mid-rise, massing only (fixture)",
+  "kind": "pipeline_test_fixture",
+  "units": "m",
+  "sources": [],
+  "notes": "Only footprint and total height known: the builder emits a plain mass, no invented facade.",
+  "tower": {
+    "footprint": {
+      "value": [
+        [
+          -20,
+          -8
+        ],
+        [
+          20,
+          -8
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          -20,
+          8
+        ]
+      ],
+      "status": "placeholder",
+      "source": null
+    },
+    "height": {
+      "value": 28,
+      "status": "estimated",
+      "source": null,
+      "note": "e.g. 8 floors counted on model x ~3.5 m (fixture)"
+    },
+    "roof": {
+      "parapet_height": {
+        "value": 1.0,
+        "status": "placeholder",
+        "source": null
+      }
+    }
+  }
+}

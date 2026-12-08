@@ -1,0 +1,15 @@
+# Large/binary or machine-generated content stays out of git. Text specs, manifests and docs are tracked.
+sources/**
+!sources/
+!sources/manifest.json
+!sources/README.md
+work/
+models/*.blend
+models/*.blend1
+models/*.glb
+export/*.glb
+export/*.gltf
+export/*.bin
+renders/
+videos/
+logs/

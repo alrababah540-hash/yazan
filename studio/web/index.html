@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate 3D Studio</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <h1>Real Estate 3D Studio</h1>
+  <span class="sub">Scale-model reconstruction · Blender · web walkthroughs · cinematics</span>
+</header>
+<main>
+  <aside>
+    <section class="card">
+      <h2>Projects</h2>
+      <ul id="projects" class="plist"></ul>
+      <p id="noprojects" class="muted" hidden>No projects yet.</p>
+    </section>
+    <section class="card">
+      <h2>New project</h2>
+      <form id="newform">
+        <label>Name <input name="name" required placeholder="e.g. Marina Residences"></label>
+        <label>Developer <input name="developer"></label>
+        <div class="two">
+          <label>City <input name="city"></label>
+          <label>Country <input name="country"></label>
+        </div>
+        <div class="two">
+          <label>Type
+            <select name="project_type">
+              <option>residential</option><option>mixed-use</option><option>commercial</option>
+              <option>hospitality</option><option>masterplan</option><option>other</option>
+            </select>
+          </label>
+          <label>Model scale <input name="model_scale" placeholder="1:500"></label>
+        </div>
+        <fieldset id="newoutputs"><legend>Outputs</legend></fieldset>
+        <button type="submit">Create project</button>
+        <p id="newerr" class="err" hidden></p>
+      </form>
+    </section>
+    <section class="card legacy">
+      <h2>Existing film</h2>
+      <p class="muted">The real-estate film in <code>scene/</code> and <code>render/</code> is not managed by the studio and is never modified by it.</p>
+    </section>
+  </aside>
+
+  <section id="detail" hidden>
+    <div class="card">
+      <div class="phead">
+        <div>
+          <h2 id="pname"></h2>
+          <div id="pmeta" class="muted"></div>
+        </div>
+        <span id="pstatus" class="badge"></span>
+      </div>
+      <fieldset id="poutputs" class="inline"><legend>Outputs</legend></fieldset>
+    </div>
+
+    <div class="card">
+      <h2>Sources <span class="muted small">(originals are stored read-only and hashed; never overwritten)</span></h2>
+      <div id="uploads" class="grid"></div>
+      <details>
+        <summary>Source files (<span id="nsources">0</span>)</summary>
+        <table id="manifest"><thead><tr><th>file</th><th>kind</th><th>size</th><th>added</th></tr></thead><tbody></tbody></table>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="phead">
+        <h2>Pipeline</h2>
+        <button id="runall">Run all available</button>
+      </div>
+      <table id="stages"><thead><tr><th>stage</th><th>state</th><th>progress</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div class="links" id="links"></div>
+      <div class="results">
+        <figure id="fig-preview" hidden><img id="img-preview" alt="Preview render of the site model"><figcaption>Preview</figcaption></figure>
+        <figure id="fig-prov" hidden><img id="img-prov" alt="Provenance colours: green confirmed, blue measured, amber estimated, red placeholder"><figcaption>Provenance (green confirmed · blue measured · amber estimated · red placeholder)</figcaption></figure>
+        <figure id="fig-video" hidden><video id="vid" controls preload="metadata"></video><figcaption>Fly-through</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="empty" class="card"><h2>Select or create a project</h2>
+    <p class="muted">Each project is an isolated workspace: its own sources, models, scenes, renders and videos.</p></section>
+</main>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+  "$id": "site.schema.json",
+  "title": "Site layout",
+  "description": "Masterplan-level layout of one development in site-local metres (+X east, +Y north). Positions here are the authority for where buildings stand; building specs only describe the building itself.",
+  "type": "object",
+  "required": [
+    "units"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "units": {
+      "const": "m"
+    },
+    "origin_note": {
+      "type": "string"
+    },
+    "boundary": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "fact.schema.json",
+          "description": "site boundary polygon [[x,y],...]"
+        }
+      ]
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "spec",
+          "position"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "spec": {
+            "type": "string",
+            "pattern": "^buildings/[A-Za-z0-9_-]+\\.json$"
+          },
+          "position": {
+            "$ref": "fact.schema.json",
+            "description": "[x,y] of the building origin"
+          },
+          "rotation_deg": {
+            "$ref": "fact.schema.json",
+            "description": "rotation about +Z, degrees CCW"
+          },
+          "ground_level": {
+            "$ref": "fact.schema.json",
+            "description": "finished ground level, m"
+          }
+        }
+      }
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "centerline",
+          "width"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "centerline": {
+            "$ref": "fact.schema.json",
+            "description": "polyline [[x,y],...]"
+          },
+          "width": {
+            "$ref": "fact.schema.json",
+            "description": "carriageway width, m"
+          }
+        }
+      }
+    },
+    "pools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "outline"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "outline": {
+            "$ref": "fact.schema.json",
+            "description": "polygon"
+          },
+          "depth": {
+            "$ref": "fact.schema.json",
+            "description": "water depth, m"
+          }
+        }
+      }
+    },
+    "water": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "outline"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "outline": {
+            "$ref": "fact.schema.json",
+            "description": "polygon"
+          }
+        }
+      }
+    },
+    "landscape": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "outline"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "kind": {
+            "enum": [
+              "lawn",
+              "hardscape",
+              "planting"
+            ]
+          },
+          "outline": {
+            "$ref": "fact.schema.json",
+            "description": "polygon"
+          }
+        }
+      }
+    },
+    "trees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "points",
+          "height"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "points": {
+            "$ref": "fact.schema.json",
+            "description": "tree positions [[x,y],...]"
+          },
+          "height": {
+            "$ref": "fact.schema.json",
+            "description": "tree height, m (trees are symbolic)"
+          }
+        }
+      }
+    }
+  },
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "interiors"
+        ]
+      },
+      {
+        "required": [
+          "floor_plans"
+        ]
+      }
+    ]
+  }
+}

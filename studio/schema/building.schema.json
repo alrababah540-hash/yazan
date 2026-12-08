@@ -1,0 +1,158 @@
+{
+  "$id": "building.schema.json",
+  "title": "Building spec",
+  "description": "One building, in metres relative to its own origin. Placement (position, rotation, ground level) lives in site.json. Every dimension is a Fact. The builder (studio/blender/build_building.py) stamps each generated part with the weakest status of the facts it used. Interiors / floor plans are not part of this spec: they are only built from supplied plans, in a separate (future) interiors stage.",
+  "type": "object",
+  "required": [
+    "id",
+    "units",
+    "tower"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "building",
+        "pipeline_test_fixture"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "units": {
+      "const": "m"
+    },
+    "sources": {
+      "type": "array",
+      "description": "optional human notes on which source files this spec used",
+      "items": {
+        "type": "object"
+      }
+    },
+    "podium": {
+      "type": "object",
+      "required": [
+        "footprint"
+      ],
+      "properties": {
+        "footprint": {
+          "$ref": "fact.schema.json",
+          "description": "CCW polygon relative to the building origin"
+        },
+        "floors": {
+          "$ref": "fact.schema.json"
+        },
+        "floor_height": {
+          "$ref": "fact.schema.json"
+        },
+        "height": {
+          "$ref": "fact.schema.json",
+          "description": "total height when floor count is unknown (massing only)"
+        },
+        "slab_thickness": {
+          "$ref": "fact.schema.json"
+        },
+        "slab_projection": {
+          "$ref": "fact.schema.json"
+        },
+        "facade": {
+          "type": "object",
+          "description": "only when the facade rhythm is supported by references; otherwise omit and a plain mass is built"
+        },
+        "balconies": {
+          "type": "object"
+        },
+        "roof": {
+          "type": "object"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "floors",
+            "floor_height"
+          ]
+        },
+        {
+          "required": [
+            "height"
+          ]
+        }
+      ]
+    },
+    "tower": {
+      "type": "object",
+      "required": [
+        "footprint"
+      ],
+      "properties": {
+        "footprint": {
+          "$ref": "fact.schema.json",
+          "description": "CCW polygon relative to the building origin"
+        },
+        "floors": {
+          "$ref": "fact.schema.json"
+        },
+        "floor_height": {
+          "$ref": "fact.schema.json"
+        },
+        "height": {
+          "$ref": "fact.schema.json",
+          "description": "total height when floor count is unknown (massing only)"
+        },
+        "slab_thickness": {
+          "$ref": "fact.schema.json"
+        },
+        "slab_projection": {
+          "$ref": "fact.schema.json"
+        },
+        "facade": {
+          "type": "object",
+          "description": "only when the facade rhythm is supported by references; otherwise omit and a plain mass is built"
+        },
+        "balconies": {
+          "type": "object"
+        },
+        "roof": {
+          "type": "object"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "floors",
+            "floor_height"
+          ]
+        },
+        {
+          "required": [
+            "height"
+          ]
+        }
+      ]
+    }
+  },
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "interior"
+        ]
+      },
+      {
+        "required": [
+          "floor_plans"
+        ]
+      }
+    ]
+  }
+}

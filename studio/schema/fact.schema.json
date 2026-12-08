@@ -1,0 +1,60 @@
+{
+  "$id": "fact.schema.json",
+  "title": "Fact (provenance-tagged value)",
+  "description": "Every dimension or position: a value plus where it came from. confirmed = read directly off an authoritative drawing/masterplan dimension; measured = measured by us from model photos/video/reconstruction/scaled drawing (give tolerance_m); estimated = inferred (e.g. counted floors x typical storey height); placeholder = no reference, geometry exists only so the pipeline can run.",
+  "type": "object",
+  "required": [
+    "value",
+    "status"
+  ],
+  "properties": {
+    "value": {},
+    "status": {
+      "enum": [
+        "confirmed",
+        "measured",
+        "estimated",
+        "placeholder"
+      ]
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "source id(s): a path under sources/ as listed in sources/manifest.json, optional #anchor (e.g. masterplans/plan.pdf#p3); several joined with ','. Required for confirmed and measured."
+    },
+    "tolerance_m": {
+      "type": "number",
+      "minimum": 0
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "confirmed",
+              "measured"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

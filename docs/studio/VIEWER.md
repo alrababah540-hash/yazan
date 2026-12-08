@@ -59,7 +59,7 @@ Compare puts the 3D camera exactly where a registered frame was taken (pose and 
 
 ## Hooks (`window.__studio`)
 
-Used by the `preview`/`cinematic` stages and the tests: `ready, duration, fps, renderAt, renderStill, renderView, render, buildings, selectBuilding, setLabels, units, setMode, setView, setDisplay, setShade, state, stats, openCompare, closeCompare, compareNext, cameras, reloadData, data, applyDraft, fpStep, teleport, walkTest`. `?capture=1` hides the UI for stills and videos.
+Used by the `preview`/`review`/`cinematic` stages and the tests: `ready, duration, fps, renderAt, renderStill, renderView, renderShot, render, buildings, selectBuilding, setLabels, units, setMode, setView, setDisplay, setShade, state, stats, openCompare, closeCompare, compareNext, cameras, reloadData, data, applyDraft, fpStep, teleport, walkTest`. `?capture=1` hides the UI for stills and videos.
 
 ## Tests
 

@@ -2,6 +2,7 @@
 //   node capture.cjs still <viewer-url> <out.png> [shade=material|provenance]
 //   node capture.cjs views <viewer-url> <out.png> top,persp_a,...[,label:top][,prov:persp_a][,sel:<building>]
 //        page screenshots (canvas + HTML labels) -> out_<view>.png
+//   node capture.cjs shots <viewer-url> <outdir> <shots.json>   [{name, ids|box, top|az/el, display, labels, select}] -> outdir/<name>.png
 //   node capture.cjs video <viewer-url> <out.mp4>          (frames from window.__studio.renderAt(t) piped into ffmpeg)
 // Prints one JSON line with stats. The viewer must be served over http (studio/server.py).
 const { chromium } = require('playwright');
@@ -52,6 +53,21 @@ if (!kind || !url || !out) { console.error('usage: capture.cjs still|video <url>
       shots[spec] = file;
     }
     console.log(JSON.stringify({ shots, stats: await page.evaluate(() => window.__studio.stats()), console_errors: logs }));
+  } else if (kind === 'shots') {
+    const { w, h } = await page.evaluate(() => ({ w: document.getElementById('c').width, h: document.getElementById('c').height }));
+    await page.setViewportSize({ width: w, height: h });
+    const list = JSON.parse(require('fs').readFileSync(shade, 'utf8')), shots = {};
+    require('fs').mkdirSync(out, { recursive: true });
+    for (const [i, s] of list.entries()) {
+      const pose = await page.evaluate((o) => window.__studio.renderShot(o), s);
+      await page.waitForTimeout(80);
+      await page.evaluate(() => window.__studio.render());
+      const file = `${out}/${s.name}.png`;
+      await page.screenshot({ path: file });
+      shots[s.name] = { file, pose };
+      process.stderr.write(`PROGRESS ${((i + 1) / list.length).toFixed(3)}\n`);
+    }
+    console.log(JSON.stringify({ shots, console_errors: logs }));
   } else if (kind === 'video') {
     const { duration, fps } = await page.evaluate(() => ({ duration: window.__studio.duration, fps: window.__studio.fps }));
     const n = Math.round(duration * fps);

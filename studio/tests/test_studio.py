@@ -476,6 +476,24 @@ class EndToEnd(unittest.TestCase):
                 self.assertTrue(res["ok"], (url, res["failures"], res["errors"][:3]))
         finally:
             srv.shutdown(); srv.server_close(); static.shutdown(); static.server_close()
+        # review package: stills, gallery, accuracy report, zip (never the sources)
+        from studio.stages import review
+        p.path("sources", "model_videos").mkdir(parents=True, exist_ok=True)
+        p.path("sources", "model_videos", "secret.mp4").write_bytes(b"x")
+        rv = review.run(p, lambda *a: None)
+        self.assertGreaterEqual(rv["stills"], 7 + 3 + 3)               # A + B, one group, one close-up (T1 is twisted)
+        self.assertTrue(p.path("export", "review", "index.html").is_file())
+        md = p.path("export", "review", "accuracy_report.md").read_text()
+        self.assertIn("scale calibration", md)
+        self.assertNotIn("| confirmed |", md)
+        import zipfile
+        with zipfile.ZipFile(p.path("export", f"review_package_{p.slug}.zip")) as z:
+            names = z.namelist()
+            man = json.loads(z.read("MANIFEST.json"))
+        self.assertIn("export/site.glb", names)
+        self.assertIn("export/review/index.html", names)
+        self.assertFalse([n for n in names if n.startswith("sources/")])
+        self.assertEqual(set(man["files"]), set(names) - {"MANIFEST.json", "README.md"})
 
 
 def tearDownModule():

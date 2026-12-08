@@ -779,6 +779,38 @@ async function main() {
       if (opts.select !== undefined) selectBuilding(opts.select, !!opts.frame);
       tween = null; renderer.render(scene, camera); if (labelsOn) labelRenderer.render(scene, camera);
     },
+    // review stills: frame a set of buildings and/or a site box [x0,y0,x1,y1] (site units), from above (top) or at az/el
+    async renderShot(o = {}) {
+      if (mode !== 'orbit') setMode('orbit');
+      tween = null; restorePlan(); selected = null;
+      if (DATA?.ortho && !orthoMesh) { await setOrtho(true); }      // load once, so setDisplay's own call cannot race a second load
+      setDisplay(o.display || 'massing', { moveCamera: false });
+      await setOrtho(!!o.ortho || o.display === 'masterplan');
+      for (const [id, r] of buildings) r.visible = !o.isolate || (o.ids || []).includes(id);   // isolate: only the framed buildings
+      setLabels(!!o.labels);
+      const box = new THREE.Box3();
+      for (const id of o.ids || []) if (buildings.has(id)) box.expandByObject(buildings.get(id));
+      if (o.box) { const [x0, y0, x1, y1] = o.box; box.expandByPoint(siteToThree(x0, y0, 0, SC)); box.expandByPoint(siteToThree(x1, y1, 0, SC)); }
+      if (box.isEmpty()) box.copy(bounds);
+      const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()), pad = o.pad || 1.15;
+      if (o.top) {                                     // near-orthographic plan of the box (narrow lens from far away)
+        c.y = 0; const fov = 8, half = THREE.MathUtils.degToRad(fov / 2);
+        const need = Math.max(sz.z / 2, sz.x / 2 / camera.aspect) * pad, d = need / Math.tan(half);
+        camera.fov = fov; camera.far = Math.max(camera.far, d * 3); camera.updateProjectionMatrix(); orbit.maxDistance = d * 2;
+        if (scene.fog) { savedFog = scene.fog; scene.fog = null; }
+        camera.up.set(0, 0, -1); camera.position.set(c.x, d, c.z + 0.001); orbit.target.copy(c); camera.lookAt(c); orbit.update(); camera.up.set(0, 1, 0);
+      } else {
+        const r = Math.max(box.getBoundingSphere(new THREE.Sphere()).radius, size * 0.01) * pad;
+        const vf = THREE.MathUtils.degToRad(camera.fov / 2), hf = Math.atan(Math.tan(vf) * camera.aspect);
+        const d = r / Math.sin(Math.min(vf, hf)), a = THREE.MathUtils.degToRad(o.az ?? -35), e = THREE.MathUtils.degToRad(o.el ?? 32);
+        camera.far = Math.max(camera.far, d * 4); camera.updateProjectionMatrix(); orbit.maxDistance = Math.max(orbit.maxDistance, d * 2);
+        camera.position.set(c.x + Math.cos(a) * Math.cos(e) * d, c.y + Math.sin(e) * d, c.z + Math.sin(a) * Math.cos(e) * d);
+        orbit.target.copy(c); camera.lookAt(c); orbit.update();
+      }
+      if (o.select) { selected = buildings.has(o.select) ? o.select : null; applyMaterials(); }
+      renderer.render(scene, camera); if (labelsOn) labelRenderer.render(scene, camera);
+      return { camera: camera.position.toArray(), target: c.toArray() };
+    },
     render() { renderer.render(scene, camera); if (labelsOn) labelRenderer.render(scene, camera); },
     buildings: () => [...buildings.keys()], selectBuilding, setLabels, units: () => UNITS, setMode, setView, setDisplay,
     setShade: (s) => setDisplay(s === 'provenance' ? 'provenance' : 'massing', { moveCamera: false }),

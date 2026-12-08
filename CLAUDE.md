@@ -11,7 +11,8 @@ This repository holds two things:
 python3 -m studio new "Name" --developer D --city C --country X --outputs interactive,cinematic [--scale 1:500]
 python3 -m studio ingest <slug> <masterplans|drawings|model_videos|model_photos|brochures|references> FILE...
 python3 -m studio check <slug>            # schemas + provenance rules
-python3 -m studio run <slug> <frames|gallery|reconstruct|detect|build|compare|export|preview|webviewer|cinematic|unreal|all>
+python3 -m studio run <slug> <frames|gallery|reconstruct|detect|build|compare|export|preview|webviewer|review|cinematic|unreal|all>
+python3 -m studio run <slug> review         # review stills + gallery export/review/index.html + export/review_package_<slug>.zip
 python3 -m studio status <slug>
 python3 -m studio geometry <slug> seed|seed-ground|snapshot|history | apply --file T.json | remove --ids X --note why
 python3 -m studio calibrate <slug> --scale 1:500 --length-cm 240 [--units-length U] | --clear
@@ -21,7 +22,7 @@ python3 -m unittest studio.tests.test_studio          # fast tests; STUDIO_E2E=1
 bash tools/setup_all.sh                   # fresh machine: bpy, gltf tools, skills/plugins, studio deps
 ```
 
-Further docs: `docs/studio/ARCHITECTURE.md` (design), `docs/studio/RECONSTRUCTION.md` (model units, calibration, editor), `docs/studio/VIEWER.md` (interactive viewer, live link, compare, static bundle), `docs/studio/STATUS.md` (what works vs prototype), `docs/studio/SKILL_ROUTING.md` (which skill to load for which stage).
+Further docs: `docs/studio/ARCHITECTURE.md` (design), `docs/studio/RECONSTRUCTION.md` (model units, calibration, editor), `docs/studio/VIEWER.md` (interactive viewer, live link, compare, static bundle), `docs/studio/REVIEW.md` (review package), `docs/studio/STATUS.md` (what works vs prototype), `docs/studio/SKILL_ROUTING.md` (which skill to load for which stage).
 
 ## Rules (from the user; they apply to every project)
 

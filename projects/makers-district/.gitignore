@@ -15,3 +15,5 @@ renders/
 videos/
 logs/
 export/web/
+export/review/
+export/review_package_*.zip

@@ -454,11 +454,14 @@
     "note": "footprint axis from point bands"
    },
    "spec": "buildings/W05.json",
-   "revision": 4,
+   "name": "The Artery",
+   "name_status": "confirmed",
+   "name_source": "references/imkan_the_artery_hero.jpg (official IMKAN render; matches model_photos/model_photo_2001.jpg); identification confirmed by the user 2026-12-08",
+   "revision": 5,
    "edited": {
-    "t": "2026-12-08T10:33:19+00:00",
-    "who": "reconstruction",
-    "note": "documentation only: W05 note reworded (no separator inside the sentence); no geometric value changed"
+    "t": "2026-12-08T11:21:45+00:00",
+    "who": "user-approval",
+    "note": "W05 identified as The Artery: confirmed by the user 2026-12-08 (name only; geometry stays estimated)"
    }
   },
   {

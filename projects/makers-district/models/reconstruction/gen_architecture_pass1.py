@@ -67,8 +67,8 @@ docs["W04"] = {"building": "W04", "units": "model_units",
                     "continuous curved white balcony bands with a wave rhythm over dark glazing; two slabs joined at the top; bronze podium (p3, p12)")],
     "note": "the twin slabs joined by a bridge at the top are massing (not in this layer; proposed separately)"}
 docs["W05"] = {"building": "W05", "units": "model_units",
-    "identity": F("The Artery (IMKAN), candidate", "estimated", "references/imkan_the_artery_hero.jpg",
-                  "official IMKAN render shows a stacked-block tower with lilac soffits beside Pixel and a banded slab tower; matches W05's stacked blocks with coloured bands (model photos 2000/2001). Needs the user's confirmation"),
+    "identity": F("The Artery (IMKAN)", "conceptual", "references/imkan_the_artery_hero.jpg",
+                  "identification confirmed by the user 2026-12-08 (name in site.json is confirmed); appearance from the official IMKAN render, which matches W05's stacked blocks with coloured bands (model photos 2000/2001)"),
     "skins": [bands("W05", ["*"], 30.2, 142, "#f3f1ee", "#7fa3c4", 1.6, ["references/imkan_the_artery_hero.jpg", P7, "model_photos/model_photo_2001.jpg"],
                     "stacked offset blocks of curved white balcony slabs over light-blue glazing, lilac soffits (official render)")],
     "note": "pitch from p7 has a weak rhythm (autocorrelation 0.21): low confidence; the offset blocks themselves are massing and not modelled"}

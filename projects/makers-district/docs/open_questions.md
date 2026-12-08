@@ -24,9 +24,10 @@ One line per question: element · fact · what would settle it · status.
 - Towers W01–W03 · possibly Dewan's plots V02/V03 ("The Loop") per Archello/Dewan · IMKAN plot plan · unproven
 - Pixel · tallest tower 92 m (MVRDV 2024, press figure) as a plausibility check for scale (implies ≈0.88 m/u if P02 is the tallest) · Pixel section drawing or your model scale · not applied
 - Brochure p54 · "Facade exterior materials" lists gym finishes (layout error?) · corrected sheet from the developer · unusable
-- Tower W05 · is it **The Artery**? Official IMKAN render (`references/imkan_the_artery_hero.jpg`) shows stacked offset blocks with lilac soffits next to Pixel and a banded slab · your confirmation · estimated (candidate)
+- Tower W05 · W05 = **The Artery** confirmed by the user 2026-12-08 · confirmed (name only)
 - Marsa View Residences (IMKAN) · which model building, if any · IMKAN plot plan or an exterior render · open
-- W04 massing · twin slabs joined by a bridge at the top (brochure p3, model photo 2000) · your approval to change the massing · not applied
-- Pixel massing · stepped "pixel" boxes on the plaza side (as-built photos, MVRDV diagrams) · your approval to model them · not applied
+- W04 massing · two slabs under one crown (brochure p3, model photo 2000); approved, but the SfM step is 4.5 u at noise level (`phase5_massing_review.md`) · close orbit video of W04 or elevations · not applied
+- Pixel massing · stepped cube cascades on the plaza side (as-built photos, MVRDV diagrams); approved, but the SfM has 693 sparse points 20–40 u high that cannot be traced into steps (`phase5_massing_review.md`). The model currently shows no low-rise volume in the plaza · close video of the plaza, or MVRDV plans/sections · not applied
+- W05 massing · offset stacked blocks (official render); approved, but the offsets are 2–4 px in the footage and a render gives no dimensions · close video of W05, or elevations · not applied
 - Site boundary and table water · downgraded measured → estimated 2026-12-08 (they were read on the model in model units) · estimated
 

@@ -9,14 +9,15 @@
 | two `measured` facts downgraded | `boundary` and `water:SEA.outline` → `estimated` (values untouched) | `studio geometry makers-district status …`, logged |
 | register external references | 19 files in `sources/references/` (R4 of the collection) | `Sources.ingest`, verified |
 | build the facade-detail layer (classes 1 and 2) | 26 skins on 16 buildings: Pixel grid + plaza tiles (from as-built photos, `estimated`); Waterfront and Southern Point bands/grids (renders and sales model, colours `conceptual`, pitches `estimated`) | `models/reconstruction/gen_architecture_pass1.py` → `architecture/*.json`; viewer *Reference detail*; review section I; `export/site_detail.glb` |
+| W05 is The Artery | `name_status` → `confirmed` (name only) | `save_building`, logged ("user-approval") |
+| massing refinements (W04, Pixel, W05) | **checked, not applied**: none measurable above the SfM noise (≈ 3–4 u); see `phase5_massing_review.md` | — |
 
 **Storey pitch cross-check.** Bands counted on brochure p7, and windows counted on the Pixel photo, give 4.0–4.7 u per storey
 on every tower (Pixel P02 4.0, W01–W03 4.0–4.3, W04 4.4, S02 4.3, S03 4.5, W05 4.7 with a weak rhythm). Sunstone
 comes out at ≈ 32 storeys, against "30" in one listing. If the published 92 m is P02, then 1 u ≈ 0.88 m and a storey is ≈ 3.5–4.1 m,
 which is plausible. Calibration stays unset.
 
-**Not applied (needs a separate decision):** massing changes (W04 twin slabs joined at the top, the stepped Pixel plaza
-boxes, the W05/Artery offset blocks), podium skins for S01/S04, and L01/L02 (no reference). Class 3 (AI) is not started.
+**Not applied:** the massing changes above (evidence too weak), podium skins for S01/S04, and L01/L02 (no reference). Class 3 (AI) is not started.
 
 ---
 

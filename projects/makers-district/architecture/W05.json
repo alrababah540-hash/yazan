@@ -2,10 +2,10 @@
  "building": "W05",
  "units": "model_units",
  "identity": {
-  "value": "The Artery (IMKAN), candidate",
-  "status": "estimated",
+  "value": "The Artery (IMKAN)",
+  "status": "conceptual",
   "source": "references/imkan_the_artery_hero.jpg",
-  "note": "official IMKAN render shows a stacked-block tower with lilac soffits beside Pixel and a banded slab tower; matches W05's stacked blocks with coloured bands (model photos 2000/2001). Needs the user's confirmation"
+  "note": "identification confirmed by the user 2026-12-08 (name in site.json is confirmed); appearance from the official IMKAN render, which matches W05's stacked blocks with coloured bands (model photos 2000/2001)"
  },
  "skins": [
   {

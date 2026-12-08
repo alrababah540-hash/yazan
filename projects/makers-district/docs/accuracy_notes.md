@@ -29,7 +29,7 @@ registered footage frames. It does not mean confirmed: there is no official draw
 - **W05** shifted stacked blocks (one plain mass). The offsets are 2–4 px and the lower floors are hidden.
 - **S05** small lateral offsets between blocks. **S06** waist, which was tested and could not be measured, and the rising curved end of its roof.
 - **S02/S03** rounded corners.
-- **W04**: the twin slabs that join at the top.
+- **W04**: the twin slabs that join at the top (checked in Phase 5: the SfM step is 4.5 u, at noise level; `phase5_massing_review.md`).
 - **Pixel towers**: stepped blocks.
 - **Facades, balconies and rooftop details** of all buildings: plain massing only, by rule.
 - **Roads** in the middle and south of the site (the mosaic is too ghosted there), the road ring around the canal,

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "slug": "makers-district",
+  "name": "Makers District",
+  "developer": "IMKAN",
+  "city": "Abu Dhabi",
+  "country": "United Arab Emirates",
+  "project_type": "mixed-use",
+  "outputs": [
+    "interactive",
+    "cinematic"
+  ],
+  "model_scale": null,
+  "geo": {
+    "anchor": null,
+    "true_north_deg": null,
+    "crs": null,
+    "note": "site-local metres: +X east, +Y north in Blender (+X east, -Z north in three.js)"
+  },
+  "status": "sources_received",
+  "created": "2026-12-08T07:33:24+00:00",
+  "updated": "2026-12-08T07:33:24+00:00",
+  "notes": ""
+}

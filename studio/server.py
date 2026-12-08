@@ -34,7 +34,7 @@ from .core.project import OUTPUT_TYPES, REPO, SOURCE_CATEGORIES, STUDIO, Project
 from .core.sources import Sources
 
 MAX_UPLOAD = 20 * 1024 ** 3                     # 20 GB per file (model videos can be large)
-PUBLIC_SUBDIRS = {"export", "renders", "videos", "docs", "scenes"}
+PUBLIC_SUBDIRS = {"export", "renders", "videos", "docs", "scenes", "gallery"}
 STATIC_ROOTS = {"web": STUDIO / "web", "viewer": STUDIO / "viewer",
                 "node_modules/three": REPO / "node_modules" / "three"}
 mimetypes.add_type("text/javascript", ".js")
@@ -222,7 +222,7 @@ class Handler(BaseHTTPRequestHandler):
 
     RESULT_FILES = {"glb": "export/site.glb", "validation": "export/validation.json", "provenance_report": "docs/provenance.md",
                     "preview": "renders/preview.png", "preview_provenance": "renders/preview_provenance.png",
-                    "flythrough": "videos/flythrough.mp4"}
+                    "flythrough": "videos/flythrough.mp4", "gallery": "gallery/index.html"}
 
     def _with_results(self, p):
         """Project summary plus which result files exist (and their mtime, for cache busting)."""

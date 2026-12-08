@@ -50,6 +50,7 @@ Every number that shapes the model is a **fact**: `{value, status, source, note,
 | `confirmed` | read directly off an authoritative drawing/masterplan dimension | yes |
 | `measured` | measured by us (scaled drawing, model photo/video, reconstruction); give `tolerance_m` | yes |
 | `estimated` | inferred (floor count × typical storey height, partly visible facade rhythm) | no |
+| `conceptual` | illustrative/marketing design (brochure renders, AI imagery), not confirmed as the actual project | no |
 | `placeholder` | no reference at all; exists only so the pipeline can run | no |
 
 `source` is a path under `sources/` exactly as listed in the manifest, optionally with an anchor (`masterplans/plan.pdf#p3`). The check (`studio check`, which also runs before every build) rejects:
@@ -60,7 +61,7 @@ Every number that shapes the model is a **fact**: `{value, status, source, note,
 - any `interior` / `floor_plans` key in building or site specs.
 
 The builder stamps each generated object with `provenance_status`: the **weakest** status among all the facts it used, placement included. It also stamps `provenance_facts` (the list of facts behind the object), `component` and `building_id`. These travel as glTF node extras, and the viewer reads them as `userData`:
-- Provenance mode colours confirmed green, measured blue, estimated amber, placeholder red, and symbolic elements (trees) grey.
+- Provenance mode colours confirmed green, measured blue, estimated amber, conceptual purple, placeholder red, and symbolic elements (trees) grey.
 - Clicking an element lists its facts and their sources.
 
 The export stage fails if any node loses its extras during optimisation.

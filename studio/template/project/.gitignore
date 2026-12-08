@@ -10,6 +10,7 @@ models/*.glb
 export/*.glb
 export/*.gltf
 export/*.bin
+gallery/
 renders/
 videos/
 logs/

@@ -18,7 +18,7 @@ import bmesh
 import bpy
 from mathutils import Vector
 
-RANK = {"confirmed": 3, "measured": 2, "estimated": 1, "placeholder": 0}
+RANK = {"confirmed": 4, "measured": 3, "estimated": 2, "conceptual": 1, "placeholder": 0}   # keep in step with studio/core/facts.py
 
 
 class Spec:

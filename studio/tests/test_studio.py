@@ -95,6 +95,31 @@ class Core(unittest.TestCase):
         self.assertTrue(facts.validate({"h": {"value": 3, "status": "measured", "source": "drawings/missing.pdf"}}, ids))
         self.assertTrue(facts.validate({"h": {"value": 3, "status": "guess"}}, ids))
         self.assertEqual(facts.validate({"h": {"value": 3, "status": "estimated"}}, ids), [])
+        self.assertEqual(facts.validate({"h": {"value": 3, "status": "conceptual"}}, ids), [])  # illustrative: no source needed
+        self.assertLess(facts.RANK["conceptual"], facts.RANK["estimated"])
+        self.assertGreater(facts.RANK["conceptual"], facts.RANK["placeholder"])
+
+    def test_gallery_and_frame_dedupe(self):
+        from PIL import Image
+        from studio.stages import frames as fr, gallery
+        p = Project.create("Gallery Test")
+        img = Path(TMP, "model_a.jpg")
+        Image.new("RGB", (320, 240), (90, 120, 160)).save(img)
+        Sources(p).ingest(img, "model_photos")
+        ok, why = gallery.available(p)
+        self.assertTrue(ok, why)
+        res = gallery.run(p, lambda *a: None)
+        g = json.loads(p.path("gallery", "gallery.json").read_text())
+        self.assertEqual(g["groups"][0]["items"][0]["source"], "model_photos/model_a.jpg")
+        self.assertTrue(p.path("gallery", "index.html").is_file())
+        self.assertEqual(res["groups"], {"Photos": 1})
+        a, b = Path(TMP, "d1.jpg"), Path(TMP, "d2.jpg")
+        Image.new("RGB", (64, 64), (10, 10, 10)).save(a)
+        im = Image.new("RGB", (64, 64), (10, 10, 10))
+        im.paste((250, 250, 250), (32, 0, 64, 64))
+        im.save(b)
+        self.assertEqual(fr.dhash(a), fr.dhash(a))
+        self.assertGreater(bin(fr.dhash(a) ^ fr.dhash(b)).count("1"), fr.DUP_BITS)
 
     def test_no_invented_interiors(self):
         p = Project.create("Interior Guard", sample=True)

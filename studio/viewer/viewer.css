@@ -1,5 +1,5 @@
 :root {
-  --confirmed: #2e9e5b; --measured: #2f6fd1; --estimated: #e3a21a; --placeholder: #c9473d; --symbolic: #8a8f98;
+  --confirmed: #2e9e5b; --measured: #2f6fd1; --estimated: #e3a21a; --conceptual: #8e5cc4; --placeholder: #c9473d; --symbolic: #8a8f98;
   --bg: #e9ecef; --ink: #1d232b; --panel: rgba(255, 255, 255, .92);
   font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
 }

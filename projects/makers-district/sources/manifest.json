@@ -1,0 +1,144 @@
+{
+  "files": [
+    {
+      "path": "sources/model_photos/model_photo_1999.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 196679,
+      "sha256": "add801b43c8687cda5aeeadede5f7e090f7dabf606fb61dc142241d76075dc39",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_1999.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2000.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 195765,
+      "sha256": "e75072b9efab1f81382dc73977b2917132ece649bf626c681679369ed1d29df2",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2000.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2001.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 192226,
+      "sha256": "4bc5e913abb3b96ba9a6d329a20128989586d3922ea8bc402e30f054a4295de6",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2001.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2002.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 197670,
+      "sha256": "89b0731e582a04e74ff94fa05b2ec9743b23c544e86d3545c8bb78169ac73fe1",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2002.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2003.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 177312,
+      "sha256": "29fba71e697e22027c82ecfcc3a0af6d14d15f1ec18ed2c37ab488d08b501682",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2003.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2004.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 198250,
+      "sha256": "47de7859e5e79ad09c3391343d37bd10bf095166e8c673e48016345fb5d125db",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2004.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2005.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 148790,
+      "sha256": "6c586b9ff542d21afe25bfcb4314f1044355ebe7be110388c5dac8306e999f2a",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2005.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2006.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 182187,
+      "sha256": "699939e35292f73381eef13e2e5a0d639245aca3d84f7f6896026d1ef2512e56",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2006.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2007.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 186807,
+      "sha256": "7c2754f6e078c08de4aff341fd85be1669c2308d9a95f30f3b87929aadeb7250",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2007.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2008.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 169526,
+      "sha256": "74346769dae3fbf6630f0919a30374d9bd099139cf749a663a43b35b43a61bd9",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2008.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2009.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 156978,
+      "sha256": "b067d12a8afff54bee71e80dbb1d4d07be41ec9651dbdee7d89b9d4a068664f4",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2009.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_photos/model_photo_2010.jpg",
+      "category": "model_photos",
+      "kind": "image",
+      "bytes": 171157,
+      "sha256": "e22c23ac4c88b432a3f6f99552be567e382d107d714b61d8c284a0bb18b4aea6",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_photo_2010.jpg",
+      "note": "photo of the physical scale model (sales gallery), supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/model_videos/model_video_2026-12-08_11-21-44.mp4",
+      "category": "model_videos",
+      "kind": "video",
+      "bytes": 4832555,
+      "sha256": "7cec5c467a6dec53266acf8659295f23e564563fc30330cc9623b5bf2e426ef2",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "model_video_2026-12-08_11-21-44.mp4",
+      "note": "WhatsApp video of the physical scale model, 23 s, 1024x576, supplied by user 2026-12-08"
+    },
+    {
+      "path": "sources/brochures/IMKAN_Sunstone_E-Brochure_Eng.pdf",
+      "category": "brochures",
+      "kind": "pdf",
+      "bytes": 16388219,
+      "sha256": "c007f20724cc0de6c0043e04bf7c8f8ddaadb9cf144aad3c639e7c694dac378c",
+      "ingested": "2026-12-08T07:33:24+00:00",
+      "original_name": "IMKAN_Sunstone_E-Brochure_Eng.pdf",
+      "note": "IMKAN Sunstone e-brochure (English), 59 pages, Oct 2025; disclaimer: conceptual, not to scale"
+    }
+  ]
+}

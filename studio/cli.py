@@ -6,7 +6,7 @@
   python3 -m studio ingest <project> <category> <file>... [--note TEXT]
   python3 -m studio verify <project>                 # re-hash originals
   python3 -m studio check <project>                  # validate site.json + buildings (provenance)
-  python3 -m studio run <project> <stage|all>        # stages: frames reconstruct build export preview cinematic unreal
+  python3 -m studio run <project> <stage|all>        # stages: frames gallery reconstruct build export preview cinematic unreal
   python3 -m studio status <project>
   python3 -m studio serve [--port 8765]              # dashboard + viewer at http://127.0.0.1:8765/
 """

@@ -26,7 +26,7 @@ SOURCE_CATEGORIES = {
     "references": "Other reference material (site photos, material samples, specs)",
 }
 # Created explicitly: empty folders are not tracked by git, and the template's .gitignore hides some of them.
-WORKSPACE_DIRS = ["buildings", "work", "models", "export", "renders", "videos", "scenes", "interiors", "docs", "logs"]
+WORKSPACE_DIRS = ["buildings", "gallery", "work", "models", "export", "renders", "videos", "scenes", "interiors", "docs", "logs"]
 OUTPUT_TYPES = {
     "interactive": "Three.js interactive site viewer (orbit + first-person walk)",
     "cinematic": "Cinematic fly-through video",

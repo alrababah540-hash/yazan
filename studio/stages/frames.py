@@ -1,8 +1,9 @@
 """Extract sharp key frames from physical-model videos (input for reconstruction / reference matching).
 
-For each video in sources/model_videos: sample `fps` frames per second with ffmpeg, score each frame's
-sharpness (variance of the Laplacian), drop blurred frames (score < 35 % of the video's median), and
-write work/frames/<video-stem>/f_00001.jpg + frames.json. The original video is only read.
+For each video in sources/model_videos: sample FPS frames per second with ffmpeg, score each frame's
+sharpness (variance of the Laplacian), drop blurred frames (score < 35 % of the video's median), drop
+near-duplicates of the previous kept frame (64-bit difference hash within DUP_BITS bits: the camera
+did not move), and write work/frames/<video-stem>/f_00001.jpg + frames.json. The original is only read.
 """
 import json
 import shutil
@@ -14,6 +15,7 @@ from ..core.sources import Sources
 TITLE = "Extract key frames from model videos"
 REQUIRES = []
 FPS = 2
+DUP_BITS = 4
 
 
 def available(p):
@@ -30,6 +32,14 @@ def _sharpness(path):
     return float(cv2.Laplacian(g, cv2.CV_64F).var())
 
 
+def dhash(path):
+    """64-bit difference hash: robust to small exposure changes, changes when the view moves."""
+    import cv2
+    g = cv2.resize(cv2.imread(str(path), cv2.IMREAD_GRAYSCALE), (9, 8), interpolation=cv2.INTER_AREA)
+    bits = (g[:, 1:] > g[:, :-1]).flatten()
+    return int("".join("1" if b else "0" for b in bits), 2)
+
+
 def run(p, progress):
     vids = Sources(p).files("model_videos")
     out = {}
@@ -44,13 +54,22 @@ def run(p, progress):
         frames = sorted(dst.glob("f_*.jpg"))
         scores = {f.name: _sharpness(f) for f in frames}
         med = sorted(scores.values())[len(scores) // 2] if scores else 0
-        kept, dropped = [], []
+        kept, dropped, dups, last = [], [], [], None
         for f in frames:
-            (kept if scores[f.name] >= 0.35 * med else dropped).append(f.name)
-        for name in dropped:
+            if scores[f.name] < 0.35 * med:
+                dropped.append(f.name)
+                continue
+            h = dhash(f)
+            if last is not None and bin(h ^ last).count("1") <= DUP_BITS:
+                dups.append(f.name)
+                continue
+            kept.append(f.name)
+            last = h
+        for name in dropped + dups:
             (dst / name).unlink()
         (dst / "frames.json").write_text(json.dumps({"video": v["path"], "sha256": v["sha256"], "fps": FPS,
-                                                     "kept": kept, "dropped_blurred": dropped,
+                                                     "kept": kept, "dropped_blurred": dropped, "dropped_duplicate": dups,
+                                                     "time_s": {n: round((int(n[2:7]) - 0.5) / FPS, 2) for n in kept},
                                                      "sharpness": {k2: round(s, 1) for k2, s in scores.items()}}, indent=1))
-        out[v["path"]] = {"frames": len(kept), "dropped_blurred": len(dropped), "dir": str(dst.relative_to(p.root))}
+        out[v["path"]] = {"frames": len(kept), "dropped_blurred": len(dropped), "dropped_duplicate": len(dups), "dir": str(dst.relative_to(p.root))}
     return {"videos": out}

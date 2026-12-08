@@ -13,3 +13,4 @@ export/*.bin
 renders/
 videos/
 logs/
+gallery/

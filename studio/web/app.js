@@ -140,6 +140,7 @@ async function renderResults(p) {
     add('Download GLB', v('glb'));
   }
   if (r.validation) add('GLB validation', v('validation'));
+  if (r.gallery) add('Reference gallery', v('gallery'));
   if (r.provenance_report) add('Provenance report', v('provenance_report'));
   if (!links.children.length) links.append(el('span', { className: 'muted', textContent: 'No results yet: add sources and site data, then run the pipeline.' }));
   $('#fig-preview').hidden = !r.preview; if (r.preview) $('#img-preview').src = v('preview');

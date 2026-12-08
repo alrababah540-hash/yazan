@@ -12,7 +12,7 @@ const Q = new URLSearchParams(location.search);
 const SLUG = Q.get('project');
 const CAPTURE = Q.get('capture') === '1';
 const GLB = Q.get('glb') || (SLUG ? `/projects/${SLUG}/export/site.glb` : null);
-const STATUS_COLORS = { confirmed: 0x2e9e5b, measured: 0x2f6fd1, estimated: 0xe3a21a, placeholder: 0xc9473d, symbolic: 0x8a8f98, none: 0xffffff };
+const STATUS_COLORS = { confirmed: 0x2e9e5b, measured: 0x2f6fd1, estimated: 0xe3a21a, conceptual: 0x8e5cc4, placeholder: 0xc9473d, symbolic: 0x8a8f98, none: 0xffffff };
 const $ = (id) => document.getElementById(id);
 if (CAPTURE) document.body.classList.add('capture');
 

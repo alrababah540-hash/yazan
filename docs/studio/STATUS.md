@@ -1,6 +1,6 @@
 # Real Estate 3D Studio: what works vs what is still a prototype
 
-Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Linux container with no GPU, and the result was checked. Re-run everything with `STUDIO_E2E=1 python3 -m unittest studio.tests.test_studio` (12 tests, about 50 s).
+Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Linux container with no GPU, and the result was checked. Re-run everything with `STUDIO_E2E=1 python3 -m unittest studio.tests.test_studio` (13 tests).
 
 ## Working (tested)
 
@@ -11,7 +11,9 @@ Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Lin
 | Source ingest | 0444 copies plus sha256 manifest. A same-name upload is refused (409); identical content is reported as `duplicate`. Unsafe names and unknown categories are rejected. |
 | `verify` | detects a modified original (tested by tampering as root) |
 | Facts + schemas | confirmed/measured without a source, unknown source id, bad status and `interior` keys are all rejected |
-| `frames` stage | 16/16 sharp frames from an 8 s test video (2 fps) |
+| `frames` stage | 16/16 sharp frames from an 8 s test video (2 fps). Blur and near-duplicate (dHash) filtering; real footage (Makers District, 23 s WhatsApp video): 46 kept, 0 dropped |
+| `gallery` stage | Makers District: 12 photos + 46 frames + 59 brochure pages, contact sheets, `index.html`; captions are citable source ids (unit test) |
+| `conceptual` status | validated without a source, ranks between placeholder and estimated, purple in the viewer (unit test) |
 | `build` stage (sample fixture) | 38 objects, 10,128 tris (trees excluded), raw GLB 904 KB; blender-asset-qa **pass** (0 errors; 49 warnings, all expected: tiled UV0 overlap, hidden faces, pool floor below grade, tree scale) |
 | `export` stage | 904 KB → 146 KB (meshopt + quantisation + GPU instancing); Khronos validator 0 errors / 0 warnings; all 23 provenance nodes kept |
 | `preview` stage | 2 stills; 25 meshes / 25 draw calls / 10.6 k tris; no console errors; scripted walk moved 4.2 m at 1.6 m eye height |
@@ -24,7 +26,7 @@ Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Lin
 
 | part | limitation | next step |
 |---|---|---|
-| `reconstruct` (SfM) | Tested only on **synthetic** frames of the sample render: 12 of 16 images registered, 234 points, 0.73 px reprojection error. The output is in an arbitrary frame and scale and is **not** turned into facts. | Run it on real scale-model footage. Set the scale from a known model dimension × `model_scale`, align to masterplan control points (similarity transform), and read positions/heights as `measured` facts with `tolerance_m`. |
+| `reconstruct` (SfM) | **Real footage** (Makers District model, video + photos): 51 of 58 images registered, 14,510 points, 0.50 px; base plane found and top-down plan views rendered. Output is still in an arbitrary frame and scale and is **not** turned into facts. Glass towers are sparse. | Set the scale from a known model dimension × `model_scale`, align to masterplan control points (similarity transform), and read positions/heights as `measured` facts with `tolerance_m`. |
 | Writing `site.json` / `buildings/*.json` | done by hand (or by an agent reading the sources); there is no editor UI | a masterplan tracing tool: PDF/image underlay, click polygons, assign sources |
 | Building vocabulary | rectangular or polygonal prisms: podium, tower, slabs, curtain-wall bays, balconies, parapet, plant screen; massing-only mode | villas/pitched roofs, setbacks, curved facades, shading fins, when the references show them |
 | Materials / look | flat PBR colours; fixed illustrative sun (not a solar study); real-time only | textures from photos; `stills` with Blender Cycles (CPU is slow here); sun from `geo` + date |
@@ -46,3 +48,5 @@ Status as of 2026-12-08, version 0.1.0. "Tested" means it was run here, in a Lin
 - **Root and read-only files:** root can write to 0444 files, so `studio verify` (hashes) is the protection against changed originals.
 - **Quantised heights:** meshopt quantisation moves vertex positions by up to a few mm (the viewer measured ground at −4 mm). This is fine for viewing but matters for measurement, so measure in `models/site.blend` or `site.raw.glb`, not in `export/site.glb`.
 - **Plugins after a container restart:** `.claude/plugins` must be reinstalled in a fresh container by `tools/setup_all.sh`. The cloud environment's setup script does this.
+
+See `ROADMAP.md` for the audit against the master prompt and the phase plan.

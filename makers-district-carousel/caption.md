@@ -8,6 +8,7 @@ Makers District on Al Reem Island is a project by IMKAN, which calls it "the UAE
 📐 18-hectare waterfront masterplan
 🏙️ Pixel by MVRDV · Sunstone · The Artery · Marsa View
 🏖️ Makers Beach: 300m, Reem Island's first accessible beach
+🚲 Waterfront promenade with walking paths, a cycling track and seaside retail
 🎾 4 padel courts
 
 "A place where different is expected."

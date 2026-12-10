@@ -48,12 +48,12 @@ p b{color:#fff;font-weight:700}
 <script>
 // shared header/footer injected per slide
 document.addEventListener('DOMContentLoaded',()=>{
- const N=8;
+ const N=9;
  document.querySelectorAll('.s').forEach((s,i)=>{
   if(!s.dataset.nohd){
    const hd=document.createElement('div');hd.className='hd';
    hd.innerHTML=`<div class="me"><div class="mono-g">YA</div><div><b>Yazan Aljalamneh</b><span>Abu Dhabi property guides</span></div></div><div class="ct">${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}</div>`;
-   s.insertBefore(hd,s.querySelector('.hd-slot'));
+   s.querySelector('.hd-slot').appendChild(hd);
   }
   const ft=s.querySelector('.ft');
   if(ft){const bar=document.createElement('div');bar.className='bar';bar.innerHTML=Array.from({length:N},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');ft.prepend(bar);}
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 <!-- 3 WHERE -->
 <section class="s" id="s3">
-  <div class="bg" style="background-image:url(photos/promenade.jpg)"></div><div class="shade"></div>
+  <div class="bg" style="background-image:url(photos/saadiyat-view.jpg);background-position:55% center"></div><div class="shade"></div>
   <div class="hd-slot"></div>
   <div style="margin-top:auto">
     <div class="kick">02 · Location</div>
@@ -160,12 +160,31 @@ document.addEventListener('DOMContentLoaded',()=>{
   <span class="credit">Photo · IMKAN</span>
 </section>
 
+<!-- 7 PROMENADE -->
+<section class="s" id="s7" style="padding:0">
+  <div style="position:relative;height:800px;background:url(photos/promenade.jpg) 22% center/cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,42,.6) 0%,rgba(11,26,42,0) 22%,rgba(11,26,42,0) 70%,rgba(11,26,42,1) 100%)"></div>
+    <div class="hd-slot" style="position:absolute;left:72px;right:72px;top:64px;z-index:2"></div>
+  </div>
+  <div style="position:absolute;right:72px;top:560px;width:400px;height:280px;border-radius:24px;background:url(photos/promenade-aerial.jpg) 75% center/cover;border:8px solid var(--navy);box-shadow:0 30px 60px rgba(0,0,0,.5);z-index:3"></div>
+  <div style="padding:0 72px 56px;margin-top:-30px;flex:1;display:flex;flex-direction:column">
+    <div class="kick">06 · The Promenade</div>
+    <h2 style="margin-top:24px;max-width:560px">Walk the <span class="it">waterfront</span></h2>
+    <p style="margin-top:22px;font-size:32px">Shaded seafront paths with a <b>dedicated cycling track</b>, seaside retail and open views across to Saadiyat.</p>
+    <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">
+      <span class="glass chip">🚲 Cycling track</span><span class="glass chip">🚶 Walking paths</span><span class="glass chip">☕ Seaside retail</span>
+    </div>
+    <div class="ft" style="margin-top:auto"><span class="sw">Swipe →</span></div>
+  </div>
+  <span class="credit">Renders · IMKAN</span>
+</section>
+
 <!-- 7 NUMBERS -->
-<section class="s" id="s7">
+<section class="s" id="s8">
   <div class="bg" style="background-image:url(photos/artery-water.jpg)"></div>
   <div class="shade" style="background:linear-gradient(180deg,rgba(11,26,42,.75),rgba(11,26,42,.92))"></div>
   <div class="hd-slot"></div>
-  <div class="kick" style="margin-top:60px">06 · By the numbers</div>
+  <div class="kick" style="margin-top:60px">07 · By the numbers</div>
   <h2 style="margin-top:22px">The <span class="it">facts</span></h2>
   <div class="stats">
     <div class="glass"><div class="num">18<small style="font-size:44px;letter-spacing:0"> ha</small></div><span>Waterfront masterplan on Reem Island</span></div>
@@ -179,7 +198,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 </section>
 
 <!-- 8 CLOSE -->
-<section class="s" id="s8">
+<section class="s" id="s9">
   <div class="bg" style="background-image:url(photos/beach-render.jpg);background-position:35% center"></div><div class="shade"></div>
   <div class="hd-slot"></div>
   <div style="margin-top:auto">

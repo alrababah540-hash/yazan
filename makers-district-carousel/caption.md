@@ -1,58 +1,18 @@
 # Instagram caption: Makers District carousel
 
-## English
+Beach, waterfront promenade and views of the Louvre, all on Reem Island 🌊
 
-The only place on Reem Island where you can live by the beach, walk the waterfront and look across at the Louvre 🌊
+Makers District by IMKAN: the UAE's first neighbourhood built for creativity.
 
-Meet Makers District: the UAE's first neighbourhood built to cultivate creativity, by IMKAN on Al Reem Island, Abu Dhabi.
+📍 Facing Saadiyat Cultural District & Marsa Al Saadiyat
+🏖️ 300m Makers Beach, open now
+🚲 Seafront promenade and cycling track
 
-📍 North-east Reem Island, facing Saadiyat Cultural District & Marsa Al Saadiyat
-📐 18-hectare waterfront masterplan
-🏙️ Pixel by MVRDV · Sunstone · The Artery · Marsa View
-🏖️ Makers Beach: 300m, Reem Island's first accessible beach (open now)
-🚲 Waterfront promenade with walking paths, a cycling track and seaside retail
-🎾 4 padel courts
-🚗 About 20 min to downtown and the Louvre, 30 min to the airport*
-
-"A place where different is expected." ✨
-
-Would you live here? Tell me in the comments 👇
-Save 🔖 for later and share with someone looking for a home in Abu Dhabi.
-
-Follow me for more Abu Dhabi area guides. DMs are open for any questions about Makers District.
+Would you live here? 👇 Save & follow for more Abu Dhabi guides.
 — Yazan Aljalamneh
 
-📸 Images: @imkanproperties
-*Drive times as stated by IMKAN
-
-#MakersDistrict #ReemIsland #AlReemIsland #AbuDhabi #IMKAN #AbuDhabiRealEstate #AbuDhabiLife #SaadiyatIsland #MarsaAlSaadiyat #MakersBeach #MVRDV #WaterfrontLiving #UAERealEstate #MyAbuDhabi
-
-## Arabic (العربية)
-
-المكان الوحيد في جزيرة الريم حيث تعيش بجانب الشاطئ، وتمشي على الواجهة البحرية، وتطل على متحف اللوفر 🌊
-
-تعرّف على حي الصُنّاع (Makers District): أول حي في الإمارات صُمّم لتنمية الإبداع، من تطوير إمكان في جزيرة الريم، أبوظبي.
-
-📍 شمال شرق جزيرة الريم، مقابل المنطقة الثقافية في السعديات ومرسى السعديات
-📐 مخطط رئيسي على الواجهة البحرية بمساحة 18 هكتار
-🏙️ بيكسل (تصميم MVRDV) · صن ستون · ذا آرتري · مرسى فيو
-🏖️ شاطئ ميكرز: 300 متر، أول شاطئ مفتوح للجميع في جزيرة الريم (مفتوح الآن)
-🚲 ممشى بحري مع مسارات للمشي والدراجات ومحلات على البحر
-🎾 4 ملاعب بادل
-🚗 حوالي 20 دقيقة إلى وسط المدينة واللوفر، و30 دقيقة إلى المطار*
-
-"مكان يُتوقع فيه أن تكون مختلفاً" ✨
-
-هل تسكن هنا؟ اكتب رأيك في التعليقات 👇
-احفظ المنشور 🔖 وشاركه مع شخص يبحث عن بيت في أبوظبي.
-
-تابعني لمزيد من أدلة مناطق أبوظبي، والرسائل مفتوحة لأي سؤال عن Makers District.
-— يزن الجلامنة
-
-📸 الصور: @imkanproperties
-*أوقات القيادة حسب إمكان
-
-#ميكرز_ديستركت #جزيرة_الريم #أبوظبي #عقارات_أبوظبي #إمكان #السعديات #مرسى_السعديات #MakersDistrict #ReemIsland
+📸 @imkanproperties
+#MakersDistrict #ReemIsland #AbuDhabi #AbuDhabiRealEstate #Saadiyat
 
 ---
 

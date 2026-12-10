@@ -1,5 +1,7 @@
 import sys, subprocess, math, functools
 import numpy as np, cv2
+sys.path.insert(0, '/tmp/claude-0/s/488528419612')
+import tower
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 25
@@ -26,7 +28,7 @@ SEGS = [
     ('pool', 0.0, 3.5, 0.0, 3.6, None),
     ('yacht', 3.5, 6.5, 0.3, 3.8, 'zoom'),
     ('aerial', 6.5, 10.0, 0.4, 4.2, 'zoom'),
-    ('skyline', 10.0, 13.0, 1.0, 4.2, 'whip'),
+    ('tower', 10.0, 13.0, 0.0, 0.0, 'whip'),
     ('living', 13.0, 17.0, 0.4, 5.1, 'zoom'),
     ('bedroom', 17.0, 21.0, 0.3, 5.1, 'whip'),
     ('balcony', 21.0, 24.5, 0.2, 4.2, 'zoom'),
@@ -309,14 +311,14 @@ def overlay(fr, t, si):
         text_anim(fr, t, 7.6, 'in one of Abu Dhabi’s', 'PlayfairDisplay.ttf', 44, W / 2, 600, 400, CREAM, 0.0, 'rise', 0.7)
         text_anim(fr, t, 7.8, 'most vibrant destinations', 'PlayfairDisplay.ttf', 44, W / 2, 662, 400, CREAM, 0.0, 'rise', 0.7)
     elif si == 3:  # 242 RESIDENCES
-        scrim(fr, 950, H, 0.62, top=False)
-        radial_scrim(fr, W // 2, 1330, 620, 300, 0.35)
+        scrim(fr, 1330, H, 0.45, top=False)
+        radial_scrim(fr, W // 2, 1530, 620, 260, 0.45)
         n = int(round(242 * eo3(prog(t, 10.1, 1.5))))
-        text_anim(fr, t, 10.1, f'{n}', 'PlayfairDisplay.ttf', 240, W / 2, 1170, 500, CREAM, 0.0, 'blur', 0.5, glow=0.2)
-        text_anim(fr, t, 10.4, 'EXCLUSIVE RESIDENCES', 'Montserrat.ttf', 36, W / 2, 1330, 600, GOLD, 0.45, 'letters', 0.5, 0.02)
-        hline(fr, t, 10.9, W / 2, 1390, 380, 0.7, color=CREAM, th=1, alpha=0.6)
-        text_anim(fr, t, 11.1, '1  ·  2  ·  3  ·  4   BEDROOMS', 'Montserrat.ttf', 32, W / 2, 1445, 500, CREAM, 0.25, 'rise', 0.6)
-        text_anim(fr, t, 11.4, 'Kitchen appliances included', 'PlayfairDisplay-Italic.ttf', 44, W / 2, 1515, 400, CREAM, 0.0, 'rise', 0.6)
+        text_anim(fr, t, 10.1, f'{n}', 'PlayfairDisplay.ttf', 170, W / 2, 1425, 500, CREAM, 0.0, 'blur', 0.5, glow=0.25)
+        text_anim(fr, t, 10.4, 'EXCLUSIVE RESIDENCES', 'Montserrat.ttf', 32, W / 2, 1540, 600, GOLD, 0.45, 'letters', 0.5, 0.02)
+        hline(fr, t, 10.9, W / 2, 1582, 360, 0.7, color=CREAM, th=1, alpha=0.6)
+        text_anim(fr, t, 11.1, '1  ·  2  ·  3  ·  4   BEDROOMS', 'Montserrat.ttf', 28, W / 2, 1622, 500, CREAM, 0.25, 'rise', 0.6)
+        text_anim(fr, t, 11.4, 'Kitchen appliances included', 'PlayfairDisplay-Italic.ttf', 38, W / 2, 1678, 400, CREAM, 0.0, 'rise', 0.6)
     elif si in (4, 5):  # PRICE CARDS — compact, low in frame, room & view stay clean
         cards = [('1 BEDROOM', 1.75, '71', None), ('2 BEDROOM + MAID', 2.73, '133', None)] if si == 4 else \
                 [('3 BEDROOM + MAID', 4.49, '188', None), ('4 BEDROOM + MAID', 5.66, '244', 'ONLY 3 UNITS')]
@@ -426,10 +428,19 @@ def render_frame(i):
     t = i / FPS
     si = max(k for k, s in enumerate(SEGS) if s[1] <= t + 1e-6)
     S = SEGS[si]; tl = t - S[1]; D = S[2] - S[1]
-    arr, sfps = frames(S[0])
-    st = src_time(S, tl)
-    fi = min(len(arr) - 1, int(round(st * sfps)))
-    f = arr[fi].astype(np.float32) / 255.0
+    if S[0] == 'tower':
+        f = tower.plate(t * 1.3)
+        # light sweep gliding across the glass facade
+        pos = -600 + 2600 * eio(clamp((tl - 0.3) / 2.2))
+        band = np.exp(-(((xx * 0.55 + yy * 0.45) - pos) / 70) ** 2)
+        band[tower.TOP_H:] = 0
+        lum = f.mean(-1)
+        f = f + (band * lum * 0.35)[..., None]
+    else:
+        arr, sfps = frames(S[0])
+        st = src_time(S, tl)
+        fi = min(len(arr) - 1, int(round(st * sfps)))
+        f = arr[fi].astype(np.float32) / 255.0
     interior = S[0] in ('living', 'bedroom')
     f = grade(f, interior)
     # camera: slow push + transitions

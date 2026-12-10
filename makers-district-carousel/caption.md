@@ -13,7 +13,9 @@ Makers District on Al Reem Island is a project by IMKAN, which calls it "the UAE
 "A place where different is expected."
 
 Would you live here? Tell us below 👇
-Save this for your next Abu Dhabi weekend.
+Save this for your next Abu Dhabi weekend, and follow me for more Abu Dhabi area guides.
+
+— Yazan Aljalamneh
 
 #MakersDistrict #ReemIsland #AbuDhabi #AlReemIsland #IMKAN #AbuDhabiLife #UAE #MVRDV #MakersBeach #AbuDhabiRealEstate #CreativeCommunity #MyAbuDhabi
 

@@ -3,147 +3,133 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#222;font-family:"Inter Display","Inter",sans-serif}
-.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:90px 84px;display:flex;flex-direction:column;color:#141414}
-.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;font-size:26px;font-weight:500}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:80px 76px;display:flex;flex-direction:column;color:#fff;background:#141414}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 100%)}
+.s>*:not(.bg):not(.shade){position:relative;z-index:2}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;font-size:24px;font-weight:500}
 .top{display:flex;justify-content:space-between;align-items:center}
-.n{font-family:"JetBrains Mono";font-size:26px}
-h1{font-weight:900;font-size:150px;line-height:.88;letter-spacing:-.04em}
-h2{font-weight:900;font-size:104px;line-height:.92;letter-spacing:-.035em}
-p{font-size:40px;line-height:1.32;font-weight:400}
-.big{font-weight:900;font-size:300px;line-height:.8;letter-spacing:-.06em}
-.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
-.swipe{font-family:"JetBrains Mono";font-size:26px;border:3px solid currentColor;border-radius:60px;padding:14px 28px}
-.src{font-family:"JetBrains Mono";font-size:20px;opacity:.7;max-width:760px;line-height:1.4}
-/* shapes */
-.px{position:absolute;background:currentColor}
-.c1{background:#F2EDE4}.c2{background:#FF5A36;color:#141414}.c3{background:#141414;color:#F2EDE4}
-.c4{background:#1F4BFF;color:#F2EDE4}.c5{background:#F7C548}.c6{background:#2BB673}
-.tag{display:inline-block;background:#141414;color:#F2EDE4;padding:10px 20px;font-family:"JetBrains Mono";font-size:24px;text-transform:uppercase;margin:0 10px 12px 0}
-.c3 .tag,.c4 .tag{background:#F2EDE4;color:#141414}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
-.card{border:3px solid currentColor;padding:30px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
-.card b{font-size:46px;font-weight:800;letter-spacing:-.02em}
-.card span{font-family:"JetBrains Mono";font-size:22px;opacity:.8}
-.stat{border-top:3px solid currentColor;padding:26px 0;display:flex;justify-content:space-between;align-items:baseline}
-.stat b{font-size:88px;font-weight:900;letter-spacing:-.04em}
-.stat span{font-size:32px;max-width:520px;text-align:right}
+h1{font-weight:900;font-size:156px;line-height:.86;letter-spacing:-.045em}
+h2{font-weight:900;font-size:96px;line-height:.92;letter-spacing:-.035em}
+p{font-size:38px;line-height:1.3;font-weight:400}
+.acc{color:#FF6A3D}
+.pill{display:inline-block;background:#FF6A3D;color:#141414;font-family:"JetBrains Mono";font-size:22px;font-weight:600;text-transform:uppercase;padding:10px 18px;letter-spacing:.04em}
+.credit{position:absolute!important;right:76px;bottom:34px;font-family:"JetBrains Mono";font-size:17px;opacity:.75;z-index:3}
+.swipe{font-family:"JetBrains Mono";font-size:24px;border:2px solid #fff;border-radius:60px;padding:12px 26px}
+.foot{margin-top:40px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;flex:1}
+.card{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8))}
+.card div{position:absolute;left:22px;bottom:18px;z-index:2}
+.card b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em}
+.card span{font-family:"JetBrains Mono";font-size:18px;text-transform:uppercase;opacity:.85}
+.stat{border-top:2px solid rgba(255,255,255,.6);padding:22px 0;display:flex;justify-content:space-between;align-items:baseline}
+.stat b{font-size:80px;font-weight:900;letter-spacing:-.04em}
+.stat span{font-size:30px;text-align:right;max-width:480px}
 </style></head><body>
 
 <!-- 1 COVER -->
-<section class="s c2" id="s1">
-  <div class="top"><span class="mono">Reem Island · Abu Dhabi</span><span class="n">01/08</span></div>
-  <div style="position:absolute;right:84px;top:250px;width:330px;height:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
-    <div style="background:#141414"></div><div></div><div style="background:#F2EDE4"></div>
-    <div></div><div style="background:#1F4BFF"></div><div style="background:#141414"></div>
-    <div style="background:#F7C548"></div><div style="background:#141414"></div><div></div>
-  </div>
+<section class="s" id="s1">
+  <div class="bg" style="background-image:url(photos/cover.jpg);background-position:62% center"></div><div class="shade"></div>
+  <div class="top"><span class="mono">Reem Island · Abu Dhabi</span><span class="mono">01/08</span></div>
   <div style="margin-top:auto">
-    <div class="mono" style="margin-bottom:30px">The guide · everything official</div>
-    <h1>Makers<br>District</h1>
-    <p style="margin-top:40px;max-width:820px;font-weight:500">The UAE's first neighbourhood built to cultivate creativity.</p>
+    <span class="pill">The complete guide</span>
+    <h1 style="margin-top:30px">Makers<br>District</h1>
+    <p style="margin-top:30px;max-width:820px;font-weight:500">The UAE's first neighbourhood built to cultivate creativity.</p>
   </div>
-  <div class="foot" style="margin-top:60px"><span class="mono">Save this ↓</span><span class="swipe">Swipe →</span></div>
+  <div class="foot"><span class="mono">Save this ↓</span><span class="swipe">Swipe →</span></div>
+  <span class="credit">Render: IMKAN (Marsa View)</span>
 </section>
 
 <!-- 2 WHAT -->
-<section class="s c1" id="s2">
-  <div class="top"><span class="mono">What is it?</span><span class="n">02/08</span></div>
-  <div style="margin-top:110px">
-    <div class="big" style="color:#FF5A36">18<span style="font-size:120px;letter-spacing:-.03em"> ha</span></div>
-    <h2 style="margin-top:40px">Waterfront masterplan on Reem Island</h2>
-    <p style="margin-top:40px">Developed by <b>IMKAN</b>. A mixed-use community with residential, hospitality, commercial and retail space.</p>
+<section class="s" id="s2">
+  <div class="bg" style="background-image:url(photos/masterplan.jpg);background-position:40% center"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 40%,rgba(0,0,0,.88) 100%)"></div>
+  <div class="top"><span class="mono">What is it?</span><span class="mono">02/08</span></div>
+  <div style="margin-top:auto">
+    <div style="font-weight:900;font-size:240px;line-height:.8;letter-spacing:-.06em" class="acc">18<span style="font-size:100px"> ha</span></div>
+    <h2 style="margin-top:28px">Waterfront masterplan</h2>
+    <p style="margin-top:26px">By <b>IMKAN</b>. A mixed-use community of homes, hospitality, offices and retail.</p>
   </div>
-  <div class="foot">
-    <div><span class="tag">Live</span><span class="tag">Work</span><span class="tag">Stay</span><span class="tag">Shop</span></div>
-  </div>
+  <span class="credit">Render: IMKAN</span>
 </section>
 
 <!-- 3 WHERE -->
-<section class="s c4" id="s3">
-  <div class="top"><span class="mono">Where?</span><span class="n">03/08</span></div>
-  <svg viewBox="0 0 900 520" style="margin-top:70px;width:912px">
-    <rect x="0" y="0" width="900" height="520" fill="none"/>
-    <path d="M60 470 C120 300 260 210 430 230 C560 245 640 330 640 470 Z" fill="#F2EDE4" opacity=".18"/>
-    <text x="250" y="420" fill="#F2EDE4" font-family="JetBrains Mono" font-size="22" opacity=".8">AL REEM ISLAND</text>
-    <rect x="470" y="250" width="110" height="110" fill="#FF5A36"/>
-    <text x="470" y="236" fill="#F2EDE4" font-family="Inter Display" font-weight="800" font-size="30">Makers District</text>
-    <path d="M590 200 Q 700 130 790 110" stroke="#F2EDE4" stroke-width="3" stroke-dasharray="10 10" fill="none"/>
-    <circle cx="800" cy="105" r="16" fill="#F7C548"/>
-    <text x="600" y="70" fill="#F2EDE4" font-family="JetBrains Mono" font-size="22">SAADIYAT CULTURAL</text>
-    <text x="600" y="98" fill="#F2EDE4" font-family="JetBrains Mono" font-size="22">DISTRICT</text>
-  </svg>
+<section class="s" id="s3">
+  <div class="bg" style="background-image:url(photos/promenade.jpg)"></div><div class="shade"></div>
+  <div class="top"><span class="mono">Where?</span><span class="mono">03/08</span></div>
   <div style="margin-top:auto">
-    <h2>North-east tip of Reem Island</h2>
-    <p style="margin-top:34px">Across the water from the Louvre Abu Dhabi and the Guggenheim Abu Dhabi site.</p>
+    <span class="pill">📍 North-east Reem Island</span>
+    <h2 style="margin-top:28px">Across the water from Saadiyat</h2>
+    <p style="margin-top:26px">Facing the Louvre Abu Dhabi and the Guggenheim Abu Dhabi site.</p>
   </div>
+  <span class="credit">Render: IMKAN (Marsa View promenade)</span>
 </section>
 
 <!-- 4 NEIGHBOURHOOD -->
-<section class="s c5" id="s4">
-  <div class="top"><span class="mono">The neighbourhood</span><span class="n">04/08</span></div>
-  <h2 style="margin-top:80px">What's inside</h2>
+<section class="s" id="s4">
+  <div class="top"><span class="mono">The neighbourhood</span><span class="mono">04/08</span></div>
+  <h2 style="margin-top:44px">What's inside</h2>
   <div class="grid">
-    <div class="card"><span>Residences</span><b>Pixel</b></div>
-    <div class="card"><span>Residences</span><b>Sunstone</b></div>
-    <div class="card"><span>Project</span><b>The Artery</b></div>
-    <div class="card"><span>Residences</span><b>Marsa View</b></div>
-    <div class="card" style="background:#141414;color:#F7C548"><span>Leisure</span><b>Makers Beach</b></div>
-    <div class="card"><span>Sport</span><b>Padel Courts</b></div>
+    <div class="card" style="background-image:url(photos/pixel-street.jpg)"><div><span>Residences</span><b>Pixel</b></div></div>
+    <div class="card" style="background-image:url(photos/sunstone.jpg)"><div><span>Seaside living</span><b>Sunstone</b></div></div>
+    <div class="card" style="background-image:url(photos/artery.jpg)"><div><span>Residences</span><b>The Artery</b></div></div>
+    <div class="card" style="background-image:url(photos/marsa-tower.jpg);background-position:center 30%"><div><span>Residences</span><b>Marsa View</b></div></div>
+    <div class="card" style="background-image:url(photos/beach.jpg)"><div><span>Leisure</span><b>Makers Beach</b></div></div>
+    <div class="card" style="background-image:url(photos/padel.jpg)"><div><span>Sport</span><b>Padel Courts</b></div></div>
   </div>
-  <div class="foot"><span class="src">Project list as shown on IMKAN's Makers District page</span></div>
+  <span class="credit" style="bottom:28px">Images: IMKAN</span>
 </section>
 
 <!-- 5 PIXEL -->
-<section class="s c3" id="s5">
-  <div class="top"><span class="mono">Spotlight · Pixel</span><span class="n">05/08</span></div>
-  <div style="position:relative;height:520px;margin-top:60px">
-    <div style="position:absolute;left:0;bottom:0;width:150px;height:300px;background:#FF5A36"></div>
-    <div style="position:absolute;left:170px;bottom:0;width:150px;height:460px;background:#1F4BFF"></div>
-    <div style="position:absolute;left:340px;bottom:0;width:150px;height:380px;background:#F7C548"></div>
-    <div style="position:absolute;left:510px;bottom:0;width:150px;height:520px;background:#F2EDE4"></div>
-    <div style="position:absolute;left:680px;bottom:0;width:150px;height:260px;background:#2BB673"></div>
+<section class="s" id="s5" style="padding:0">
+  <div style="height:640px;background:url(photos/pixel-aerial.jpg) center/cover"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;height:710px">
+    <div style="padding:54px 50px 50px 76px;display:flex;flex-direction:column">
+      <span class="mono acc">Spotlight · 05/08</span>
+      <h2 style="margin-top:28px;font-size:120px">Pixel</h2>
+      <p style="margin-top:24px;font-size:32px">The first phase of Makers District. Designed by <b>MVRDV</b>, with homes from studios to three-bedrooms.</p>
+    </div>
+    <div style="background:url(photos/pixel-interior.jpg) center/cover"></div>
   </div>
-  <h2 style="margin-top:60px">"Life transforms into art"</h2>
-  <p style="margin-top:30px">The first phase of Makers District. Designed by <b>MVRDV</b>, with homes from studios to three-bedrooms.</p>
+  <span class="credit">Images: IMKAN</span>
 </section>
 
 <!-- 6 BEACH -->
-<section class="s c6" id="s6">
-  <div class="top"><span class="mono">Outdoors</span><span class="n">06/08</span></div>
-  <div style="margin-top:100px">
-    <div class="big">300<span style="font-size:120px">m</span></div>
-    <h2 style="margin-top:30px">Makers Beach</h2>
-    <p style="margin-top:30px">Reem Island's first accessible beach, along 300 metres of coastline. Already open.</p>
+<section class="s" id="s6">
+  <div class="bg" style="background-image:url(photos/beach.jpg);background-position:30% center"></div><div class="shade"></div>
+  <div class="top"><span class="mono">Outdoors</span><span class="mono">06/08</span></div>
+  <div style="margin-top:auto">
+    <div style="font-weight:900;font-size:240px;line-height:.8;letter-spacing:-.06em">300<span style="font-size:100px">m</span></div>
+    <h2 style="margin-top:24px">Makers Beach</h2>
+    <p style="margin-top:24px">Reem Island's first accessible beach. Open now, plus <b>4 padel courts</b> next door.</p>
   </div>
-  <div class="foot" style="width:100%">
-    <div style="border-top:3px solid #141414;width:100%;padding-top:26px;display:flex;justify-content:space-between;align-items:baseline">
-      <b style="font-size:88px;font-weight:900;letter-spacing:-.04em">4</b>
-      <span style="font-size:36px">Makers Padel Courts</span>
-    </div>
-  </div>
+  <span class="credit">Photo: IMKAN</span>
 </section>
 
 <!-- 7 NUMBERS -->
-<section class="s c1" id="s7">
-  <div class="top"><span class="mono">By the numbers</span><span class="n">07/08</span></div>
-  <h2 style="margin-top:80px;margin-bottom:50px">The facts</h2>
-  <div class="stat"><b>18 ha</b><span>Masterplan on Reem Island</span></div>
-  <div class="stat"><b>AED 2bn</b><span>First phase value at launch</span></div>
-  <div class="stat"><b>300 m</b><span>Of beachfront</span></div>
-  <div class="stat" style="border-bottom:3px solid #141414"><b style="font-size:72px">MVRDV + BIG</b><span>Architects linked to the district</span></div>
-  <div class="foot"><span class="src">Sources: imkan.ae · Zawya / Gulf Business (Ramboll appointment, 2017) · Archello</span></div>
+<section class="s" id="s7">
+  <div class="bg" style="background-image:url(photos/artery-water.jpg)"></div>
+  <div class="shade" style="background:rgba(10,10,10,.72)"></div>
+  <div class="top"><span class="mono">By the numbers</span><span class="mono">07/08</span></div>
+  <h2 style="margin-top:70px;margin-bottom:40px">The facts</h2>
+  <div class="stat"><b class="acc">18 ha</b><span>Masterplan on Reem Island</span></div>
+  <div class="stat"><b class="acc">AED 2bn</b><span>First phase value at launch</span></div>
+  <div class="stat"><b class="acc">300 m</b><span>Of beachfront</span></div>
+  <div class="stat" style="border-bottom:2px solid rgba(255,255,255,.6)"><b class="acc" style="font-size:66px">MVRDV + BIG</b><span>Architects linked to the district</span></div>
+  <div style="margin-top:auto;font-family:'JetBrains Mono';font-size:18px;opacity:.7;line-height:1.5">Sources: imkan.ae · Zawya / Gulf Business (2017) · Archello</div>
+  <span class="credit">Render: IMKAN (The Artery)</span>
 </section>
 
 <!-- 8 CLOSE -->
-<section class="s c2" id="s8">
-  <div class="top"><span class="mono">Makers District</span><span class="n">08/08</span></div>
+<section class="s" id="s8">
+  <div class="bg" style="background-image:url(photos/beach-render.jpg);background-position:35% center"></div><div class="shade"></div>
+  <div class="top"><span class="mono">Makers District</span><span class="mono">08/08</span></div>
   <div style="margin-top:auto">
-    <h1 style="font-size:132px">A place where different is expected.</h1>
-    <p style="margin-top:50px;font-weight:500">Would you live here? Tell us in the comments.</p>
+    <h1 style="font-size:124px">A place where different is expected.</h1>
+    <p style="margin-top:36px;font-weight:500">Would you live here? Tell us in the comments 👇</p>
   </div>
-  <div class="foot" style="margin-top:70px">
-    <span class="mono">Save · Share · Follow</span>
-    <span class="src" style="text-align:right;max-width:420px">Official info: imkan.ae<br>IG: @imkanproperties</span>
-  </div>
+  <div class="foot"><span class="mono">Save · Share · Follow</span><span class="mono" style="font-size:20px;opacity:.8">More: imkan.ae · @imkanproperties</span></div>
+  <span class="credit">Render: IMKAN</span>
 </section>
 </body></html>

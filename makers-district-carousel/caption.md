@@ -28,3 +28,5 @@ Save this for your next Abu Dhabi weekend.
 - The National, The Artery: https://www.thenationalnews.com/business/property/imkan-starts-the-artery-at-makers-district-on-reem-island-1.14361
 
 Note: makersdistrict.ae could not be reached from the build environment, so facts were taken from IMKAN's site and press coverage.
+
+Images: all photos and renders come from imkan.ae (IMKAN Properties). Credit IMKAN in the post, and get their permission before any commercial or paid use.

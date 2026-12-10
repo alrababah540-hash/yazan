@@ -12,7 +12,7 @@
 
 ## 10 reasons Makers District is the best pick
 1. **The only beach on Reem you can actually use.** IMKAN calls Makers Beach "Reem Island's first accessible beach". It has 300 m of sand and it's already open. Other Reem areas have waterfront promenades but no public beach.
-2. **The best view in Abu Dhabi.** It faces Saadiyat Cultural District across the water: the Louvre, the Guggenheim and Zayed National Museum.
+2. **The best view in Abu Dhabi.** It faces Saadiyat Cultural District and Marsa Al Saadiyat across the water: the Louvre, the Guggenheim and Zayed National Museum.
 3. **It's a neighbourhood, not just towers.** It's planned as a walkable mixed-use district with scenic cycling and walking paths, seaside retail, and 100+ retail spaces planned (figures from IMKAN's Sunstone page).
 4. **The only area built around a creative identity.** IMKAN calls it "the UAE's first neighbourhood built to cultivate creativity", with art installations, double-height loft homes at The Artery, plus podcast studios, co-working lounges and a gaming zone.
 5. **World-class architects.** Pixel was designed by MVRDV, and BIG is linked to the masterplan. No other Reem area has names like that.

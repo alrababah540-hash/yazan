@@ -4,7 +4,7 @@ Abu Dhabi has a neighbourhood built for creatives 🎨
 
 Makers District on Al Reem Island is a project by IMKAN, which calls it "the UAE's first neighbourhood built to cultivate creativity."
 
-📍 North-east tip of Reem Island, across the water from Saadiyat Cultural District
+📍 North-east tip of Reem Island, facing Saadiyat Cultural District & Marsa Al Saadiyat
 📐 18-hectare waterfront masterplan
 🏙️ Pixel by MVRDV · Sunstone · The Artery · Marsa View
 🏖️ Makers Beach: 300m, Reem Island's first accessible beach

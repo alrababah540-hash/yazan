@@ -211,23 +211,27 @@ def glass(fr, x, y, w, h, alpha, r=30, dark=0.42, border=GOLD, tint=(0.02, 0.025
 
 # ------------------------------------------------------------ look
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-VIG = (1 - 0.42 * np.clip(((xx - W / 2) / (W * 0.78)) ** 2 + ((yy - H / 2) / (H * 0.70)) ** 2, 0, 1.4) ** 1.3)[..., None].astype(np.float32)
+VIG = (1 - 0.30 * np.clip(((xx - W / 2) / (W * 0.78)) ** 2 + ((yy - H / 2) / (H * 0.70)) ** 2, 0, 1.4) ** 1.3)[..., None].astype(np.float32)
 _rng = np.random.default_rng(3)
-GRAIN = [cv2.GaussianBlur(_rng.standard_normal((H // 2, W // 2)).astype(np.float32), (0, 0), 0.6) for _ in range(6)]
+GRAIN = [_rng.standard_normal((H, W)).astype(np.float16) for _ in range(4)]
 
-def grade(f):
+def grade(f, interior=False):
     l = (0.2126 * f[..., 0] + 0.7152 * f[..., 1] + 0.0722 * f[..., 2])[..., None]
-    # saturation
-    f = l + (f - l) * 1.10
-    # filmic S-curve
+    # vibrance: boost muted colours more than saturated ones (blue sky/sea pop, skin safe)
+    sat = f.max(-1, keepdims=True) - f.min(-1, keepdims=True)
+    f = l + (f - l) * (1.0 + 0.22 * (1 - np.clip(sat * 2.5, 0, 1)))
     f = np.clip(f, 0, 1)
-    f = f * 0.78 + (f * f * (3 - 2 * f)) * 0.22
-    # split tone: teal shadows / golden highlights
-    sh = (1 - l) ** 2; hi = l ** 2
-    f = f + sh * np.array([-0.018, 0.004, 0.022], np.float32) + hi * np.array([0.035, 0.014, -0.025], np.float32)
-    # lifted blacks
-    f = 0.018 + f * 0.975
+    # gentle contrast, true blacks, protected whites
+    k = 0.10 if interior else 0.16
+    f = f * (1 - k) + (f * f * (3 - 2 * f)) * k
+    if not interior:
+        sh = (1 - l) ** 3; hi = l ** 3 * (1 - l) * 4
+        f = f + sh * np.array([-0.010, 0.002, 0.014], np.float32) + hi * np.array([0.022, 0.010, -0.014], np.float32)
     return f
+
+def sharpen(f, amt=0.45, sigma=1.1):
+    b = cv2.GaussianBlur(f, (0, 0), sigma)
+    return f + (f - b) * amt
 
 def leak(fr, t, t0, dur=0.9, side=1):
     p = (t - t0) / dur
@@ -313,37 +317,45 @@ def overlay(fr, t, si):
         hline(fr, t, 10.9, W / 2, 1390, 380, 0.7, color=CREAM, th=1, alpha=0.6)
         text_anim(fr, t, 11.1, '1  ·  2  ·  3  ·  4   BEDROOMS', 'Montserrat.ttf', 32, W / 2, 1445, 500, CREAM, 0.25, 'rise', 0.6)
         text_anim(fr, t, 11.4, 'Kitchen appliances included', 'PlayfairDisplay-Italic.ttf', 44, W / 2, 1515, 400, CREAM, 0.0, 'rise', 0.6)
-    elif si in (4, 5):  # PRICE CARDS
+    elif si in (4, 5):  # PRICE CARDS — compact, low in frame, room & view stay clean
         cards = [('1 BEDROOM', 1.75, '71', None), ('2 BEDROOM + MAID', 2.73, '133', None)] if si == 4 else \
                 [('3 BEDROOM + MAID', 4.49, '188', None), ('4 BEDROOM + MAID', 5.66, '244', 'ONLY 3 UNITS')]
-        radial_scrim(fr, W // 2, 790, 520, 120, 0.55)
-        text_anim(fr, t, S[1] + 0.12, 'STARTING PRICES', 'Montserrat.ttf', 32, W / 2, 785, 600, CREAM, 0.5, 'blur', 0.6)
-        cw, ch = 900, 300
+        room = 'Panoramic city & water views' if si == 4 else 'Wake up to the sea'
+        # 1) a clean beat to admire the room: only a tiny label at the top
+        if si == 4:   # bright ceiling -> elegant charcoal type
+            text_anim(fr, t, S[1] + 0.25, 'LIVING', 'Montserrat.ttf', 26, W / 2, 250, 600, (150, 112, 62), 0.6, 'blur', 0.8, out=S[1] + 1.6)
+            text_anim(fr, t, S[1] + 0.35, room, 'PlayfairDisplay-Italic.ttf', 58, W / 2, 320, 400, (44, 36, 28), 0.0, 'blur', 0.8, out=S[1] + 1.6)
+        else:
+            text_anim(fr, t, S[1] + 0.25, 'MASTER SUITE', 'Montserrat.ttf', 26, W / 2, 250, 700, (120, 88, 46), 0.6, 'blur', 0.8, out=S[1] + 1.6)
+            text_anim(fr, t, S[1] + 0.35, room, 'PlayfairDisplay-Italic.ttf', 62, W / 2, 322, 500, (34, 28, 22), 0.0, 'blur', 0.8, out=S[1] + 1.6)
+        # 2) compact cards along the lower third
+        scrim(fr, 1000, H, 0.45 * clamp((tl - 1.2) / 0.5), top=False)
+        text_anim(fr, t, S[1] + 1.25, 'STARTING FROM', 'Montserrat.ttf', 28, W / 2, 1140, 600, CREAM, 0.5, 'blur', 0.6, out=S[2] - 0.05)
+        cw, ch = 900, 170
         for i, (name, price, size, badge) in enumerate(cards):
-            t0 = S[1] + 0.35 + i * 0.45
+            t0 = S[1] + 1.35 + i * 0.35
             p = prog(t, t0, 0.8); e = eexpo(p)
             if p <= 0: continue
             out = S[2] - 0.05
             a = clamp(p * 2.5) * clamp((out - t) / 0.25)
-            dirn = 1 if i % 2 == 0 else -1
-            x = (W - cw) / 2 + dirn * (1 - e) * 500
-            y = 860 + i * (ch + 40)
-            glass(fr, x, y, cw, ch, a)
-            cx = x + 60
+            x = (W - cw) / 2
+            y = 1200 + i * (ch + 26) + (1 - e) * 90
+            glass(fr, x, y, cw, ch, a, r=26, dark=0.50)
             tp = t - t0
-            blit(fr, sprite(name, 'Montserrat.ttf', 32, 600, GOLD, 0.22), cx, y + 62, a, anchor='l')
-            v = price * eo3(clamp(tp / 1.1))
-            blit(fr, sprite('AED', 'Montserrat.ttf', 34, 400, CREAM, 0.15), cx, y + 165, a, anchor='l')
-            blit(fr, sprite(fmt_price(v), 'PlayfairDisplay.ttf', 104, 500, CREAM, 0.0), cx + 110, y + 155, a, anchor='l')
-            blit(fr, sprite(f'from {size} sqm', 'PlayfairDisplay-Italic.ttf', 38, 400, CREAM), cx, y + 245, a * 0.9, anchor='l')
+            blit(fr, sprite(name, 'Montserrat.ttf', 28, 600, GOLD, 0.2), x + 50, y + 58, a, anchor='l')
+            blit(fr, sprite(f'from {size} sqm', 'PlayfairDisplay-Italic.ttf', 36, 400, CREAM), x + 50, y + 116, a, anchor='l')
+            v = price * eo3(clamp(tp / 1.0))
+            blit(fr, sprite(fmt_price(v), 'PlayfairDisplay.ttf', 92, 500, CREAM, 0.0), x + cw - 48, y + ch / 2 + 4, a, anchor='r')
+            pw = sprite(fmt_price(price), 'PlayfairDisplay.ttf', 92, 500, CREAM, 0.0)[1]
+            blit(fr, sprite('AED', 'Montserrat.ttf', 26, 500, CREAM, 0.15), x + cw - 48 - pw - 18, y + ch / 2 + 12, a, anchor='r')
             if badge:
                 bp_ = prog(t, t0 + 0.9, 0.5)
                 if bp_ > 0:
                     pulse = 1 + 0.04 * math.sin((t - t0) * 9)
-                    bx, by = x + cw - 260, y + 40
-                    s = 0.6 + 0.4 * eback(bp_)
-                    glass(fr, bx, by, 220, 56, a * clamp(bp_ * 2), r=28, dark=0.0, tint=(0.70, 0.56, 0.36), border=CREAM)
-                    blit(fr, sprite(badge, 'Montserrat.ttf', 22, 700, (30, 24, 16), 0.18, None, 0.0), bx + 110, by + 28, a * clamp(bp_ * 2), scale=s * pulse)
+                    bx, by = int(x + 50), int(y - 30)
+                    s_ = 0.6 + 0.4 * eback(bp_)
+                    glass(fr, bx, by, 220, 54, a * clamp(bp_ * 2), r=27, dark=0.0, tint=(0.70, 0.56, 0.36), border=CREAM)
+                    blit(fr, sprite(badge, 'Montserrat.ttf', 22, 700, (30, 24, 16), 0.18, None, 0.0), bx + 110, by + 27, a * clamp(bp_ * 2), scale=s_ * pulse)
     elif si == 6:  # AMENITIES
         scrim(fr, 0, 1050, 0.68)
         text_anim(fr, t, 21.1, 'AMENITIES', 'Montserrat.ttf', 32, 110, 300, 600, GOLD, 0.6, 'blur', 0.6, anchor='l')
@@ -418,9 +430,10 @@ def render_frame(i):
     st = src_time(S, tl)
     fi = min(len(arr) - 1, int(round(st * sfps)))
     f = arr[fi].astype(np.float32) / 255.0
-    f = grade(f)
+    interior = S[0] in ('living', 'bedroom')
+    f = grade(f, interior)
     # camera: slow push + transitions
-    scale = 1.0 + 0.05 * (tl / D)
+    scale = 1.0 + (0.035 if interior else 0.05) * eio(tl / D)
     shift_x = 0.0
     zb = 0.0; hb = 0
     TIN, TOUT = 0.28, 0.20
@@ -439,7 +452,8 @@ def render_frame(i):
             shift_x = -W * 0.35 * p ** 2; hb = max(hb, int(140 * p ** 2))
     M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, scale)
     M[0, 2] += shift_x
-    f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    f = sharpen(f, 0.55 if interior else 0.45)
     if zb > 0: f = zoom_blur(f, zb)
     if hb > 2: f = cv2.blur(f, (hb | 1, 1))
     # overlays
@@ -453,8 +467,7 @@ def render_frame(i):
     leak(f, t, 16.7, 0.8, -1)
     leak(f, t, 27.2, 1.2, -1)
     f *= VIG
-    g = cv2.resize(GRAIN[i % 6], (W, H), interpolation=cv2.INTER_LINEAR)
-    f += g[..., None] * 0.022
+    f += GRAIN[i % 4][..., None].astype(np.float32) * 0.006
     # fade in / out
     f *= clamp(t / 0.25) * clamp((DUR - t) / 0.5)
     return (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8)

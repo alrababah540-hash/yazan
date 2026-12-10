@@ -1,24 +1,58 @@
 # Instagram caption: Makers District carousel
 
-Abu Dhabi has a neighbourhood built for creatives 🎨
+## English
 
-Makers District on Al Reem Island is a project by IMKAN, which calls it "the UAE's first neighbourhood built to cultivate creativity."
+The only place on Reem Island where you can live by the beach, walk the waterfront and look across at the Louvre 🌊
 
-📍 North-east tip of Reem Island, facing Saadiyat Cultural District & Marsa Al Saadiyat
+Meet Makers District: the UAE's first neighbourhood built to cultivate creativity, by IMKAN on Al Reem Island, Abu Dhabi.
+
+📍 North-east Reem Island, facing Saadiyat Cultural District & Marsa Al Saadiyat
 📐 18-hectare waterfront masterplan
 🏙️ Pixel by MVRDV · Sunstone · The Artery · Marsa View
-🏖️ Makers Beach: 300m, Reem Island's first accessible beach
+🏖️ Makers Beach: 300m, Reem Island's first accessible beach (open now)
 🚲 Waterfront promenade with walking paths, a cycling track and seaside retail
 🎾 4 padel courts
+🚗 About 20 min to downtown and the Louvre, 30 min to the airport*
 
-"A place where different is expected."
+"A place where different is expected." ✨
 
-Would you live here? Tell us below 👇
-Save this for your next Abu Dhabi weekend, and follow me for more Abu Dhabi area guides.
+Would you live here? Tell me in the comments 👇
+Save 🔖 for later and share with someone looking for a home in Abu Dhabi.
 
+Follow me for more Abu Dhabi area guides. DMs are open for any questions about Makers District.
 — Yazan Aljalamneh
 
-#MakersDistrict #ReemIsland #AbuDhabi #AlReemIsland #IMKAN #AbuDhabiLife #UAE #MVRDV #MakersBeach #AbuDhabiRealEstate #CreativeCommunity #MyAbuDhabi
+📸 Images: @imkanproperties
+*Drive times as stated by IMKAN
+
+#MakersDistrict #ReemIsland #AlReemIsland #AbuDhabi #IMKAN #AbuDhabiRealEstate #AbuDhabiLife #SaadiyatIsland #MarsaAlSaadiyat #MakersBeach #MVRDV #WaterfrontLiving #UAERealEstate #MyAbuDhabi
+
+## Arabic (العربية)
+
+المكان الوحيد في جزيرة الريم حيث تعيش بجانب الشاطئ، وتمشي على الواجهة البحرية، وتطل على متحف اللوفر 🌊
+
+تعرّف على حي الصُنّاع (Makers District): أول حي في الإمارات صُمّم لتنمية الإبداع، من تطوير إمكان في جزيرة الريم، أبوظبي.
+
+📍 شمال شرق جزيرة الريم، مقابل المنطقة الثقافية في السعديات ومرسى السعديات
+📐 مخطط رئيسي على الواجهة البحرية بمساحة 18 هكتار
+🏙️ بيكسل (تصميم MVRDV) · صن ستون · ذا آرتري · مرسى فيو
+🏖️ شاطئ ميكرز: 300 متر، أول شاطئ مفتوح للجميع في جزيرة الريم (مفتوح الآن)
+🚲 ممشى بحري مع مسارات للمشي والدراجات ومحلات على البحر
+🎾 4 ملاعب بادل
+🚗 حوالي 20 دقيقة إلى وسط المدينة واللوفر، و30 دقيقة إلى المطار*
+
+"مكان يُتوقع فيه أن تكون مختلفاً" ✨
+
+هل تسكن هنا؟ اكتب رأيك في التعليقات 👇
+احفظ المنشور 🔖 وشاركه مع شخص يبحث عن بيت في أبوظبي.
+
+تابعني لمزيد من أدلة مناطق أبوظبي، والرسائل مفتوحة لأي سؤال عن Makers District.
+— يزن الجلامنة
+
+📸 الصور: @imkanproperties
+*أوقات القيادة حسب إمكان
+
+#ميكرز_ديستركت #جزيرة_الريم #أبوظبي #عقارات_أبوظبي #إمكان #السعديات #مرسى_السعديات #MakersDistrict #ReemIsland
 
 ---
 

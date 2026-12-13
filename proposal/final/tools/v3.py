@@ -80,7 +80,8 @@ slides.append(sec('cover', f'''<div class="bg fadein" style="background-image:ur
 <p class="k rise" style="color:#F1D9A8">Investment proposal · December 2026</p>
 <h1 class="rise d1" style="color:#fff">Four UAE projects worth owning now</h1>
 <p class="rise d2" style="color:#E4EEEF;margin-top:28px;font-size:32px">AlJurf coast · South Dubai · Jebel Ali · Dubai South</p>
-</div>''', 'dark', 'Four projects, all with developer availability today. Every number in this deck comes from developer documents or government announcements.', 'Private & confidential'))
+<p class="rise d3" style="color:#fff;margin-top:48px;font-size:28px"><b>Yazan Al Jalamneh</b> · Expora Realty · 050 500 4472</p>
+</div>''', 'dark', 'Four projects, all with developer availability today. Every number in this deck comes from developer documents or government announcements.', 'Expora Realty · Private & confidential'))
 
 # 2 overview
 cards = [('n_canal', 'Naseem AlJurf', 'IMKAN · AlJurf, Abu Dhabi', 'End 2027', 'Keys and rent first'),
@@ -188,16 +189,16 @@ def why(id, ph, kick, title, reasons, comp, bar, barnote, best, watch, src):
 slides += [
  area('area-aljurf', 'n_beach', 'Project 1 · The area', 'AlJurf: a quiet coast between two capitals',
       ['1.6 km of coastline, 360 hectares', '30 min to Zayed Intl and DWC airports', 'AlJurf Gardens phase 1 already handed over'],
-      [('2026', 'SHA Emirates wellness resort opens'), ('2028', 'Jacob & Co Beachfront Living, AED 4.7bn'), ('2028+', 'ORA’s BAYN next door, about AED 30bn')],
+      [('2026', 'SHA Emirates, the world’s largest SHA wellness resort'), ('2028', 'Jacob & Co Beachfront Living, AED 4.7bn'), ('2028+', 'ORA’s BAYN next door, about AED 30bn')],
       'AlJurf is delivered in phases, so there is no single “finished” date.', 'IMKAN; Ohana / Jacob & Co; ORA Developers'),
  hero('naseem-a', 'n_canal', 'Project 1 · IMKAN', 'Naseem AlJurf',
-      [('Completion', 'End 2027'), ('Payment plan', '60 / 40'), ('Homes', 'Apartments to villas'), ('Availability', 'Release 2 on sale')],
+      [('Completion', 'End 2027'), ('Payment plan', '60 / 40'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
       'Beachfront community inside AlJurf. Release 1 sold out. Source: IMKAN brochure and website.'),
  gallery('naseem-g', 'Naseem AlJurf · Life there', 'Beach, marina and canal living', ('n_aerial', 'Canal and beachfront master plan'),
       [('n_villa', 'Villas'), ('n_apt2', 'Low-rise apartments'), ('n_lobby', 'Lobby'), ('n_living', 'Apartment living')],
-      ['Private beach', 'Private marina', '4.3 km canal', 'Ghazal Park', 'Naseem Plaza', 'SHA Wellness nearby'], 'Facilities from the IMKAN brochure.'),
+      ['Private beach', 'Private marina', '4.3 km canal', 'Ghazal Park', 'Naseem Plaza', 'Next to SHA Emirates'], 'Facilities from the IMKAN brochure.'),
  why('naseem-b', 'n_villa2', 'Naseem AlJurf · Why invest', 'Why Naseem works as an investment',
-      [('Ready first', 'Keys in 2027, rent from 2028'), ('Rare beachfront', 'Beach, marina and canal frontage'), ('Between two capitals', 'Three airports within 45 min'), ('Proven demand', 'Release 1 sold out')],
+      [('Beach-access community', 'Private beach, marina and canal'), ('Easy to reach', 'Quick drive to Dubai and Abu Dhabi'), ('World-class wellness', 'Next to the world’s largest SHA resort'), ('Ready first', 'Keys in 2027, rent from 2028')],
       'End 2027', [('b1', 60, '60% during construction'), ('b3', 40, '40% at handover')], 'Fully paid by handover; nothing after keys.',
       'rent and hold', 'small rental market, 40% due at keys', 'IMKAN brochure and website'),
 
@@ -206,13 +207,13 @@ slides += [
       [('2032', 'Metro Gold Line, passing close to The Wilds'), ('Now', 'Meraas The Acres under construction'), ('Now', 'Meraki’s The Haven in Majan')],
       '', 'RTA / Dubai Media Office; Meraas; Meraki Developers'),
  hero('wilds-a', 'w_stream', 'Project 2 · Aldar × Dubai Holding', 'The Wilds Residences',
-      [('Completion', 'June 2030'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', 'Aldar promotion')],
+      [('Completion', 'June 2030'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', '2% off · no DLD fees')],
       'Nature-led district around a Central Park. Promotion: DLD fee waiver, 2% rebate at handover, service-charge waiver, subject to availability, non-binding until SPA.'),
  gallery('wilds-g', 'The Wilds · Life there', 'A district built around nature', ('w_pool', 'Lagoon pool'),
       [('w_path', 'Nature trails'), ('w_spa', 'Spa'), ('w_view', 'Park views'), ('w_lobby', 'Residents’ lobby')],
       ['Central Park', 'Padel and tennis', 'Cycle track', 'School', 'Organic market', 'Cinema and co-working'], 'Facilities from the Aldar brochure.'),
  why('wilds-b', 'w_tower', 'The Wilds · Why invest', 'Why The Wilds works as an investment',
-      [('Blue-chip developers', 'Aldar with Dubai Holding'), ('Rare concept', 'A whole district around nature'), ('Metro on the way', 'Gold Line close by from 2032'), ('Aldar promotion', 'DLD waiver, 2% rebate')],
+      [('Blue-chip developers', 'Aldar with Dubai Holding'), ('Rare concept', 'A whole district around nature'), ('Metro on the way', 'Gold Line close by from 2032'), ('Aldar offer', '2% discount, no DLD fees')],
       'June 2030', [('b1', 50, '50% during construction'), ('b3', 50, '50% at handover')], '10% booking, instalments to 2029, then 50% at keys.',
       'capital growth', 'half the price is due in 2030', 'Aldar brochure; Aldar promotions sheet, Nov 2026'),
 
@@ -221,13 +222,13 @@ slides += [
       [('2026', 'Jebel Ali Village: 892 homes handing over'), ('2028', 'Palm Jebel Ali, Nakheel'), ('2032', 'Metro Gold Line reaches Jebel Ali')],
       '', 'RTA; Etihad Rail; Nakheel'),
  hero('dt1-a', 'd_hero', 'Project 3 · SAMANA', 'SAMANA Downtown One',
-      [('Completion', 'Dec 2029'), ('Payment plan', '1% a month'), ('Homes', 'Studios, 1–2 BR'), ('Building', '20 floors, smart homes')],
+      [('Completion', 'Dec 2029'), ('Payment plan', 'Over 80 months'), ('Homes', 'Studios, 1–2 BR'), ('Building', '20 floors, smart homes')],
       'Downtown Jebel Ali (Jabal Ali Industrial 2), by Sheikh Zayed Road and the Red Line. Source: SAMANA brochure and factbook.', portrait=True, pos='center 30%'),
  gallery('dt1-g', 'Downtown One · Life there', 'Resort amenities in a city tower', ('d_pool', 'Pool deck'),
       [('d_lobby', 'Lobby'), ('d_living', 'Smart homes'), ('d_gym', 'Fitness studio'), ('d_golf', 'Golf simulator')],
       ['Kids’ and splash pools', 'Outdoor cinema', 'Mini golf', 'Yoga lawn', 'Metro 5–10 min'], 'Facilities from the SAMANA brochure.'),
  why('dt1-b', 'd_street', 'Downtown One · Why invest', 'Why Downtown One works as an investment',
-      [('Easy to carry', '1% a month, also after keys'), ('Connected', 'Sheikh Zayed Road and Metro'), ('Tenant demand', 'Next to JAFZA’s workforce'), ('Amenity-rich', 'Pools, cinema, golf simulator')],
+      [('80-month plan', '1% a month, also after keys'), ('Connected', 'Sheikh Zayed Road and Metro'), ('Tenant demand', 'Next to JAFZA’s workforce'), ('Amenity-rich', 'Pools, cinema, golf simulator')],
       'Dec 2029', [('b1', 20, '20%'), ('b2', 35, '35% monthly to keys'), ('b3', 45, '≈45% monthly after keys')], '10% + 5% + 5%, then 1% a month for 80 months.',
       'long-term rental', 'payments run years after keys', 'SAMANA Downtown One factbook'),
 
@@ -236,22 +237,22 @@ slides += [
       [('2028', 'Hayat, AED 2bn, first phases'), ('2032', 'DWC becomes Dubai’s main airport'), ('Now', 'Meraki’s Celeste launched')],
       '', 'Dubai Media Office; Dubai South Properties; Gulf News; Meraki'),
  hero('sh2-a', 's_day', 'Project 4 · SAMANA', 'SAMANA South Haven 2',
-      [('Completion', 'To be confirmed'), ('Payment plan', 'To be confirmed'), ('Homes', 'Studios, 1–2 BR'), ('Style', 'Resort-style living')],
-      'The brochure’s “8%+ returns” is a marketing claim and is not used. Plan and completion to be confirmed with SAMANA.'),
+      [('Completion', 'To be confirmed'), ('Payment plan', 'Over 80 months'), ('Homes', 'Studios, 1–2 BR'), ('Style', 'Resort-style living')],
+      'The brochure’s “8%+ returns” is a marketing claim and is not used. Completion date to be confirmed with SAMANA.'),
  gallery('sh2-g', 'South Haven 2 · Life there', 'Resort living at a mid-market price', ('s_night', 'Pool deck'),
       [('s_front', 'Arrival'), ('s_lobby', 'Lobby'), ('s_bed', 'Bedroom'), ('s_aerial', 'Dubai South setting')],
       ['Adult and kids’ pools', 'Rooftop gym', 'Steam and sauna', 'Outdoor cinema', 'Co-working'], 'Facilities from the SAMANA brochure.'),
  why('sh2-b', 's_front', 'South Haven 2 · Why invest', 'Why South Haven 2 works as an investment',
       [('Growth corridor', 'Next to Dubai’s future main airport'), ('Smallest ticket', 'Studios and one-bedrooms'), ('Rental appeal', 'Resort amenities for tenants'), ('Early in the cycle', 'Room to grow with the area')],
-      'TBC', [('b3', 100, 'Plan to be confirmed by SAMANA')], 'SAMANA usually offers a long monthly plan.',
+      'TBC', [('b1', 100, 'Spread over 80 months')], 'Long monthly instalments from SAMANA.',
       'rental yield', 'heavy new supply in Dubai South', 'SAMANA South Haven 2 brochure'),
 ]
 
 # comparison
 heads = [('n_canal', 'Naseem AlJurf'), ('w_tower', 'The Wilds'), ('d_street', 'Downtown One'), ('s_day', 'South Haven 2')]
-rows = [('Completion', ['End 2027', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['60/40', '50/50', '1% a month', 'TBC']),
+rows = [('Completion', ['End 2027', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['60/40', '50/50', '80 months', '80 months']),
         ('Best for', ['Rent and hold', 'Capital growth', 'Long-term rental', 'Rental yield']),
-        ('Strongest point', ['Ready first, beachfront', 'Brand and concept', 'Easy plan, Metro', 'Small ticket']),
+        ('Strongest point', ['Beach access, near SHA', 'Brand, concept, 2% off', 'Easy plan, Metro', 'Small ticket, long plan']),
         ('Watch', ['Small rental market', 'Big final payment', 'Long payment tail', 'New supply'])]
 th = '<tr><th></th>' + ''.join(f'<td class="h"><div style="height:150px;border-radius:14px;background:url({img(k)}) center/cover;margin-bottom:16px"></div>{n}</td>' for k, n in heads) + '</tr>'
 tr = ''.join(f'<tr><th>{a}</th>' + ''.join(f'<td>{x}</td>' for x in v) + '</tr>' for a, v in rows)
@@ -261,46 +262,26 @@ slides.append(sec('compare', f'<p class="k rise">Side by side</p><h2 class="rise
 # payment rhythm
 pay = [('Naseem AlJurf', 'End 2027', [('b1', 60, '60% construction'), ('b3', 40, '40% at keys')], 'Fully paid at keys'),
        ('The Wilds', 'June 2030', [('b1', 50, '50% construction'), ('b3', 50, '50% at keys')], 'One big payment in 2030'),
-       ('Downtown One', 'Dec 2029', [('b1', 20, '20%'), ('b2', 35, '35% to keys'), ('b3', 45, '≈45% after keys')], 'Small monthly amounts for years'),
-       ('South Haven 2', 'TBC', [('b3', 100, 'To be confirmed by SAMANA')], 'Expected long monthly plan')]
+       ('Downtown One', 'Dec 2029', [('b1', 20, '20%'), ('b2', 35, '35% to keys'), ('b3', 45, '≈45% after keys')], '80 months, 1% a month'),
+       ('South Haven 2', 'TBC', [('b1', 100, 'Spread over 80 months')], 'Small monthly amounts')]
 pr = ''.join(f'''<div class="rise d{i+1}" style="display:grid;grid-template-columns:330px minmax(0,1fr) 400px;gap:36px;align-items:center">
 <div><h3 style="font-size:30px">{n}</h3><p class="s">Completion {c}</p></div><div class="bar" style="height:72px">{''.join(f'<div class="{k}" style="width:{w}%">{t}</div>' for k, w, t in b)}</div><p style="font-size:26px">{x}</p></div>''' for i, (n, c, b, x) in enumerate(pay))
 slides.append(sec('cash', f'''<p class="k rise">When you pay</p><h2 class="rise d1">Four very different payment rhythms</h2>
 <div style="display:flex;flex-direction:column;gap:44px;margin-top:10px">{pr}</div>''', 'sand',
 'Cash now fits Naseem. A planned 2030 payment fits The Wilds. A steady monthly income fits Downtown One or South Haven 2.'))
 
-# fit
-fit = [('n_villa', '“I want keys and rent soon, and can pay in full within a year.”', 'Naseem AlJurf'),
-       ('w_path', '“I want growth, can wait until 2030 and fund a big final payment.”', 'The Wilds Residences'),
-       ('d_living', '“I prefer small monthly payments over several years.”', 'SAMANA Downtown One'),
-       ('s_bed', '“I want the smallest budget and steady rent.”', 'SAMANA South Haven 2')]
-ft = ''.join(f'''<div class="card rise d{i+1}" style="display:flex;overflow:hidden;height:300px">
-<div style="width:300px;flex:none;background:url({img(k)}) center/cover"></div>
-<div style="padding:32px 36px;display:flex;flex-direction:column;justify-content:space-between"><p style="font-size:28px;color:var(--ink)">{q}</p><span class="pill sea" style="align-self:flex-start">{n}</span></div></div>''' for i, (k, q, n) in enumerate(fit))
-slides.append(sec('fit', f'''<p class="k rise">Which one is right for you</p><h2 class="rise d1">If this sounds like you…</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">{ft}</div>''', 'sand', 'A guide to start the conversation, not personal financial advice.', 'A guide to start the conversation, not financial advice'))
-
-# recommendation
-alts = [('Payment in 2030 is a stretch', 'Naseem AlJurf'), ('Small budget', 'South Haven 2, once SAMANA confirms the plan'), ('Steady monthly income', 'Downtown One')]
-al = ''.join(f'<div style="display:flex;flex-direction:column;gap:8px"><p class="s" style="color:rgba(255,255,255,.75)!important">{a}</p><p style="font:700 30px/1.25 \'Plus Jakarta Sans\',Arial;color:#fff">{b}</p></div>' for a, b in alts)
-slides.append(sec('recommend', f'''<div class="bg fadein" style="background-image:url({img('w_view')})"></div><div class="shade"></div>
-<div style="position:relative;max-width:1100px;margin-top:auto;margin-bottom:10px"><p class="k rise">Our recommendation</p>
-<h1 class="rise d1" style="color:#fff;font-size:80px">Start with The Wilds</h1>
-<p class="rise d2" style="font-size:32px;margin-top:20px;color:#E4EEEF">For a first-time investor who can fund the June 2030 handover payment.</p>
-<div class="rise d3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:52px;padding-top:28px;border-top:1px solid rgba(255,255,255,.35)">{al}</div></div>''', 'dark',
-'Why The Wilds first: blue-chip developers, a rare concept and a promotion that lowers the cost of entry. If the 2030 payment cannot be shown, move to Naseem.', 'Subject to availability and plan confirmed with the developer'))
-
-# next steps
-nx = [('A 20-minute call', 'Your goal, the cash you have today and a comfortable monthly amount.'),
-      ('We confirm with the developer', 'Availability, price, payment plan and any offer, in writing.'),
-      ('Reserve and review', 'Booking paid into the developer’s escrow; we review the SPA with you.')]
-nt = ''.join(f'<div class="rise d{i+1}" style="display:flex;flex-direction:column;gap:16px"><p class="num" style="color:var(--gold)">{i+1}</p><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(nx))
-slides.append(sec('next', f'''<div class="ph fadein" style="right:0;top:0;width:640px;height:1080px;background-image:url({img('n_sea')})"></div>
-<div style="width:1080px;margin-top:auto;margin-bottom:auto"><p class="k rise">Next step</p><h2 class="rise d1">From proposal to reservation in three steps</h2>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:20px">{nt}</div>
-<div class="card rise d4" style="background:var(--sand);margin-top:72px;padding:36px 40px;display:flex;gap:60px;align-items:center">
-<h3>[Advisor name]</h3><p>[Phone] · [Email]</p></div></div>''', '',
-'Replace the bracketed contact details before sending. Prices and units are confirmed with the developer at booking.', 'Private & confidential · December 2026', 'right:736px'))
+# recommendation by budget or goal
+bud = [('Cash now, full payment within a year', 'Naseem AlJurf'), ('Can plan a large payment in 2030', 'The Wilds'),
+       ('Steady monthly income', 'Downtown One · South Haven 2'), ('Smallest budget', 'South Haven 2')]
+goal = [('Capital growth', 'The Wilds'), ('Rental income', 'South Haven 2 · Downtown One'),
+        ('Keys soon or a beach home', 'Naseem AlJurf'), ('Long-term hold', 'Downtown One · Naseem')]
+def col(t, rows, d):
+    r = ''.join(f'<div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;border-top:1px solid var(--line)"><p style="font-size:27px;color:var(--ink)">{a}</p><span class="pill sea" style="flex:none">{b}</span></div>' for a, b in rows)
+    return f'<div class="card rise {d}" style="padding:36px 40px 16px"><h3 style="margin-bottom:18px">{t}</h3>{r}</div>'
+slides.append(sec('recommend', f'''<p class="k rise">Our recommendation</p><h2 class="rise d1" style="margin-bottom:16px">The right project depends on your budget and your goal</h2>
+<p class="rise d1" style="margin-bottom:36px">We choose together in the meeting, starting from your situation.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">{col('By budget and cash flow', bud, 'd2')}{col('By investment goal', goal, 'd3')}</div>''', 'sand',
+'Agree the client’s budget, cash flow and main goal in the meeting, then pick the matching row.', 'Yazan Al Jalamneh · Expora Realty · 050 500 4472'))
 
 # write
 os.makedirs(P + 'slides', exist_ok=True)
@@ -318,6 +299,6 @@ d['faces'] = {'jakarta': {'family': 'Plus Jakarta Sans', 'href': 'https://fonts.
               'inter': {'family': 'Inter', 'href': 'https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap'}}
 d['sections'] = {'s1': {'description': 'The selection, where it is, how Dubai is growing and who builds it.', 'start': 'cover'},
                  's2': {'description': 'Each project on four slides: its area, the project, life there, and why it works as an investment.', 'start': 'area-aljurf'},
-                 's3': {'description': 'Side by side, payment rhythms, who each project suits, the recommendation and next step.', 'start': 'compare'}}
+                 's3': {'description': 'Side by side, payment rhythms, and a recommendation by budget or goal.', 'start': 'compare'}}
 json.dump(d, open(P + 'deck.json', 'w'), ensure_ascii=False)
 print(len(order), order)

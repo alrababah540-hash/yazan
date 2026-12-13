@@ -17,6 +17,7 @@ This sheet covers the projects only, with no specific units or unit prices.
 - **Completion:** expected end 2027.
 - **Payment plan:** 60/40.
 - **Availability:** Release 1 sold out; Release 2 is on sale.
+- **Positioning (per advisor):** a beach-access community, easy to reach from Dubai and Abu Dhabi, next to SHA Emirates (the world’s largest SHA wellness resort).
 - **Best investment plan:** rent and hold, or a family beach home.
 - **Watch:** the rental market is small, and 40% is due at handover.
 
@@ -79,7 +80,8 @@ This sheet covers the projects only, with no specific units or unit prices.
   - Co-working lounge and kids' play area
 - **Access:** 15–20 min to Al Maktoum International Airport, Dubai Marina, Expo City, Legoland and Parks & Resorts, Ibn Battuta Mall, Jebel Ali and Dubai Investment Park.
 - **Area story (developer's own words):** DWC is to become Dubai's main airport by 2032, with Etihad Rail, three highways and The Loop. These are announced plans, not built.
-- **Completion and payment plan:** not in the brochure; to be confirmed by SAMANA.
+- **Payment plan:** spread over 80 months (per advisor, Dec 2026).
+- **Completion:** not in the brochure; to be confirmed by SAMANA.
 - **Not used:** the brochure's "8%+ returns" is a marketing claim.
 - **Best investment plan:** rental yield on a small budget.
 - **Watch:** heavy new supply in Dubai South.
@@ -91,3 +93,10 @@ This sheet covers the projects only, with no specific units or unit prices.
 - **The Wilds / Al Barari / Majan (S17, S23):** The area is next to Al Barari, on the E311. The Metro Gold Line (2032) passes close to the project through the Dubailand corridor. Other activity nearby: Meraas The Acres, and Meraki The Haven in Majan.
 - **Jebel Ali / DT1 (S17–S19):** The Red Line runs here today, and JAFZA is a major jobs base. The Etihad Rail station is open. Coming next: Jebel Ali Village, Palm Jebel Ali (2028), and the Gold Line at JGE (2032).
 - **Dubai South (S16, S24, S25):** DWC is operating today. The area recorded 7,306 off-plan apartment sales in H1 2026, and South Bay / Emaar South is handing homes over. Coming next: the DWC main airport (2032); Hayat (first phases 2028); and Meraki's Celeste.
+
+## Deck wording set by the advisor (Dec 2026)
+
+- The Wilds offer is shown as "2% discount, no DLD fees".
+- Both SAMANA projects are shown with an 80-month payment plan.
+- The recommendation is chosen in the meeting by budget or by goal; no single project is recommended.
+- Contact: Yazan Al Jalamneh, Expora Realty, 050 500 4472.

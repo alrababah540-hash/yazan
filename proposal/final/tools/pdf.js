@@ -1,0 +1,13 @@
+const {chromium}=require('playwright'); const fs=require('fs');
+const S='/tmp/claude-0/s/086188888755/scratchpad/';
+const map=JSON.parse(fs.readFileSync(S+'blobmap.json','utf8'));
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
+const d=JSON.parse(fs.readFileSync(S+'final/project/deck.json','utf8'));
+const links=Object.values(d.faces).map(f=>`<link rel="stylesheet" href="${f.href}">`).join('');
+const css=fs.readFileSync(S+'final/project/deck.css','utf8');
+let body=d.order.map(id=>fs.readFileSync(S+`final/project/slides/${id}.html`,'utf8').replace(/\/_blob\/([0-9a-f]+)/g,(m,k)=>'file://'+S+'img/'+map[k])).join('\n');
+body=body.replace(/<x-shape kind="ellipse" style="([^"]*)"><\/x-shape>/g,'<div style="$1;border-radius:50%"></div>').replace(/<x-shape kind="rect" style="([^"]*)"><\/x-shape>/g,'<div style="$1"></div>');
+fs.writeFileSync(S+'shots3/_all.html',`<html><head>${links}<style>@page{size:1920px 1080px;margin:0}body{margin:0}section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;page-break-after:always}aside{display:none}*{animation:none!important}${css}</style></head><body>${body}</body></html>`);
+await p.goto('file://'+S+'shots3/_all.html',{waitUntil:'networkidle'}); await p.waitForTimeout(1500);
+await p.pdf({path:'/home/user/yazan/proposal/final/UAE_Investment_Proposal_Dec2026.pdf',width:'1920px',height:'1080px',printBackground:true});
+await b.close();})();

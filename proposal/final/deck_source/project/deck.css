@@ -87,3 +87,5 @@ table.t td.mu { color: var(--mute); font-size: 24px; }
 
 .pending { border: 1px dashed var(--taupe); color: var(--mute); display: flex; align-items: center; justify-content: center; text-align: center; background: var(--panel); }
 .logo-box { height: 110px; display: flex; align-items: center; }
+.facts.tight { row-gap: 16px; margin-top: 28px; }
+section .facts.tight .val { font-size: 26px; line-height: 1.25; }

@@ -144,7 +144,7 @@ st = ''.join(f'''<div class="rise d{i+1}" style="display:flex;flex-direction:col
 <p class="num" style="color:#fff">{y}</p><h3>{t}</h3><p>{d}</p></div>''' for i, (y, t, d) in enumerate(steps))
 slides.append(sec('growth', f'''<div class="bg" style="background-image:url({img('s_sky')});opacity:.18"></div>
 <div style="position:relative"><p class="k rise">Dubai 2040 Urban Master Plan</p>
-<h2 class="rise d1" style="max-width:1400px">The area is growing south, towards our projects</h2>
+<h2 class="rise d1" style="max-width:1400px">Growth is moving south, towards our projects</h2>
 <p class="rise d1" style="max-width:1300px">Downtown and Business Bay stay the prime core. The next wave of growth runs along Expo City, Al Maktoum Airport and Jebel Ali.</p></div>
 <div style="position:relative;margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px">{st}</div>''', 'sea',
 'Sources: Dubai Media Office (2040 plan; DWC April 2024; Gold Line April 2026), Etihad Rail (Sep 2026), Nakheel.', 'Sources: Dubai Media Office, RTA, Etihad Rail, Nakheel'))
@@ -241,7 +241,7 @@ slides += [
       [('2026', 'SHA Emirates, the world’s largest SHA wellness resort'), ('2028', 'Jacob & Co Beachfront Living, AED 4.7bn'), ('2028+', 'ORA’s BAYN next door, about AED 30bn')],
       'AlJurf is delivered in phases, so there is no single “finished” date.', 'IMKAN; Ohana / Jacob & Co; ORA Developers'),
  hero('naseem-a', 'n_canal', 'Project 1 · IMKAN', 'Naseem AlJurf',
-      [('Completion', 'Q2–Q3 2028'), ('Price / sq ft · 3 BR', '≈ AED 1,540'), ('Payment plan', '40 / 60'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
+      [('Completion', 'Q2–Q3 2028'), ('Price per sq ft', '≈ AED 1,540'), ('Payment plan', '40 / 60'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
       'Beachfront community inside AlJurf. Release 1 sold out. Source: IMKAN brochure and website.'),
  gallery('naseem-g', 'Naseem AlJurf · Life there', 'Beach, marina and canal living', ('n_aerial', 'Canal and beachfront master plan'),
       [('n_villa', 'Villas'), ('n_apt2', 'Low-rise apartments'), ('n_lobby', 'Lobby'), ('n_living', 'Apartment living')],
@@ -253,7 +253,7 @@ slides += [
       'rent and hold', '60% due at keys', 'IMKAN brochure and website'),
 
  hero('wilds-a', 'w_stream', 'Project 2 · Aldar × Dubai Holding', 'The Wilds Residences',
-      [('Completion', 'June 2030'), ('Price / sq ft · 3 BR', '≈ AED 1,590'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', '2% off · no DLD fees')],
+      [('Completion', 'June 2030'), ('Price per sq ft', '≈ AED 1,590'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', '2% off · no DLD fees')],
       'Nature-led district around a Central Park. Promotion: DLD fee waiver, 2% rebate at handover, service-charge waiver, subject to availability, non-binding until SPA.'),
  area('area-wilds', 'w_aerial', 'Project 2 · The area', 'South Dubai’s green belt, next to Al Barari',
       ['Next to Al Barari and Majan', 'On the E311: 25 min to DXB and Dubai Mall', 'About 13 off-plan projects under way in Majan'],
@@ -273,7 +273,7 @@ slides += [
       [('2026', 'Jebel Ali Village: 892 homes handing over'), ('2028', 'Palm Jebel Ali, Nakheel'), ('2032', 'Metro Gold Line reaches Jebel Ali')],
       '', 'RTA; Etihad Rail; Nakheel'),
  hero('dt1-a', 'd_hero', 'Project 3 · SAMANA', 'SAMANA Downtown One',
-      [('Completion', 'Dec 2029'), ('Payment plan', 'Over 80 months'), ('Price / sq ft · 2 BR', '≈ AED 1,640'), ('Homes', 'Studios, 1–2 BR')],
+      [('Completion', 'Dec 2029'), ('Payment plan', 'Over 80 months'), ('Price per sq ft', '≈ AED 1,640'), ('Homes', 'Studios, 1–2 BR')],
       'Downtown Jebel Ali (Jabal Ali Industrial 2), by Sheikh Zayed Road and the Red Line. Source: SAMANA brochure and factbook.', portrait=True, pos='center 30%'),
  gallery('dt1-g', 'Downtown One · Life there', 'Resort amenities in a city tower', ('d_pool', 'Pool deck'),
       [('d_lobby', 'Lobby'), ('d_living', 'Smart homes'), ('d_gym', 'Fitness studio'), ('d_golf', 'Golf simulator')],
@@ -288,7 +288,7 @@ slides += [
       [('2028', 'Hayat, AED 2bn, first phases'), ('2032', 'DWC becomes Dubai’s main airport'), ('Now', 'Meraki’s Celeste launched')],
       '', 'Dubai Media Office; Dubai South Properties; Gulf News; Meraki'),
  hero('sh2-a', 's_day', 'Project 4 · SAMANA', 'SAMANA South Haven 2',
-      [('Completion', 'To be confirmed'), ('Price / sq ft · 2 BR', '≈ AED 1,240'), ('Payment plan', 'Over 80 months'), ('Homes', 'Studios, 1–2 BR'), ('Style', 'Resort-style living')],
+      [('Completion', 'To be confirmed'), ('Price per sq ft', '≈ AED 1,240'), ('Payment plan', 'Over 80 months'), ('Homes', 'Studios, 1–2 BR'), ('Style', 'Resort-style living')],
       'The brochure’s “8%+ returns” is a marketing claim and is not used. Completion date to be confirmed with SAMANA.'),
  gallery('sh2-g', 'South Haven 2 · Life there', 'Resort living at a mid-market price', ('s_night', 'Pool deck'),
       [('s_front', 'Arrival'), ('s_lobby', 'Lobby'), ('s_bed', 'Bedroom'), ('s_aerial', 'Dubai South setting')],
@@ -301,14 +301,14 @@ slides += [
 
 # comparison
 heads = [('n_canal', 'Naseem AlJurf'), ('w_tower', 'The Wilds'), ('d_street', 'Downtown One'), ('s_day', 'South Haven 2')]
-rows = [('Completion', ['Q2–Q3 2028', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['40/60', '50/50', '80 months', '80 months']), ('Price / sq ft, largest unit', ['≈ AED 1,540 (3 BR)', '≈ AED 1,590 (3 BR)', '≈ AED 1,640 (2 BR)', '≈ AED 1,240 (2 BR)']),
+rows = [('Completion', ['Q2–Q3 2028', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['40/60', '50/50', '80 months', '80 months']), ('Price per sq ft', ['≈ AED 1,540', '≈ AED 1,590', '≈ AED 1,640', '≈ AED 1,240']),
         ('Best for', ['Rent and hold', 'Capital growth', 'Long-term rental', 'Rental yield']),
         ('Strongest point', ['Beach access, near SHA', 'Brand, concept, 2% off', 'Easy plan, Metro', 'Small ticket, long plan']),
         ('Watch', ['Small rental market', 'Big final payment', 'Long payment tail', 'New supply'])]
 th = '<tr><th></th>' + ''.join(f'<td class="h"><div style="height:150px;border-radius:14px;background:url({img(k)}) center/cover;margin-bottom:16px"></div>{n}</td>' for k, n in heads) + '</tr>'
 tr = ''.join(f'<tr><th>{a}</th>' + ''.join(f'<td>{x}</td>' for x in v) + '</tr>' for a, v in rows)
 slides.append(sec('compare', f'<p class="k rise">Side by side</p><h2 class="rise d1" style="margin-bottom:24px">The four projects at a glance</h2><table class="t rise d2">{th}{tr}</table>', '',
-'Each project wins on a different line: Naseem on timing, The Wilds on quality and growth, Downtown One on the plan, South Haven 2 on ticket size.', 'Price per sq ft on the largest unit type: indicative, from developer offers and listings, Dec 2026'))
+'Each project wins on a different line: Naseem on timing, The Wilds on quality and growth, Downtown One on the plan, South Haven 2 on ticket size.', 'Price per sq ft: indicative, from developer offers and listings, Dec 2026'))
 
 # payment rhythm
 pay = [('Naseem AlJurf', 'Q2–Q3 2028', [('b1', 40, '40% construction'), ('b3', 60, '60% at keys')], 'Fully paid at keys, 2028'),

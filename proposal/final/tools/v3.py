@@ -84,7 +84,7 @@ slides.append(sec('cover', f'''<div class="bg fadein" style="background-image:ur
 </div>''', 'dark', 'Four projects, all with developer availability today. Every number in this deck comes from developer documents or government announcements.', 'Expora Realty · Private & confidential'))
 
 # 2 overview
-cards = [('n_canal', 'Naseem AlJurf', 'IMKAN · AlJurf, Abu Dhabi', 'End 2027', 'Keys and rent first'),
+cards = [('n_canal', 'Naseem AlJurf', 'IMKAN · AlJurf, Abu Dhabi', 'Q2–Q3 2028', 'Keys and rent first'),
          ('w_tower', 'The Wilds Residences', 'Aldar × Dubai Holding', 'June 2030', 'Capital growth'),
          ('d_street', 'SAMANA Downtown One', 'SAMANA · Jebel Ali', 'Dec 2029', 'Easy long plan'),
          ('s_day', 'SAMANA South Haven 2', 'SAMANA · Dubai South', 'Completion TBC', 'Small ticket, rent')]
@@ -186,32 +186,52 @@ def why(id, ph, kick, title, reasons, comp, bar, barnote, best, watch, src):
 <div class="bar">{b}</div><p class="s">{barnote}</p></div>
 <div class="rise d4" style="display:flex;gap:28px;margin-top:26px;align-items:center"><span class="pill gold">Best for: {best}</span><p class="s" style="color:var(--body)!important">Watch: {watch}</p></div></div>''', '', src, 'Sources: ' + src, 'right:656px')
 
+
+def wildsdev():
+    left = [('Government-backed land', 'Dubai Holding, the Dubai government’s investment arm, brings the land.'),
+            ('Proven delivery', 'Aldar, Abu Dhabi’s largest listed developer.'),
+            ('Infrastructure follows', 'Roads, schools and parks planned in.'),
+            ('Brand premium at resale', 'Buyers pay more for trusted names.')]
+    right = [('Scarce supply', 'Mostly villas, so few apartments.'),
+             ('Villa lifestyle, apartment price', 'Same parks, trails and school.'),
+             ('Value follows the villas', 'A premium address lifts apartments too.'),
+             ('Family tenants', 'Families who want the community.')]
+    def card(ph, logo, kick, t, rows, d):
+        r = ''.join(f'<li><span class="dot"></span><span><b>{a}.</b> {b}</span></li>' for a, b in rows)
+        top = (f'<div style="height:150px;background:url({img(ph)}) center/cover;position:relative">' +
+               (f'<span style="position:absolute;left:24px;bottom:-34px;background:#fff;border-radius:14px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,0,0,.12)"><img src="/_blob/{LOGO[logo]}" alt="" style="height:48px;display:block"></span>' if logo else '') + '</div>')
+        return f'<div class="card rise {d}" style="overflow:hidden;display:flex;flex-direction:column">{top}<div style="padding:{50 if logo else 34}px 40px 36px"><p class="k" style="margin-bottom:8px">{kick}</p><h3 style="margin-bottom:22px">{t}</h3><ul class="pts" style="gap:12px;font-size:26px">{r}</ul></div></div>'
+    body = f'''<p class="k rise">The Wilds · Developer and community</p><h2 class="rise d1" style="margin-bottom:30px">Why The Wilds gains value</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">{card('w_view', 'aldar', 'Aldar × Dubai Holding', 'Why this partnership drives capital growth', left, 'd2')}{card('w_aerial', None, 'An apartment in a villa community', 'Why owning one holds its value', right, 'd3')}</div>'''
+    return sec('wilds-dev', body, 'sand', 'Aldar builds and sells; Dubai Holding brings the land and the Dubai government backing. The Wilds master community is mostly villas and townhouses, with The Wilds Residences as its apartments.')
+
 slides += [
  area('area-aljurf', 'n_beach', 'Project 1 · The area', 'AlJurf: a quiet coast between two capitals',
       ['1.6 km of coastline, 360 hectares', '30 min to Zayed Intl and DWC airports', 'AlJurf Gardens phase 1 already handed over'],
       [('2026', 'SHA Emirates, the world’s largest SHA wellness resort'), ('2028', 'Jacob & Co Beachfront Living, AED 4.7bn'), ('2028+', 'ORA’s BAYN next door, about AED 30bn')],
       'AlJurf is delivered in phases, so there is no single “finished” date.', 'IMKAN; Ohana / Jacob & Co; ORA Developers'),
  hero('naseem-a', 'n_canal', 'Project 1 · IMKAN', 'Naseem AlJurf',
-      [('Completion', 'End 2027'), ('Payment plan', '40 / 60'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
+      [('Completion', 'Q2–Q3 2028'), ('Payment plan', '40 / 60'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
       'Beachfront community inside AlJurf. Release 1 sold out. Source: IMKAN brochure and website.'),
  gallery('naseem-g', 'Naseem AlJurf · Life there', 'Beach, marina and canal living', ('n_aerial', 'Canal and beachfront master plan'),
       [('n_villa', 'Villas'), ('n_apt2', 'Low-rise apartments'), ('n_lobby', 'Lobby'), ('n_living', 'Apartment living')],
       ['Private beach', 'Private marina', '4.3 km canal', 'Ghazal Park', 'Naseem Plaza', 'Next to SHA Emirates'], 'Facilities from the IMKAN brochure.'),
  why('naseem-b', 'n_villa2', 'Naseem AlJurf · Why invest', 'Why Naseem works as an investment',
-      [('Beach-access community', 'Private beach, marina and canal'), ('Easy to reach', 'Quick drive to Dubai and Abu Dhabi'), ('World-class wellness', 'Next to the world’s largest SHA resort'), ('Ready first', 'Keys in 2027, rent from 2028')],
-      'End 2027', [('b1', 40, '40% during construction'), ('b3', 60, '60% at handover')], '40% while it is built, 60% at keys; nothing after keys.',
+      [('Beach-access community', 'Private beach, marina and canal'), ('Easy to reach', 'Quick drive to Dubai and Abu Dhabi'), ('World-class wellness', 'Next to the world’s largest SHA resort'), ('Ready first', 'Keys from Q2–Q3 2028')],
+      'Q2–Q3 2028', [('b1', 40, '40% during construction'), ('b3', 60, '60% at handover')], '40% while it is built, 60% at keys; nothing after keys.',
       'rent and hold', '60% due at keys', 'IMKAN brochure and website'),
 
+ hero('wilds-a', 'w_stream', 'Project 2 · Aldar × Dubai Holding', 'The Wilds Residences',
+      [('Completion', 'June 2030'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', '2% off · no DLD fees')],
+      'Nature-led district around a Central Park. Promotion: DLD fee waiver, 2% rebate at handover, service-charge waiver, subject to availability, non-binding until SPA.'),
  area('area-wilds', 'w_aerial', 'Project 2 · The area', 'South Dubai’s green belt, next to Al Barari',
       ['Next to Al Barari and Majan', 'On the E311: 25 min to DXB and Dubai Mall', 'About 13 off-plan projects under way in Majan'],
       [('2032', 'Metro Gold Line, passing close to The Wilds'), ('Now', 'Meraas The Acres under construction'), ('Now', 'Meraki’s The Haven in Majan')],
       '', 'RTA / Dubai Media Office; Meraas; Meraki Developers'),
- hero('wilds-a', 'w_stream', 'Project 2 · Aldar × Dubai Holding', 'The Wilds Residences',
-      [('Completion', 'June 2030'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', '2% off · no DLD fees')],
-      'Nature-led district around a Central Park. Promotion: DLD fee waiver, 2% rebate at handover, service-charge waiver, subject to availability, non-binding until SPA.'),
  gallery('wilds-g', 'The Wilds · Life there', 'A district built around nature', ('w_pool', 'Lagoon pool'),
       [('w_path', 'Nature trails'), ('w_spa', 'Spa'), ('w_view', 'Park views'), ('w_lobby', 'Residents’ lobby')],
       ['Central Park', 'Padel and tennis', 'Cycle track', 'School', 'Organic market', 'Cinema and co-working'], 'Facilities from the Aldar brochure.'),
+ wildsdev(),
  why('wilds-b', 'w_tower', 'The Wilds · Why invest', 'Why The Wilds works as an investment',
       [('Blue-chip developers', 'Aldar with Dubai Holding'), ('Rare concept', 'A whole district around nature'), ('Metro on the way', 'Gold Line close by from 2032'), ('Aldar offer', '2% discount, no DLD fees')],
       'June 2030', [('b1', 50, '50% during construction'), ('b3', 50, '50% at handover')], '10% booking, instalments to 2029, then 50% at keys.',
@@ -250,7 +270,7 @@ slides += [
 
 # comparison
 heads = [('n_canal', 'Naseem AlJurf'), ('w_tower', 'The Wilds'), ('d_street', 'Downtown One'), ('s_day', 'South Haven 2')]
-rows = [('Completion', ['End 2027', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['40/60', '50/50', '80 months', '80 months']),
+rows = [('Completion', ['Q2–Q3 2028', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['40/60', '50/50', '80 months', '80 months']),
         ('Best for', ['Rent and hold', 'Capital growth', 'Long-term rental', 'Rental yield']),
         ('Strongest point', ['Beach access, near SHA', 'Brand, concept, 2% off', 'Easy plan, Metro', 'Small ticket, long plan']),
         ('Watch', ['Small rental market', 'Big final payment', 'Long payment tail', 'New supply'])]
@@ -260,7 +280,7 @@ slides.append(sec('compare', f'<p class="k rise">Side by side</p><h2 class="rise
 'Each project wins on a different line: Naseem on timing, The Wilds on quality and growth, Downtown One on the plan, South Haven 2 on ticket size.'))
 
 # payment rhythm
-pay = [('Naseem AlJurf', 'End 2027', [('b1', 40, '40% construction'), ('b3', 60, '60% at keys')], 'Fully paid at keys, end 2027'),
+pay = [('Naseem AlJurf', 'Q2–Q3 2028', [('b1', 40, '40% construction'), ('b3', 60, '60% at keys')], 'Fully paid at keys, 2028'),
        ('The Wilds', 'June 2030', [('b1', 50, '50% construction'), ('b3', 50, '50% at keys')], 'One big payment in 2030'),
        ('Downtown One', 'Dec 2029', [('b1', 20, '20%'), ('b2', 35, '35% to keys'), ('b3', 45, '≈45% after keys')], '80 months, 1% a month'),
        ('South Haven 2', 'TBC', [('b1', 100, 'Spread over 80 months')], 'Small monthly amounts')]
@@ -268,10 +288,10 @@ pr = ''.join(f'''<div class="rise d{i+1}" style="display:grid;grid-template-colu
 <div><h3 style="font-size:30px">{n}</h3><p class="s">Completion {c}</p></div><div class="bar" style="height:72px">{''.join(f'<div class="{k}" style="width:{w}%">{t}</div>' for k, w, t in b)}</div><p style="font-size:26px">{x}</p></div>''' for i, (n, c, b, x) in enumerate(pay))
 slides.append(sec('cash', f'''<p class="k rise">When you pay</p><h2 class="rise d1">Four very different payment rhythms</h2>
 <div style="display:flex;flex-direction:column;gap:44px;margin-top:10px">{pr}</div>''', 'sand',
-'Cash for keys in 2027 fits Naseem. A planned 2030 payment fits The Wilds. A steady monthly income fits Downtown One or South Haven 2.'))
+'Cash for keys in 2028 fits Naseem. A planned 2030 payment fits The Wilds. A steady monthly income fits Downtown One or South Haven 2.'))
 
 # recommendation by budget or goal
-bud = [('Can pay in full by end 2027', 'Naseem AlJurf'), ('Can plan a large payment in 2030', 'The Wilds'),
+bud = [('Can pay in full by 2028', 'Naseem AlJurf'), ('Can plan a large payment in 2030', 'The Wilds'),
        ('Steady monthly income', 'Downtown One · South Haven 2'), ('Smallest budget', 'South Haven 2')]
 goal = [('Capital growth', 'The Wilds'), ('Rental income', 'South Haven 2 · Downtown One'),
         ('Keys soon or a beach home', 'Naseem AlJurf'), ('Long-term hold', 'Downtown One · Naseem')]

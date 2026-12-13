@@ -14,7 +14,7 @@ This sheet covers the projects only, with no specific units or unit prices.
   - Naseem Plaza, for shops and dining
   - SHA Wellness resort nearby
 - **Access:** 30 min to Zayed International and to DWC; 45 min to DXB and to Saadiyat; 30 min to Atlantis the Palm.
-- **Completion:** expected end 2027.
+- **Completion:** Q2–Q3 2028 (per advisor, Dec 2026).
 - **Payment plan:** 40/60 (40% during construction, 60% at handover; per advisor, Dec 2026).
 - **Availability:** Release 1 sold out; Release 2 is on sale.
 - **Positioning (per advisor):** a beach-access community, easy to reach from Dubai and Abu Dhabi, next to SHA Emirates (the world’s largest SHA wellness resort).
@@ -44,6 +44,7 @@ This sheet covers the projects only, with no specific units or unit prices.
   - 2% rebate at handover
   - Service-charge waiver
   - Subject to availability and non-binding until the SPA.
+- **Why it gains value (slide 13):** Aldar's delivery record, Dubai Holding's government-backed land, a brand premium at resale; apartments are scarce in a mostly-villa master community.
 - **Best investment plan:** capital growth.
 - **Watch:** 50% is due at handover in 2030.
 

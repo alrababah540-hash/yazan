@@ -103,12 +103,12 @@ This sheet covers the projects only, with no specific units or unit prices.
 - The recommendation is chosen in the meeting by budget or by goal; no single project is recommended.
 - Contact: Yazan Al Jalamneh, Expora Realty, 050 500 4472.
 
-## Price per sq ft (edition 1 only, Dec 2026)
+## Price per sq ft, largest unit type (edition 1 only, Dec 2026)
 
-Indicative, rounded, from the documents the advisor shared:
-- Naseem AlJurf ≈ AED 1,330 (listing)
-- The Wilds ≈ AED 1,800 (Aldar sales offer, 9 Nov 2026)
-- Downtown One ≈ AED 1,640 (SAMANA sales offer, 11 Dec 2026, after discount)
-- South Haven 2 ≈ AED 1,610 (SAMANA "from" price; size estimated)
+Indicative, rounded:
+- Naseem AlJurf ≈ AED 1,540: 3 BR apartment, 2,024 sq ft, AED 3,117,000 (Bayut listing, initial sale). The single 4 BR is not used.
+- The Wilds ≈ AED 1,590: 3 BR apartment, 186.61 m² (2,009 sq ft), AED 3,189,804 (Aldar promotions sheet, 9 Nov 2026).
+- Downtown One ≈ AED 1,640: 2 BR (largest type), 943.67 sq ft, AED 1,549,000 after 15% discount (SAMANA sales offer, 11 Dec 2026).
+- South Haven 2 ≈ AED 1,240: 2 BR, about 1,079 sq ft, about AED 1,340,000 (broker asking prices, Oct 2026).
 
 The map (slide 3) now shows landmarks with icons, at approximate positions: Burj Khalifa, DXB, Palm Jumeirah, Palm Jebel Ali, Expo City, DWC, Abu Dhabi, Saadiyat, Yas Island and Zayed Intl.

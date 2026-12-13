@@ -18,6 +18,7 @@ This sheet covers the projects only, with no specific units or unit prices.
 - **Payment plan:** 40/60 (40% during construction, 60% at handover; per advisor, Dec 2026).
 - **Availability:** Release 1 sold out; Release 2 is on sale.
 - **Positioning (per advisor):** a beach-access community, easy to reach from Dubai and Abu Dhabi, next to SHA Emirates (the world’s largest SHA wellness resort).
+- **What makes it special (slide 9, per advisor):** beach access with crystal-clear sea water; the only apartment project in a villa community; next to SHA Emirates, the first SHA in the UAE and the Middle East (SHA Longevity, SHA clinic); apartments with sea views and villa/community views.
 - **Best investment plan:** rent and hold, or a family beach home.
 - **Watch:** 60% is due at handover.
 

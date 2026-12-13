@@ -187,6 +187,23 @@ def why(id, ph, kick, title, reasons, comp, bar, barnote, best, watch, src):
 <div class="rise d4" style="display:flex;gap:28px;margin-top:26px;align-items:center"><span class="pill gold">Best for: {best}</span><p class="s" style="color:var(--body)!important">Watch: {watch}</p></div></div>''', '', src, 'Sources: ' + src, 'right:656px')
 
 
+
+def naseemdev():
+    items = [('n_sea', 'A beach-access community', 'Crystal-clear sea water, rare anywhere on the UAE coast.'),
+             ('n_walk', 'The only apartments among villas', 'Everything around is villas: scarce supply, premium address.'),
+             (None, 'Next to SHA Emirates', 'The first SHA in the UAE and the Middle East: SHA Longevity and the famous SHA clinic.'),
+             ('n_living', 'Sea views and villa views', 'Apartments look over the sea or the community, the views people want to live with.')]
+    c = ''
+    for i, (k, t, d) in enumerate(items):
+        if k:
+            c += f'''<div class="card rise d{i+1}" style="display:flex;overflow:hidden;height:330px"><div style="width:340px;flex:none;background:url({img(k)}) center/cover"></div>
+<div style="padding:34px 36px;display:flex;flex-direction:column;gap:14px;justify-content:center"><h3 style="font-size:32px">{t}</h3><p style="font-size:26px">{d}</p></div></div>'''
+        else:
+            c += f'''<div class="card rise d{i+1}" style="display:flex;overflow:hidden;height:330px;background:var(--sea)"><div style="width:340px;flex:none;display:flex;align-items:center;justify-content:center;background:#0A3D46"><span style="font:800 88px/1 'Plus Jakarta Sans',Arial;color:#F1D9A8;letter-spacing:.06em">SHA</span></div>
+<div style="padding:34px 36px;display:flex;flex-direction:column;gap:14px;justify-content:center"><h3 style="font-size:32px;color:#fff">{t}</h3><p style="font-size:26px;color:#E4EEEF">{d}</p></div></div>'''
+    return sec('naseem-dev', f'''<p class="k rise">Naseem AlJurf · What makes it special</p><h2 class="rise d1" style="margin-bottom:36px">Beach, wellness and views in a villa community</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">{c}</div>''', 'sand', 'Naseem is the only apartment project in its villa community. SHA Emirates is the first SHA wellness resort in the UAE and the Middle East.')
+
 def wildsdev():
     left = [('Government-backed land', 'Dubai Holding, the Dubai government’s investment arm, brings the land.'),
             ('Proven delivery', 'Aldar, Abu Dhabi’s largest listed developer.'),
@@ -216,6 +233,7 @@ slides += [
  gallery('naseem-g', 'Naseem AlJurf · Life there', 'Beach, marina and canal living', ('n_aerial', 'Canal and beachfront master plan'),
       [('n_villa', 'Villas'), ('n_apt2', 'Low-rise apartments'), ('n_lobby', 'Lobby'), ('n_living', 'Apartment living')],
       ['Private beach', 'Private marina', '4.3 km canal', 'Ghazal Park', 'Naseem Plaza', 'Next to SHA Emirates'], 'Facilities from the IMKAN brochure.'),
+ naseemdev(),
  why('naseem-b', 'n_villa2', 'Naseem AlJurf · Why invest', 'Why Naseem works as an investment',
       [('Beach-access community', 'Private beach, marina and canal'), ('Easy to reach', 'Quick drive to Dubai and Abu Dhabi'), ('World-class wellness', 'Next to the world’s largest SHA resort'), ('Ready first', 'Keys from Q2–Q3 2028')],
       'Q2–Q3 2028', [('b1', 40, '40% during construction'), ('b3', 60, '60% at handover')], '40% while it is built, 60% at keys; nothing after keys.',

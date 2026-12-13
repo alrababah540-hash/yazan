@@ -84,7 +84,7 @@ This sheet covers the projects only, with no specific units or unit prices.
 - **Best investment plan:** rental yield on a small budget.
 - **Watch:** heavy new supply in Dubai South.
 
-## The areas (slides 5, 7, 10, 13, 16)
+## The areas (slides 4, 6, 10, 14, 18)
 
 - **Dubai overall (S15–S19):** The Dubai 2040 plan names five urban centres. Growth is moving south along the DWC / Expo / Jebel Ali axis. DWC phase 1 costs AED 128bn and targets 150m passengers by 2032. The Metro Gold Line (AED 34bn, 42 km) is due in 2032. The Etihad Rail passenger station at Al Yalayis opened in Sep 2026. Palm Jebel Ali is due in 2028.
 - **AlJurf (S20–S22):** The area has 1.6 km of coast over 360 ha. It is about 30 min from Zayed Intl and DWC, and 45 min from DXB. AlJurf Gardens phase 1 has been handed over. Coming next: SHA Emirates (2026); Jacob & Co Beachfront Living (AED 4.7bn, Q2 2028); and ORA's BAYN in Ghantoot, next door, with first homes from late 2028. AlJurf has no single completion date because it is delivered in phases.

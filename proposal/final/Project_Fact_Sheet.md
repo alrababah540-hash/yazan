@@ -102,3 +102,13 @@ This sheet covers the projects only, with no specific units or unit prices.
 - Both SAMANA projects are shown with an 80-month payment plan.
 - The recommendation is chosen in the meeting by budget or by goal; no single project is recommended.
 - Contact: Yazan Al Jalamneh, Expora Realty, 050 500 4472.
+
+## Price per sq ft (edition 1 only, Dec 2026)
+
+Indicative, rounded, from the documents the advisor shared:
+- Naseem AlJurf ≈ AED 1,330 (listing)
+- The Wilds ≈ AED 1,800 (Aldar sales offer, 9 Nov 2026)
+- Downtown One ≈ AED 1,640 (SAMANA sales offer, 11 Dec 2026, after discount)
+- South Haven 2 ≈ AED 1,610 (SAMANA "from" price; size estimated)
+
+The map (slide 3) now shows landmarks with icons, at approximate positions: Burj Khalifa, DXB, Palm Jumeirah, Palm Jebel Ali, Expo City, DWC, Abu Dhabi, Saadiyat, Yas Island and Zayed Intl.

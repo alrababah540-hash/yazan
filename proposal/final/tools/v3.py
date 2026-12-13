@@ -103,10 +103,23 @@ if not os.path.exists(S + 'gen/map_old.html'):
 old = open(S + 'gen/map_old.html').read()
 coast = re.search(r'<path d="([^"]+)" fill="#F1ECE3"', old).group(1)
 pins = [(446, 379, 1), (790, 190, 2), (650, 267, 3), (712, 379, 4)]
-places = [(55, 716, 'Abu Dhabi', 'start', 69, 702, 'c'), (762, 89, 'Downtown Dubai', 'end', 748, 79, 'c'),
-          (833, 41, 'DXB', 'end', 819, 49, 'a'), (674, 348, 'DWC', 'end', 658, 356, 'a'), (275, 748, 'Zayed Intl', 'start', 289, 756, 'a')]
-pl = ''.join((f'<circle cx="{x}" cy="{y}" r="7" fill="#142629"/>' if t == 'c' else f'<rect x="{x-7}" y="{y-7}" width="14" height="14" fill="#142629" transform="rotate(45 {x} {y})"/>')
-             + f'<text x="{tx}" y="{ty}" font-size="24" fill="#142629" text-anchor="{a}">{n}</text>' for x, y, n, a, tx, ty, t in places)
+ICON = {
+ 'plane': '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+ 'tower': '<path d="M12 1l1 7h1l.5 6H16l.5 9h-9l.5-9h1.5l.5-6h1z"/>',
+ 'palm': '<path d="M11.2 11.5Q10.6 17 8.5 23h2.4q1.6-5.8 1.9-11.5z"/><path d="M12 11C9 6.5 4.5 6.5 2 9c4-.8 7 .2 10 2zM12 11c3-4.5 7.5-4.5 10-2-4-.8-7 .2-10 2zM12 11c-1-5-4-7.5-7-8 3 2 5 4.5 7 8zM12 11c1-5 4-7.5 7-8-3 2-5 4.5-7 8z"/>',
+ 'ring': '<circle cx="12" cy="12" r="7.5" fill="none" stroke="#142629" stroke-width="2.6"/><circle cx="12" cy="12" r="2.6"/>',
+ 'dome': '<path d="M5 22v-8h14v8zM6.5 14c0-4.5 5.5-6.5 5.5-11 0 4.5 5.5 6.5 5.5 11zM1.8 22V9.5h1.7V22zM20.5 22V9.5h1.7V22z"/>',
+ 'flag': '<path d="M5 2h1.6v20H5zM7.6 3H20l-3 4 3 4H7.6z"/>',
+ 'museum': '<path d="M12 2 2 7h20zM4 9h2v10H4zm5 0h2v10H9zm4 0h2v10h-2zm5 0h2v10h-2zM2 20h20v2H2z"/>',
+}
+# (x, y, icon, label, anchor, label dx, label dy) in map units; positions approximate
+marks = [(762, 89, 'tower', 'Burj Khalifa · Downtown', 'end', -26, 8), (833, 41, 'plane', 'DXB', 'end', -26, 8),
+         (655, 158, 'palm', 'Palm Jumeirah', 'end', -26, 8), (548, 262, 'palm', 'Palm Jebel Ali', 'end', -26, 8),
+         (684, 307, 'ring', 'Expo City', 'start', 26, 8), (668, 352, 'plane', 'DWC airport', 'end', -26, 8),
+         (55, 716, 'dome', 'Abu Dhabi', 'start', 26, 8), (102, 651, 'museum', 'Saadiyat', 'start', 26, 8),
+         (235, 694, 'flag', 'Yas Island', 'start', 26, 8), (275, 748, 'plane', 'Zayed Intl', 'start', 26, 8)]
+pl = ''.join(f'<circle cx="{x}" cy="{y}" r="19" fill="#fff" stroke="#142629" stroke-width="1.6"/><g transform="translate({x-12.6} {y-12.6}) scale(1.05)" fill="#142629">{ICON[ic]}</g>'
+             f'<text x="{x+dx}" y="{y+dy}" font-size="22" font-weight="600" fill="#142629" text-anchor="{a}" paint-order="stroke" stroke="#F7F3EC" stroke-width="5" stroke-linejoin="round">{n}</text>' for x, y, ic, n, a, dx, dy in marks)
 pn = ''.join(f'<circle cx="{x}" cy="{y}" r="24" fill="#C08A2E" stroke="#fff" stroke-width="5"/><text x="{x}" y="{y+9}" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">{n}</text>' for x, y, n in pins)
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 776" width="900" height="776" role="img" aria-label="Map of the coast from Abu Dhabi to Dubai with the four projects">
 <style>text{{font-family:Inter,Arial,sans-serif}}</style><rect width="900" height="776" fill="#CFE3E6"/>
@@ -166,7 +179,7 @@ def hero(id, ph, kick, name, facts, note, portrait=False, pos='center'):
 <div class="rise d2" style="display:grid;grid-template-columns:1fr 1fr;gap:36px 40px;margin-top:56px">{f}</div></div>''', 'sea', note)
     return sec(id, f'''<div class="bg fadein" style="background-image:url({img(ph)});background-position:{pos}"></div><div class="shadeb"></div>
 <div style="position:relative;margin-top:auto"><p class="k rise">{kick}</p><h1 class="rise d1" style="color:#fff">{name}</h1>
-<div class="rise d2" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.35)">{f}</div></div>''', 'dark', note)
+<div class="rise d2" style="display:grid;grid-template-columns:repeat({len(facts)},minmax(0,1fr));gap:40px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.35)">{f}</div></div>''', 'dark', note)
 
 def gallery(id, kick, title, big, small, pills, note):
     sm = ''.join(f'<div class="ph" style="left:{1036 + (i % 2) * 404}px;top:{254 + (i // 2) * 330}px;width:388px;height:314px;border-radius:18px;background-image:url({img(k)})"><span class="pill ghost cap" style="height:44px;font-size:21px;padding:0 18px;background:rgba(8,32,37,.55)">{c}</span></div>' for i, (k, c) in enumerate(small))
@@ -228,7 +241,7 @@ slides += [
       [('2026', 'SHA Emirates, the world’s largest SHA wellness resort'), ('2028', 'Jacob & Co Beachfront Living, AED 4.7bn'), ('2028+', 'ORA’s BAYN next door, about AED 30bn')],
       'AlJurf is delivered in phases, so there is no single “finished” date.', 'IMKAN; Ohana / Jacob & Co; ORA Developers'),
  hero('naseem-a', 'n_canal', 'Project 1 · IMKAN', 'Naseem AlJurf',
-      [('Completion', 'Q2–Q3 2028'), ('Payment plan', '40 / 60'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
+      [('Completion', 'Q2–Q3 2028'), ('Price per sq ft', '≈ AED 1,330'), ('Payment plan', '40 / 60'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
       'Beachfront community inside AlJurf. Release 1 sold out. Source: IMKAN brochure and website.'),
  gallery('naseem-g', 'Naseem AlJurf · Life there', 'Beach, marina and canal living', ('n_aerial', 'Canal and beachfront master plan'),
       [('n_villa', 'Villas'), ('n_apt2', 'Low-rise apartments'), ('n_lobby', 'Lobby'), ('n_living', 'Apartment living')],
@@ -240,7 +253,7 @@ slides += [
       'rent and hold', '60% due at keys', 'IMKAN brochure and website'),
 
  hero('wilds-a', 'w_stream', 'Project 2 · Aldar × Dubai Holding', 'The Wilds Residences',
-      [('Completion', 'June 2030'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', '2% off · no DLD fees')],
+      [('Completion', 'June 2030'), ('Price per sq ft', '≈ AED 1,800'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', '2% off · no DLD fees')],
       'Nature-led district around a Central Park. Promotion: DLD fee waiver, 2% rebate at handover, service-charge waiver, subject to availability, non-binding until SPA.'),
  area('area-wilds', 'w_aerial', 'Project 2 · The area', 'South Dubai’s green belt, next to Al Barari',
       ['Next to Al Barari and Majan', 'On the E311: 25 min to DXB and Dubai Mall', 'About 13 off-plan projects under way in Majan'],
@@ -260,7 +273,7 @@ slides += [
       [('2026', 'Jebel Ali Village: 892 homes handing over'), ('2028', 'Palm Jebel Ali, Nakheel'), ('2032', 'Metro Gold Line reaches Jebel Ali')],
       '', 'RTA; Etihad Rail; Nakheel'),
  hero('dt1-a', 'd_hero', 'Project 3 · SAMANA', 'SAMANA Downtown One',
-      [('Completion', 'Dec 2029'), ('Payment plan', 'Over 80 months'), ('Homes', 'Studios, 1–2 BR'), ('Building', '20 floors, smart homes')],
+      [('Completion', 'Dec 2029'), ('Payment plan', 'Over 80 months'), ('Price per sq ft', '≈ AED 1,640'), ('Homes', 'Studios, 1–2 BR')],
       'Downtown Jebel Ali (Jabal Ali Industrial 2), by Sheikh Zayed Road and the Red Line. Source: SAMANA brochure and factbook.', portrait=True, pos='center 30%'),
  gallery('dt1-g', 'Downtown One · Life there', 'Resort amenities in a city tower', ('d_pool', 'Pool deck'),
       [('d_lobby', 'Lobby'), ('d_living', 'Smart homes'), ('d_gym', 'Fitness studio'), ('d_golf', 'Golf simulator')],
@@ -275,7 +288,7 @@ slides += [
       [('2028', 'Hayat, AED 2bn, first phases'), ('2032', 'DWC becomes Dubai’s main airport'), ('Now', 'Meraki’s Celeste launched')],
       '', 'Dubai Media Office; Dubai South Properties; Gulf News; Meraki'),
  hero('sh2-a', 's_day', 'Project 4 · SAMANA', 'SAMANA South Haven 2',
-      [('Completion', 'To be confirmed'), ('Payment plan', 'Over 80 months'), ('Homes', 'Studios, 1–2 BR'), ('Style', 'Resort-style living')],
+      [('Completion', 'To be confirmed'), ('Price per sq ft', '≈ AED 1,610'), ('Payment plan', 'Over 80 months'), ('Homes', 'Studios, 1–2 BR'), ('Style', 'Resort-style living')],
       'The brochure’s “8%+ returns” is a marketing claim and is not used. Completion date to be confirmed with SAMANA.'),
  gallery('sh2-g', 'South Haven 2 · Life there', 'Resort living at a mid-market price', ('s_night', 'Pool deck'),
       [('s_front', 'Arrival'), ('s_lobby', 'Lobby'), ('s_bed', 'Bedroom'), ('s_aerial', 'Dubai South setting')],
@@ -288,14 +301,14 @@ slides += [
 
 # comparison
 heads = [('n_canal', 'Naseem AlJurf'), ('w_tower', 'The Wilds'), ('d_street', 'Downtown One'), ('s_day', 'South Haven 2')]
-rows = [('Completion', ['Q2–Q3 2028', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['40/60', '50/50', '80 months', '80 months']),
+rows = [('Completion', ['Q2–Q3 2028', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['40/60', '50/50', '80 months', '80 months']), ('Price per sq ft', ['≈ AED 1,330', '≈ AED 1,800', '≈ AED 1,640', '≈ AED 1,610']),
         ('Best for', ['Rent and hold', 'Capital growth', 'Long-term rental', 'Rental yield']),
         ('Strongest point', ['Beach access, near SHA', 'Brand, concept, 2% off', 'Easy plan, Metro', 'Small ticket, long plan']),
         ('Watch', ['Small rental market', 'Big final payment', 'Long payment tail', 'New supply'])]
 th = '<tr><th></th>' + ''.join(f'<td class="h"><div style="height:150px;border-radius:14px;background:url({img(k)}) center/cover;margin-bottom:16px"></div>{n}</td>' for k, n in heads) + '</tr>'
 tr = ''.join(f'<tr><th>{a}</th>' + ''.join(f'<td>{x}</td>' for x in v) + '</tr>' for a, v in rows)
 slides.append(sec('compare', f'<p class="k rise">Side by side</p><h2 class="rise d1" style="margin-bottom:24px">The four projects at a glance</h2><table class="t rise d2">{th}{tr}</table>', '',
-'Each project wins on a different line: Naseem on timing, The Wilds on quality and growth, Downtown One on the plan, South Haven 2 on ticket size.'))
+'Each project wins on a different line: Naseem on timing, The Wilds on quality and growth, Downtown One on the plan, South Haven 2 on ticket size.', 'Price per sq ft: indicative, from current developer offers and listings, Dec 2026'))
 
 # payment rhythm
 pay = [('Naseem AlJurf', 'Q2–Q3 2028', [('b1', 40, '40% construction'), ('b3', 60, '60% at keys')], 'Fully paid at keys, 2028'),

@@ -112,3 +112,10 @@ Indicative, rounded:
 - South Haven 2 ≈ AED 1,240: 2 BR, about 1,079 sq ft, about AED 1,340,000 (broker asking prices, Oct 2026).
 
 The map (slide 3) now shows landmarks with icons, at approximate positions: Burj Khalifa, DXB, Palm Jumeirah, Palm Jebel Ali, Expo City, DWC, Abu Dhabi, Saadiyat, Yas Island and Zayed Intl.
+
+## Buying in the UAE (slide 5) and fees (slide 26)
+- No annual property tax, capital-gains tax or personal income tax on rent (UAE Ministry of Finance).
+- Golden Visa: property of AED 2M+ can qualify for a 10-year residence visa (ICP / GDRFA); final approval by the authority.
+- All four projects are in freehold areas open to all nationalities.
+- Off-plan payments held in regulated escrow (Dubai Law 8/2007; Abu Dhabi Law 3/2015).
+- Government fees: Dubai DLD 4% (waived on The Wilds under the Aldar offer); Abu Dhabi registration 2% for Naseem AlJurf.

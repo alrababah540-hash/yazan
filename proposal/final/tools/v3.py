@@ -130,7 +130,7 @@ locs = [('Naseem AlJurf', 'AlJurf coast, between Abu Dhabi and Dubai'), ('The Wi
 ls = ''.join(f'<div style="display:flex;gap:22px;align-items:center"><span class="yr" style="min-width:56px;background:var(--gold)">{i+1}</span><div><h3 style="font-size:30px">{n}</h3><p class="s">{d}</p></div></div>' for i, (n, d) in enumerate(locs))
 slides.append(sec('map', f'''<div class="fadein" style="position:absolute;right:0;top:0;width:1004px;height:1080px;overflow:hidden;background:#CFE3E6;display:flex;align-items:center">
 <div style="transform:scale(1.1156);transform-origin:0 50%;width:900px;height:776px">{svg}</div></div>
-<div style="width:760px;margin-top:auto;margin-bottom:auto"><p class="k rise">Location</p><h2 class="rise d1">Where the four projects are</h2>
+<div style="width:760px;margin-top:auto;margin-bottom:auto"><p class="k rise">Location</p><h2 class="rise d1">Where the projects are</h2>
 <div class="rise d2" style="display:flex;flex-direction:column;gap:30px">{ls}</div></div>''', '',
 'Pins are approximate. Map data © OpenStreetMap contributors (ODbL).', 'Map data © OpenStreetMap contributors (ODbL) · pins approximate', 'right:1060px'))
 
@@ -148,6 +148,19 @@ slides.append(sec('growth', f'''<div class="bg" style="background-image:url({img
 <p class="rise d1" style="max-width:1300px">Downtown and Business Bay stay the prime core. The next wave of growth runs along Expo City, Al Maktoum Airport and Jebel Ali.</p></div>
 <div style="position:relative;margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px">{st}</div>''', 'sea',
 'Sources: Dubai Media Office (2040 plan; DWC April 2024; Gold Line April 2026), Etihad Rail (Sep 2026), Nakheel.', 'Sources: Dubai Media Office, RTA, Etihad Rail, Nakheel'))
+
+# 4b buying in the UAE
+own = [('0%', 'No tax on rent or resale', 'No annual property tax, no capital-gains tax and no income tax on rent for individuals.'),
+       ('10 yrs', 'Golden Visa', 'Property worth AED 2M or more can qualify the owner for a 10-year residence visa.'),
+       ('100%', 'Freehold ownership', 'All four projects are in freehold areas open to every nationality.'),
+       ('Escrow', 'Payments protected', 'Off-plan payments go into a government-regulated escrow account, released as construction progresses.')]
+ow = ''.join(f'''<div class="card rise d{i+1}" style="background:var(--sand);padding:44px 40px;display:flex;flex-direction:column;gap:18px">
+<p class="num" style="color:var(--gold)">{a}</p><h3>{b}</h3><p style="font-size:25px">{c}</p></div>''' for i, (a, b, c) in enumerate(own))
+slides.append(sec('ownership', f'''<p class="k rise">Buying in the UAE</p><h2 class="rise d1">What every buyer gets</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:20px">{ow}</div>
+<div class="ph fadein" style="left:96px;top:720px;width:1728px;height:250px;border-radius:18px;background-image:url({img('w_aerial')});background-position:center 60%"></div>''', '',
+'Golden Visa: AED 2M+ property, off-plan from approved developers can qualify; final approval rests with the immigration authority. Escrow: Dubai Law 8 of 2007; Abu Dhabi Law 3 of 2015.',
+'Sources: UAE Ministry of Finance; ICP and GDRFA (Golden Visa); Dubai Land Department; Abu Dhabi DMT'))
 
 # 5 developers
 devs = [('imkan', 'IMKAN', 'Naseem AlJurf', 'Abu Dhabi developer of the AlJurf master community.'),
@@ -178,7 +191,7 @@ def hero(id, ph, kick, name, facts, note, portrait=False, pos='center'):
 <div style="width:880px;margin-top:auto;margin-bottom:20px"><p class="k rise">{kick}</p><h1 class="rise d1" style="color:#fff">{name}</h1>
 <div class="rise d2" style="display:grid;grid-template-columns:1fr 1fr;gap:36px 40px;margin-top:56px">{f}</div></div>''', 'sea', note)
     return sec(id, f'''<div class="bg fadein" style="background-image:url({img(ph)});background-position:{pos}"></div><div class="shadeb"></div>
-<div style="position:relative;margin-top:auto"><p class="k rise">{kick}</p><h1 class="rise d1" style="color:#fff">{name}</h1>
+<div style="position:relative;margin-top:auto"><p class="k rise" style="display:inline-block;color:#F1D9A8;background:rgba(8,32,37,.62);padding:6px 16px;border-radius:8px">{kick}</p><h1 class="rise d1" style="color:#fff">{name}</h1>
 <div class="rise d2" style="display:grid;grid-template-columns:repeat({len(facts)},minmax(0,1fr));gap:40px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.35)">{f}</div></div>''', 'dark', note)
 
 def gallery(id, kick, title, big, small, pills, note):
@@ -318,7 +331,9 @@ pay = [('Naseem AlJurf', 'Q2–Q3 2028', [('b1', 40, '40% construction'), ('b3',
 pr = ''.join(f'''<div class="rise d{i+1}" style="display:grid;grid-template-columns:330px minmax(0,1fr) 400px;gap:36px;align-items:center">
 <div><h3 style="font-size:30px">{n}</h3><p class="s">Completion {c}</p></div><div class="bar" style="height:72px">{''.join(f'<div class="{k}" style="width:{w}%">{t}</div>' for k, w, t in b)}</div><p style="font-size:26px">{x}</p></div>''' for i, (n, c, b, x) in enumerate(pay))
 slides.append(sec('cash', f'''<p class="k rise">When you pay</p><h2 class="rise d1">Four very different payment rhythms</h2>
-<div style="display:flex;flex-direction:column;gap:44px;margin-top:10px">{pr}</div>''', 'sand',
+<div style="display:flex;flex-direction:column;gap:44px;margin-top:10px">{pr}</div>
+<div class="card rise d4" style="margin-top:56px;padding:30px 36px;display:flex;flex-direction:column;gap:20px"><h3 style="font-size:28px">Government fees on top of the price</h3>
+<div class="pills">{''.join(f'<span class="pill">{x}</span>' for x in ['Naseem AlJurf · 2% registration', 'The Wilds · no DLD fee (Aldar offer)', 'Downtown One · 4% DLD', 'South Haven 2 · 4% DLD'])}</div></div>''', 'sand',
 'Cash for keys in 2028 fits Naseem. A planned 2030 payment fits The Wilds. A steady monthly income fits Downtown One or South Haven 2.'))
 
 # recommendation by budget or goal
@@ -329,7 +344,7 @@ goal = [('Capital growth', 'The Wilds'), ('Rental income', 'South Haven 2 · Dow
 def col(t, rows, d):
     r = ''.join(f'<div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;border-top:1px solid var(--line)"><p style="font-size:27px;color:var(--ink)">{a}</p><span class="pill sea" style="flex:none">{b}</span></div>' for a, b in rows)
     return f'<div class="card rise {d}" style="padding:36px 40px 16px"><h3 style="margin-bottom:18px">{t}</h3>{r}</div>'
-slides.append(sec('recommend', f'''<p class="k rise">Our recommendation</p><h2 class="rise d1" style="margin-bottom:16px">The right project depends on your budget and your goal</h2>
+slides.append(sec('recommend', f'''<p class="k rise">Our recommendation</p><h2 class="rise d1" style="margin-bottom:16px">Your budget and goal decide the right project</h2>
 <p class="rise d1" style="margin-bottom:36px">We choose together in the meeting, starting from your situation.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">{col('By budget and cash flow', bud, 'd2')}{col('By investment goal', goal, 'd3')}</div>''', 'sand',
 'Agree the client’s budget, cash flow and main goal in the meeting, then pick the matching row.', 'Yazan Al Jalamneh · Expora Realty · 050 500 4472'))

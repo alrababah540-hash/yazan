@@ -30,4 +30,4 @@ Marketing claims we did not use: the South Haven 2 brochure's "8%+ returns", and
 
 Unit-level documents received (SAMANA offer SO-563279, unit listings) were read for context only and are not used in the deck.
 
-Bloom and Danube were checked for projects in the four areas; none were confirmed, so neither appears in the deck. Gold Line station locations near The Wilds are not yet published.
+Bloom and Danube were checked for projects in the four areas; none were confirmed, so neither appears in the deck.

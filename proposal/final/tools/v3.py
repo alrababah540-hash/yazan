@@ -203,7 +203,7 @@ slides += [
 
  area('area-wilds', 'w_aerial', 'Project 2 · The area', 'South Dubai’s green belt, next to Al Barari',
       ['Next to Al Barari and Majan', 'On the E311: 25 min to DXB and Dubai Mall', 'About 13 off-plan projects under way in Majan'],
-      [('2032', 'Metro Gold Line through Dubailand (stations TBC)'), ('Now', 'Meraas The Acres under construction'), ('Now', 'Meraki’s The Haven in Majan')],
+      [('2032', 'Metro Gold Line, passing close to The Wilds'), ('Now', 'Meraas The Acres under construction'), ('Now', 'Meraki’s The Haven in Majan')],
       '', 'RTA / Dubai Media Office; Meraas; Meraki Developers'),
  hero('wilds-a', 'w_stream', 'Project 2 · Aldar × Dubai Holding', 'The Wilds Residences',
       [('Completion', 'June 2030'), ('Payment plan', '50 / 50'), ('Homes', '1–3 BR and duplexes'), ('Offer', 'Aldar promotion')],
@@ -212,7 +212,7 @@ slides += [
       [('w_path', 'Nature trails'), ('w_spa', 'Spa'), ('w_view', 'Park views'), ('w_lobby', 'Residents’ lobby')],
       ['Central Park', 'Padel and tennis', 'Cycle track', 'School', 'Organic market', 'Cinema and co-working'], 'Facilities from the Aldar brochure.'),
  why('wilds-b', 'w_tower', 'The Wilds · Why invest', 'Why The Wilds works as an investment',
-      [('Blue-chip developers', 'Aldar with Dubai Holding'), ('Rare concept', 'A whole district around nature'), ('Light until 2030', 'Half paid before keys'), ('Aldar promotion', 'DLD waiver, 2% rebate')],
+      [('Blue-chip developers', 'Aldar with Dubai Holding'), ('Rare concept', 'A whole district around nature'), ('Metro on the way', 'Gold Line close by from 2032'), ('Aldar promotion', 'DLD waiver, 2% rebate')],
       'June 2030', [('b1', 50, '50% during construction'), ('b3', 50, '50% at handover')], '10% booking, instalments to 2029, then 50% at keys.',
       'capital growth', 'half the price is due in 2030', 'Aldar brochure; Aldar promotions sheet, Nov 2026'),
 

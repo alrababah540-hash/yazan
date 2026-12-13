@@ -1,0 +1,75 @@
+:root {
+  /* Concept A — Architectural Editorial (recommended) */
+  --paper: #F5F2EC; --stone: #E8E1D5; --taupe: #A89A86; --line: #D5CCBE;
+  --graphite: #3B3936; --ink: #1E1D1B; --body: #4D4943; --mute: #6B645A; --clay: #8A5A3B;
+  /* Concept B — Private Wealth */
+  --b-ground: #1F2226; --b-panel: #2A2E33; --b-stone: #D9D3C9; --b-soft: #AEB4B9; --b-slate: #9FB0BD;
+  /* Concept C — Investment Intelligence */
+  --c-paper: #F2F2EF; --c-ink: #1B1D1E; --c-sage: #3E6A61; --c-ochre: #A15E2C; --c-grid: #D9DAD5;
+}
+
+section { padding: 128px 128px 160px; background: var(--paper); color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif; display: flex; flex-direction: column; }
+section.stone { background: var(--stone); }
+section.ink { background: var(--ink); color: var(--paper); }
+
+/* type scale A: 112 / 64 / 40 / 30 / 24 */
+h1, h2, h3 { margin: 0; font-weight: 400; }
+.A h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: 128px; line-height: .98; letter-spacing: -.01em; color: var(--ink); }
+.A h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1.06; letter-spacing: -.005em; color: var(--ink); margin: 0 0 48px; max-width: 1400px; }
+.A h3 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.1; color: var(--ink); }
+.A p { margin: 0; font-size: 30px; line-height: 1.4; color: var(--body); }
+.A .kicker, .kicker { font-family: 'Inter', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); margin: 0 0 20px; }
+.A .small, .A p.small { font-size: 24px; line-height: 1.35; color: var(--mute); }
+.A .fig { font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: 72px; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.A .fig.mid { font-size: 56px; }
+.A .lab { font-size: 24px; line-height: 1.3; color: var(--mute); }
+.A .val { font-size: 30px; line-height: 1.3; color: var(--ink); font-weight: 500; }
+.rule { height: 1px; background: var(--line); }
+.A .tag { display: inline-block; font-size: 24px; line-height: 1.2; padding: 3px 12px 4px; border: 1px solid var(--taupe); color: var(--graphite); border-radius: 2px; font-weight: 500; }
+.A .tag.warn { border-color: var(--clay); color: var(--clay); }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between;
+  font-size: 24px; color: var(--mute); }
+.ink .foot { color: #A9A397; }
+.credit { position: absolute; font-size: 24px; color: #F5F2EC; text-shadow: 0 1px 6px rgba(20,20,18,.55); }
+
+/* motion */
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.d1 { animation-delay: .1s; } .d2 { animation-delay: .2s; } .d3 { animation-delay: .3s; } .d4 { animation-delay: .4s; }
+.fadein { animation: fadein 1s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fadein { from { opacity: 0; } }
+
+/* A layouts */
+.cols4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
+.cols4 > div { padding: 0 36px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.cols4 > div:first-child { padding-left: 0; border-left: none; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 0; }
+.cols3 > div { padding: 0 48px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+.cols3 > div:first-child { padding-left: 0; border-left: none; }
+.cols3 > div:last-child { padding-right: 0; }
+.pname { font-family: 'Newsreader', Georgia, serif; font-size: 40px; line-height: 1.08; color: var(--ink); font-weight: 500; }
+.role { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.25; color: var(--clay); }
+.logo-box { height: 120px; display: flex; align-items: center; }
+.wordmark { font-family: 'Inter', Arial, sans-serif; font-size: 40px; letter-spacing: .28em; font-weight: 300; color: var(--ink); }
+.pending { border: 1px dashed var(--taupe); color: var(--mute); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 24px; line-height: 1.3; background: #EFEBE3; }
+
+/* timeline */
+.tl-row { display: grid; grid-template-columns: 330px 1fr 250px; align-items: center; column-gap: 32px; height: 132px; border-top: 1px solid var(--line); }
+.tl-row:last-child { border-bottom: 1px solid var(--line); }
+
+/* Concept B */
+.B { background: var(--b-ground); color: var(--b-stone); font-family: 'Inter', Arial, sans-serif; }
+.B h1 { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: 96px; line-height: 1.04; color: #EFEAE1; letter-spacing: .01em; }
+.B p { margin: 0; font-size: 30px; line-height: 1.4; color: var(--b-soft); }
+.B .bk { font-size: 24px; letter-spacing: .32em; text-transform: uppercase; color: var(--b-slate); font-weight: 500; margin: 0; }
+.B .it { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 40px; color: var(--b-stone); }
+
+/* Concept C */
+.C { background: var(--c-paper); color: var(--c-ink); font-family: 'Inter', Arial, sans-serif; }
+.C h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 500; font-size: 120px; line-height: .95; letter-spacing: -.03em; color: var(--c-ink); }
+.C p { margin: 0; font-size: 30px; line-height: 1.35; color: #45494B; }
+.C .ck { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c-sage); margin: 0; }
+.C .cnum { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 500; color: var(--c-ink); }
+
+.conceptlabel { position: absolute; right: 64px; top: 48px; font-size: 24px; padding: 4px 14px; border-radius: 2px; }

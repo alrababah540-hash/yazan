@@ -3,7 +3,7 @@
 | # | Source | Date | Used for (slides) | Type |
 |---|---|---|---|---|
 | S1 | IMKAN, *Naseem AlJurf master brochure* (villas & apartments, PDF from advisor) | 2026 | Project description, facilities, images (1, 2, 7, 8, 9) | Developer |
-| S2 | IMKAN website (imkan.ae): Naseem 60/40 plan, Release 1 sold out / Release 2 launched | Dec 2026 | 60/40 plan, availability (7, 8, 9) | Developer |
+| S2 | IMKAN website (imkan.ae): Naseem payment plan (deck shows 40/60 per advisor), Release 1 sold out / Release 2 launched | Dec 2026 | 60/40 plan, availability (7, 8, 9) | Developer |
 | S4 | Aldar, *The Wilds Residences digital brochure* | 2026 | Description, facilities, images, 25-min access (2, 3, 11, 12, 13) | Developer |
 | S5 | Aldar promotions sheet, The Wilds | 9 Nov 2026 | 50/50 plan, June 2030 handover, DLD waiver, 2% rebate, service-charge waiver (2, 13, 22, 23) | Developer promotion, non-binding until SPA |
 | S6 | Public launch information, The Wilds Residences: 740 homes, launched Feb 2026 | Feb 2026 | Developer slide (5) | Press |

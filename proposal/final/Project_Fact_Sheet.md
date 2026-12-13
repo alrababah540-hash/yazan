@@ -15,11 +15,11 @@ This sheet covers the projects only, with no specific units or unit prices.
   - SHA Wellness resort nearby
 - **Access:** 30 min to Zayed International and to DWC; 45 min to DXB and to Saadiyat; 30 min to Atlantis the Palm.
 - **Completion:** expected end 2027.
-- **Payment plan:** 60/40.
+- **Payment plan:** 40/60 (40% during construction, 60% at handover; per advisor, Dec 2026).
 - **Availability:** Release 1 sold out; Release 2 is on sale.
 - **Positioning (per advisor):** a beach-access community, easy to reach from Dubai and Abu Dhabi, next to SHA Emirates (the world’s largest SHA wellness resort).
 - **Best investment plan:** rent and hold, or a family beach home.
-- **Watch:** the rental market is small, and 40% is due at handover.
+- **Watch:** 60% is due at handover.
 
 ## The Wilds Residences (Aldar × Dubai Holding, Dubai)
 

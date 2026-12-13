@@ -192,15 +192,15 @@ slides += [
       [('2026', 'SHA Emirates, the world’s largest SHA wellness resort'), ('2028', 'Jacob & Co Beachfront Living, AED 4.7bn'), ('2028+', 'ORA’s BAYN next door, about AED 30bn')],
       'AlJurf is delivered in phases, so there is no single “finished” date.', 'IMKAN; Ohana / Jacob & Co; ORA Developers'),
  hero('naseem-a', 'n_canal', 'Project 1 · IMKAN', 'Naseem AlJurf',
-      [('Completion', 'End 2027'), ('Payment plan', '60 / 40'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
+      [('Completion', 'End 2027'), ('Payment plan', '40 / 60'), ('Community', 'Beach access'), ('Location', 'Dubai ↔ Abu Dhabi')],
       'Beachfront community inside AlJurf. Release 1 sold out. Source: IMKAN brochure and website.'),
  gallery('naseem-g', 'Naseem AlJurf · Life there', 'Beach, marina and canal living', ('n_aerial', 'Canal and beachfront master plan'),
       [('n_villa', 'Villas'), ('n_apt2', 'Low-rise apartments'), ('n_lobby', 'Lobby'), ('n_living', 'Apartment living')],
       ['Private beach', 'Private marina', '4.3 km canal', 'Ghazal Park', 'Naseem Plaza', 'Next to SHA Emirates'], 'Facilities from the IMKAN brochure.'),
  why('naseem-b', 'n_villa2', 'Naseem AlJurf · Why invest', 'Why Naseem works as an investment',
       [('Beach-access community', 'Private beach, marina and canal'), ('Easy to reach', 'Quick drive to Dubai and Abu Dhabi'), ('World-class wellness', 'Next to the world’s largest SHA resort'), ('Ready first', 'Keys in 2027, rent from 2028')],
-      'End 2027', [('b1', 60, '60% during construction'), ('b3', 40, '40% at handover')], 'Fully paid by handover; nothing after keys.',
-      'rent and hold', 'small rental market, 40% due at keys', 'IMKAN brochure and website'),
+      'End 2027', [('b1', 40, '40% during construction'), ('b3', 60, '60% at handover')], '40% while it is built, 60% at keys; nothing after keys.',
+      'rent and hold', '60% due at keys', 'IMKAN brochure and website'),
 
  area('area-wilds', 'w_aerial', 'Project 2 · The area', 'South Dubai’s green belt, next to Al Barari',
       ['Next to Al Barari and Majan', 'On the E311: 25 min to DXB and Dubai Mall', 'About 13 off-plan projects under way in Majan'],
@@ -250,7 +250,7 @@ slides += [
 
 # comparison
 heads = [('n_canal', 'Naseem AlJurf'), ('w_tower', 'The Wilds'), ('d_street', 'Downtown One'), ('s_day', 'South Haven 2')]
-rows = [('Completion', ['End 2027', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['60/40', '50/50', '80 months', '80 months']),
+rows = [('Completion', ['End 2027', 'June 2030', 'Dec 2029', 'TBC']), ('Payment plan', ['40/60', '50/50', '80 months', '80 months']),
         ('Best for', ['Rent and hold', 'Capital growth', 'Long-term rental', 'Rental yield']),
         ('Strongest point', ['Beach access, near SHA', 'Brand, concept, 2% off', 'Easy plan, Metro', 'Small ticket, long plan']),
         ('Watch', ['Small rental market', 'Big final payment', 'Long payment tail', 'New supply'])]
@@ -260,7 +260,7 @@ slides.append(sec('compare', f'<p class="k rise">Side by side</p><h2 class="rise
 'Each project wins on a different line: Naseem on timing, The Wilds on quality and growth, Downtown One on the plan, South Haven 2 on ticket size.'))
 
 # payment rhythm
-pay = [('Naseem AlJurf', 'End 2027', [('b1', 60, '60% construction'), ('b3', 40, '40% at keys')], 'Fully paid at keys'),
+pay = [('Naseem AlJurf', 'End 2027', [('b1', 40, '40% construction'), ('b3', 60, '60% at keys')], 'Fully paid at keys, end 2027'),
        ('The Wilds', 'June 2030', [('b1', 50, '50% construction'), ('b3', 50, '50% at keys')], 'One big payment in 2030'),
        ('Downtown One', 'Dec 2029', [('b1', 20, '20%'), ('b2', 35, '35% to keys'), ('b3', 45, '≈45% after keys')], '80 months, 1% a month'),
        ('South Haven 2', 'TBC', [('b1', 100, 'Spread over 80 months')], 'Small monthly amounts')]
@@ -268,10 +268,10 @@ pr = ''.join(f'''<div class="rise d{i+1}" style="display:grid;grid-template-colu
 <div><h3 style="font-size:30px">{n}</h3><p class="s">Completion {c}</p></div><div class="bar" style="height:72px">{''.join(f'<div class="{k}" style="width:{w}%">{t}</div>' for k, w, t in b)}</div><p style="font-size:26px">{x}</p></div>''' for i, (n, c, b, x) in enumerate(pay))
 slides.append(sec('cash', f'''<p class="k rise">When you pay</p><h2 class="rise d1">Four very different payment rhythms</h2>
 <div style="display:flex;flex-direction:column;gap:44px;margin-top:10px">{pr}</div>''', 'sand',
-'Cash now fits Naseem. A planned 2030 payment fits The Wilds. A steady monthly income fits Downtown One or South Haven 2.'))
+'Cash for keys in 2027 fits Naseem. A planned 2030 payment fits The Wilds. A steady monthly income fits Downtown One or South Haven 2.'))
 
 # recommendation by budget or goal
-bud = [('Cash now, full payment within a year', 'Naseem AlJurf'), ('Can plan a large payment in 2030', 'The Wilds'),
+bud = [('Can pay in full by end 2027', 'Naseem AlJurf'), ('Can plan a large payment in 2030', 'The Wilds'),
        ('Steady monthly income', 'Downtown One · South Haven 2'), ('Smallest budget', 'South Haven 2')]
 goal = [('Capital growth', 'The Wilds'), ('Rental income', 'South Haven 2 · Downtown One'),
         ('Keys soon or a beach home', 'Naseem AlJurf'), ('Long-term hold', 'Downtown One · Naseem')]
@@ -282,6 +282,21 @@ slides.append(sec('recommend', f'''<p class="k rise">Our recommendation</p><h2 c
 <p class="rise d1" style="margin-bottom:36px">We choose together in the meeting, starting from your situation.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">{col('By budget and cash flow', bud, 'd2')}{col('By investment goal', goal, 'd3')}</div>''', 'sand',
 'Agree the client’s budget, cash flow and main goal in the meeting, then pick the matching row.', 'Yazan Al Jalamneh · Expora Realty · 050 500 4472'))
+
+# closing contact slide
+slides.append(sec('contact', f'''<div class="bg fadein" style="background-image:url({img('n_beach')})"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,32,37,.92) 0%,rgba(8,32,37,.78) 48%,rgba(8,32,37,.1) 80%)"></div>
+<div style="position:relative;margin-top:auto;margin-bottom:auto;max-width:1000px">
+<p class="k rise" style="color:#F1D9A8">Thank you</p>
+<h1 class="rise d1" style="color:#fff;font-size:96px">Let’s find the right project for you</h1>
+<div class="rise d2" style="margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.3);display:flex;flex-direction:column;gap:14px">
+<p style="font:700 52px/1.1 'Plus Jakarta Sans',Arial;color:#fff">Yazan Al Jalamneh</p>
+<p style="font:600 32px/1.3 'Plus Jakarta Sans',Arial;color:#F1D9A8">Expora Realty</p>
+<div style="display:inline-flex;align-self:flex-start;align-items:center;gap:18px;margin-top:26px;background:#fff;border-radius:44px;padding:18px 36px 18px 22px">
+<span style="width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>
+<span style="font:700 40px/1 'Plus Jakarta Sans',Arial;color:#142629;letter-spacing:.01em">050 500 4472</span></div></div></div>''', 'dark',
+'Closing slide with the advisor’s contact details.', 'Expora Realty · Private & confidential'))
 
 # write
 os.makedirs(P + 'slides', exist_ok=True)

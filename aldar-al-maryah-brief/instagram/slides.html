@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800;112,900&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#333;font-family:Archivo,Inter,sans-serif}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#0b1620;color:#fff;margin-bottom:20px}
+.h{font-stretch:112%;font-weight:900;line-height:.98;letter-spacing:-.01em}
+.red{color:#ff3b4e}
+.tag{position:absolute;left:72px;top:64px;font-weight:600;font-size:26px;display:flex;gap:14px;align-items:center}
+.tag i{display:block;width:44px;height:8px;background:#ff3b4e}
+.pg{position:absolute;right:72px;top:64px;font-size:26px;font-weight:600;opacity:.75}
+.cred{position:absolute;left:72px;bottom:44px;font-size:20px;opacity:.6}
+.swipe{position:absolute;right:72px;bottom:40px;font-size:26px;font-weight:600}
+/* slide 1 */
+.s1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.s1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,22,.75) 0%,rgba(6,14,22,0) 26%,rgba(6,14,22,0) 45%,rgba(6,14,22,.92) 72%,#060e16 100%)}
+.s1 .txt{position:absolute;left:72px;right:72px;bottom:120px}
+.s1 .big{font-size:132px;white-space:nowrap}
+.s1 .sub{font-size:72px;margin-top:6px}
+.s1 p{font-size:34px;margin-top:28px;line-height:1.3;opacity:.92;max-width:880px}
+/* stats */
+.s2{background:#fff;color:#0b1620}
+.s2 .tag,.s2 .pg{color:#0b1620}
+.s2 h2{position:absolute;left:72px;top:150px;font-size:76px;right:72px}
+.grid{position:absolute;left:72px;right:72px;top:420px;display:grid;grid-template-columns:1fr 1fr;border-top:10px solid #0b1620}
+.grid div{padding:34px 20px 34px 0;border-bottom:2px solid #e2e2e2}
+.grid b{display:block;font-stretch:112%;font-weight:900;font-size:80px;line-height:1}
+.grid span{display:block;font-size:28px;margin-top:10px;color:#4a4a4a;line-height:1.25}
+.s2 .cred{color:#0b1620}
+/* demand */
+.s3 img{position:absolute;left:0;top:0;width:100%;height:520px;object-fit:cover;object-position:50% 40%}
+.s3 .fade{position:absolute;left:0;right:0;top:300px;height:222px;background:linear-gradient(180deg,rgba(11,22,32,0),#0b1620)}
+.s3 h2{position:absolute;left:72px;right:72px;top:540px;font-size:72px}
+.rows{position:absolute;left:72px;right:72px;top:770px}
+.r{display:grid;grid-template-columns:310px 1fr;align-items:center;gap:30px;padding:22px 0;border-top:2px solid rgba(255,255,255,.18)}
+.r b{font-stretch:112%;font-weight:900;font-size:88px;line-height:1;color:#ff3b4e}
+.r span{font-size:30px;line-height:1.25}
+/* location */
+.s4{background:#0b4f6c}
+.s4 img{position:absolute;left:0;top:0;width:100%;height:600px;object-fit:cover;object-position:80% 60%}
+.s4 h2{position:absolute;left:72px;right:72px;top:650px;font-size:70px}
+.s4 ul{position:absolute;left:72px;right:72px;top:830px;list-style:none;padding:0}
+.s4 li{font-size:32px;line-height:1.3;padding:16px 0 16px 46px;position:relative;border-top:2px solid rgba(255,255,255,.22)}
+.s4 li::before{content:"";position:absolute;left:0;top:28px;width:22px;height:22px;background:#ff3b4e}
+/* timeline */
+.s5{background:#fff;color:#0b1620}
+.s5 .tag,.s5 .pg{color:#0b1620}
+.s5 h2{position:absolute;left:72px;right:72px;top:150px;font-size:80px}
+.tl{position:absolute;left:72px;right:72px;top:420px;border-left:10px solid #0b1620;padding-left:50px}
+.tl div{position:relative;padding-bottom:44px}
+.tl div::before{content:"";position:absolute;left:-75px;top:8px;width:40px;height:40px;border-radius:50%;background:#fff;border:10px solid #0b1620}
+.tl div.f::before{background:#ff3b4e;border-color:#ff3b4e}
+.tl b{display:block;font-stretch:112%;font-weight:900;font-size:56px;line-height:1}
+.tl span{font-size:32px;color:#333}
+.cta{position:absolute;left:0;right:0;bottom:0;height:200px;background:#0b1620;color:#fff;display:flex;align-items:center;padding:0 72px;font-size:40px;font-weight:600;gap:24px}
+.cta i{width:60px;height:10px;background:#ff3b4e;flex:none}
+</style></head><body>
+
+<section class="s s1" id="s1">
+  <img src="../render-dusk.jpg">
+  <div class="shade"></div>
+  <div class="tag"><i></i>Abu Dhabi · Al Maryah Island</div>
+  <div class="pg">1/5</div>
+  <div class="txt">
+    <div class="h big">AED 60bn+</div>
+    <div class="h sub">Al Maryah Island<br>expansion</div>
+    <p>Aldar and Mubadala's new waterfront district at the heart of Abu Dhabi's financial centre. <span class="red">Construction starts 2027.</span></p>
+  </div>
+  <div class="cred">Render: Aldar</div>
+  <div class="swipe">Swipe →</div>
+</section>
+
+<section class="s s2" id="s2">
+  <div class="tag"><i></i>The numbers</div>
+  <div class="pg">2/5</div>
+  <h2 class="h">A new city district<br>on the water</h2>
+  <div class="grid">
+    <div><b>1.5m</b><span>sqm of total floor area</span></div>
+    <div><b class="red">460k</b><span>sqm of Grade A offices in phase 1, doubling the island's supply</span></div>
+    <div><b>1,100+</b><span>waterfront homes in phase 1, incl. branded residences</span></div>
+    <div><b>3</b><span>new hotels, plus 19,000 sqm of shops and dining</span></div>
+    <div><b>12,000+</b><span>residents when complete</span></div>
+    <div><b>60/40</b><span>Aldar and Mubadala joint venture</span></div>
+  </div>
+  <div class="cred">Source: Aldar, 7 Dec 2026</div>
+</section>
+
+<section class="s s3" id="s3">
+  <img src="../al-maryah-tower.jpg">
+  <div class="fade"></div>
+  <div class="tag"><i></i>Why now</div>
+  <div class="pg">3/5</div>
+  <h2 class="h">The demand is<br>already here</h2>
+  <div class="rows">
+    <div class="r"><b>99%</b><span>occupancy at the four ADGM office towers</span></div>
+    <div class="r"><b>98%</b><span>occupied at Al Maryah Tower, 86% leased before it opened</span></div>
+    <div class="r"><b>+54%</b><span>growth in ADGM assets under management in one year</span></div>
+  </div>
+  <div class="cred">Photo: Al Maryah Tower, Aldar · Source: Aldar, 7 Dec 2026</div>
+</section>
+
+<section class="s s4" id="s4">
+  <img src="../render-dusk.jpg">
+  <div class="tag"><i></i>Location</div>
+  <div class="pg">4/5</div>
+  <h2 class="h">Connected to the<br>best of the capital</h2>
+  <ul>
+    <li>Three new bridges: Saadiyat under 10 minutes away</li>
+    <li>Covered, air-conditioned walkways to The Galleria</li>
+    <li>Next to ADGM Square and Cleveland Clinic</li>
+    <li>Waterfront promenades, marina and green spaces</li>
+  </ul>
+  <div class="cred">Render: Aldar</div>
+</section>
+
+<section class="s s5" id="s5">
+  <div class="tag"><i></i>What's next</div>
+  <div class="pg">5/5</div>
+  <h2 class="h">The road<br>to 2028</h2>
+  <div class="tl">
+    <div><b>Dec 2025</b><span>Aldar and Mubadala announce the JV</span></div>
+    <div><b>2026</b><span>Enabling works begin</span></div>
+    <div class="f"><b>2027</b><span>Phase 1 construction starts</span></div>
+    <div class="f"><b>H1 2028</b><span>One Maryah Place opens next door</span></div>
+  </div>
+  <div class="cta"><i></i>Follow for launch updates</div>
+</section>
+
+</body></html>

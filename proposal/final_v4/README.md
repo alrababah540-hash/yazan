@@ -1,6 +1,7 @@
 # UAE Investment Proposal, v4 (13 Dec 2026)
 
-Live deck (editable Slides artifact, private to the owner): https://claude.ai/artifact/7fnLCVTLTefmkospk24kCc
+The live deck at https://claude.ai/artifact/7fnLCVTLTefmkospk24kCc was restored to the original v3 (28 slides) at the owner’s request. This v4 version is kept here only (PDFs and `deck_source/`).
+Unit prices and payment plans are in a separate deck: see `../units/`.
 
 ## Deliverables
 | File | What it is |

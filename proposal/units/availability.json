@@ -1,0 +1,1683 @@
+{
+ "naseem": [
+  {
+   "unit": "NJ-B2-003",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1113613
+  },
+  {
+   "unit": "NJ-B2-007",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1113613
+  },
+  {
+   "unit": "NJ-B2-008",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1113613
+  },
+  {
+   "unit": "NJ-B2-009",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1113613
+  },
+  {
+   "unit": "NJ-B2-010",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1113613
+  },
+  {
+   "unit": "NJ-B2-011",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1113613
+  },
+  {
+   "unit": "NJ-B2-104",
+   "beds": 1,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1345153
+  },
+  {
+   "unit": "NJ-B3-103",
+   "beds": 1,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1370653
+  },
+  {
+   "unit": "NJ-B3-203",
+   "beds": 1,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1390033
+  },
+  {
+   "unit": "NJ-B2-012",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1417573
+  },
+  {
+   "unit": "NJ-B3-005",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1445113
+  },
+  {
+   "unit": "NJ-B3-003",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1445113
+  },
+  {
+   "unit": "NJ-B3-303",
+   "beds": 1,
+   "type": "Apartment",
+   "view": "Sea View",
+   "price": 1467553
+  },
+  {
+   "unit": "NJ-B3-502",
+   "beds": 1,
+   "type": "Apartment",
+   "view": "Sea View",
+   "price": 1467553
+  },
+  {
+   "unit": "NJ-B3-001",
+   "beds": 1,
+   "type": "Loft",
+   "view": "Community View",
+   "price": 1625652
+  },
+  {
+   "unit": "NJ-B3-301",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Sea View",
+   "price": 2365777
+  },
+  {
+   "unit": "NJ-B2-102",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1878777
+  },
+  {
+   "unit": "NJ-B2-103",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1878777
+  },
+  {
+   "unit": "NJ-B2-105",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1878777
+  },
+  {
+   "unit": "NJ-B3-104",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1913777
+  },
+  {
+   "unit": "NJ-B3-102",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1913777
+  },
+  {
+   "unit": "NJ-B3-105",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1913777
+  },
+  {
+   "unit": "NJ-B2-202",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1966777
+  },
+  {
+   "unit": "NJ-B2-203",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1966777
+  },
+  {
+   "unit": "NJ-B2-205",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1966777
+  },
+  {
+   "unit": "NJ-B3-002",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1997777
+  },
+  {
+   "unit": "NJ-B3-004",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 1997777
+  },
+  {
+   "unit": "NJ-B3-204",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2002777
+  },
+  {
+   "unit": "NJ-B3-205",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2002777
+  },
+  {
+   "unit": "NJ-B3-202",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2002777
+  },
+  {
+   "unit": "NJ-B2-101",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2049777
+  },
+  {
+   "unit": "NJ-B3-101",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2085777
+  },
+  {
+   "unit": "NJ-B3-106",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2085777
+  },
+  {
+   "unit": "NJ-B2-201",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2143777
+  },
+  {
+   "unit": "NJ-B2-206",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2143777
+  },
+  {
+   "unit": "NJ-B3-302",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Sea View",
+   "price": 2177777
+  },
+  {
+   "unit": "NJ-B3-304",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Sea View",
+   "price": 2177777
+  },
+  {
+   "unit": "NJ-B3-305",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Sea View",
+   "price": 2177777
+  },
+  {
+   "unit": "NJ-B3-501",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Sea View",
+   "price": 2221333
+  },
+  {
+   "unit": "NJ-B3-201",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2181777
+  },
+  {
+   "unit": "NJ-B3-206",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2181777
+  },
+  {
+   "unit": "NJ-B3-006",
+   "beds": 2,
+   "type": "Apartment",
+   "view": "Community View",
+   "price": 2183777
+  }
+ ],
+ "wilds": [
+  {
+   "unit": "B3-03-06",
+   "beds": 1,
+   "sqm": 80.48,
+   "sqft": 866.3,
+   "price": 1645963
+  },
+  {
+   "unit": "B2-02-04",
+   "beds": 1,
+   "sqm": 86.4,
+   "sqft": 930.0,
+   "price": 1673700
+  },
+  {
+   "unit": "B3-04-07",
+   "beds": 1,
+   "sqm": 80.3,
+   "sqft": 864.3,
+   "price": 1678002
+  },
+  {
+   "unit": "B3-04-06",
+   "beds": 1,
+   "sqm": 80.48,
+   "sqft": 866.3,
+   "price": 1679532
+  },
+  {
+   "unit": "B2-04-06",
+   "beds": 1,
+   "sqm": 81.12,
+   "sqft": 873.2,
+   "price": 1688750
+  },
+  {
+   "unit": "B2-04-07",
+   "beds": 1,
+   "sqm": 74.22,
+   "sqft": 798.9,
+   "price": 1700136
+  },
+  {
+   "unit": "B3-06-07",
+   "beds": 1,
+   "sqm": 80.34,
+   "sqft": 864.8,
+   "price": 1707174
+  },
+  {
+   "unit": "B3-06-06",
+   "beds": 1,
+   "sqm": 80.44,
+   "sqft": 865.8,
+   "price": 1707276
+  },
+  {
+   "unit": "B3-09-07",
+   "beds": 1,
+   "sqm": 80.34,
+   "sqft": 864.8,
+   "price": 1730031
+  },
+  {
+   "unit": "B2-06-03",
+   "beds": 1,
+   "sqm": 87.49,
+   "sqft": 941.7,
+   "price": 1735100
+  },
+  {
+   "unit": "B2-07-04",
+   "beds": 1,
+   "sqm": 86.41,
+   "sqft": 930.1,
+   "price": 1735500
+  },
+  {
+   "unit": "B3-11-07",
+   "beds": 1,
+   "sqm": 80.34,
+   "sqft": 864.8,
+   "price": 1741900
+  },
+  {
+   "unit": "B2-04-11",
+   "beds": 2,
+   "sqm": 133.37,
+   "sqft": 1435.6,
+   "price": 2582028
+  },
+  {
+   "unit": "B1-04-09",
+   "beds": 2,
+   "sqm": 133.31,
+   "sqft": 1434.9,
+   "price": 3016608
+  },
+  {
+   "unit": "B1-05-11",
+   "beds": 2,
+   "sqm": 133.31,
+   "sqft": 1434.9,
+   "price": 3025300
+  },
+  {
+   "unit": "B1-06-08",
+   "beds": 2,
+   "sqm": 133.63,
+   "sqft": 1438.4,
+   "price": 3047877
+  },
+  {
+   "unit": "B1-06-09",
+   "beds": 2,
+   "sqm": 133.31,
+   "sqft": 1434.9,
+   "price": 3048900
+  },
+  {
+   "unit": "B1-07-08",
+   "beds": 2,
+   "sqm": 133.31,
+   "sqft": 1434.9,
+   "price": 3087963
+  },
+  {
+   "unit": "B1-08-05",
+   "beds": 2,
+   "sqm": 133.31,
+   "sqft": 1434.9,
+   "price": 3127162
+  },
+  {
+   "unit": "B1-09-08",
+   "beds": 2,
+   "sqm": 133.31,
+   "sqft": 1434.9,
+   "price": 3135399
+  },
+  {
+   "unit": "B1-10-05",
+   "beds": 2,
+   "sqm": 133.31,
+   "sqft": 1434.9,
+   "price": 3174632
+  }
+ ],
+ "sh2": [
+  {
+   "unit": "104",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 635,
+   "price": 899000,
+   "list_price": 1057647,
+   "psf": 1416,
+   "view": "Road view"
+  },
+  {
+   "unit": "105",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 635,
+   "price": 899000,
+   "list_price": 1057647,
+   "psf": 1416,
+   "view": "Road view"
+  },
+  {
+   "unit": "106",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 632,
+   "price": 899000,
+   "list_price": 1057647,
+   "psf": 1422,
+   "view": "Road view"
+  },
+  {
+   "unit": "108",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 635,
+   "price": 899000,
+   "list_price": 1057647,
+   "psf": 1416,
+   "view": "Road view"
+  },
+  {
+   "unit": "109",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 638,
+   "price": 899000,
+   "list_price": 1057647,
+   "psf": 1409,
+   "view": "Road view"
+  },
+  {
+   "unit": "110",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 636,
+   "price": 899000,
+   "list_price": 1057647,
+   "psf": 1414,
+   "view": "Road view"
+  },
+  {
+   "unit": "111",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 637,
+   "price": 899000,
+   "list_price": 1057647,
+   "psf": 1411,
+   "view": "Road view"
+  },
+  {
+   "unit": "107",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 640,
+   "price": 909000,
+   "list_price": 1069412,
+   "psf": 1420,
+   "view": "Road view"
+  },
+  {
+   "unit": "112",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 664,
+   "price": 909000,
+   "list_price": 1069412,
+   "psf": 1369,
+   "view": "Road view"
+  },
+  {
+   "unit": "113",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 666,
+   "price": 909000,
+   "list_price": 1069412,
+   "psf": 1365,
+   "view": "Road view"
+  },
+  {
+   "unit": "305",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 636,
+   "price": 919000,
+   "list_price": 1081176,
+   "psf": 1445,
+   "view": "Road view"
+  },
+  {
+   "unit": "306",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 627,
+   "price": 919000,
+   "list_price": 1081176,
+   "psf": 1466,
+   "view": "Road view"
+  },
+  {
+   "unit": "307",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 640,
+   "price": 919000,
+   "list_price": 1081176,
+   "psf": 1436,
+   "view": "Road view"
+  },
+  {
+   "unit": "309",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 635,
+   "price": 919000,
+   "list_price": 1081176,
+   "psf": 1447,
+   "view": "Road view"
+  },
+  {
+   "unit": "310",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 614,
+   "price": 919000,
+   "list_price": 1081176,
+   "psf": 1497,
+   "view": "Road view"
+  },
+  {
+   "unit": "311",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 612,
+   "price": 919000,
+   "list_price": 1081176,
+   "psf": 1502,
+   "view": "Road view"
+  },
+  {
+   "unit": "312",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 639,
+   "price": 919000,
+   "list_price": 1081176,
+   "psf": 1438,
+   "view": "Road view"
+  },
+  {
+   "unit": "313",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 639,
+   "price": 919000,
+   "list_price": 1081176,
+   "psf": 1438,
+   "view": "Road view"
+  },
+  {
+   "unit": "308",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 642,
+   "price": 929000,
+   "list_price": 1092941,
+   "psf": 1447,
+   "view": "Road view"
+  },
+  {
+   "unit": "314",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 644,
+   "price": 929000,
+   "list_price": 1092941,
+   "psf": 1443,
+   "view": "Road view"
+  },
+  {
+   "unit": "505",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 634,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1481,
+   "view": "Road view"
+  },
+  {
+   "unit": "506",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 632,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1486,
+   "view": "Road view"
+  },
+  {
+   "unit": "507",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 639,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1469,
+   "view": "Road view"
+  },
+  {
+   "unit": "509",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 634,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1481,
+   "view": "Road view"
+  },
+  {
+   "unit": "510",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 635,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1479,
+   "view": "Road view"
+  },
+  {
+   "unit": "511",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 636,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1476,
+   "view": "Road view"
+  },
+  {
+   "unit": "512",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 636,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1476,
+   "view": "Road view"
+  },
+  {
+   "unit": "513",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 640,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1467,
+   "view": "Road view"
+  },
+  {
+   "unit": "514",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 638,
+   "price": 939000,
+   "list_price": 1104706,
+   "psf": 1472,
+   "view": "Road view"
+  },
+  {
+   "unit": "508",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 642,
+   "price": 949000,
+   "list_price": 1116471,
+   "psf": 1478,
+   "view": "Road view"
+  },
+  {
+   "unit": "101",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 618,
+   "price": 949000,
+   "list_price": 1116471,
+   "psf": 1536,
+   "view": "Pool View"
+  },
+  {
+   "unit": "102",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 638,
+   "price": 949000,
+   "list_price": 1116471,
+   "psf": 1487,
+   "view": "Pool View"
+  },
+  {
+   "unit": "114",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 608,
+   "price": 949000,
+   "list_price": 1116471,
+   "psf": 1561,
+   "view": "Pool View"
+  },
+  {
+   "unit": "103",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 671,
+   "price": 959000,
+   "list_price": 1128235,
+   "psf": 1429,
+   "view": "Pool View"
+  },
+  {
+   "unit": "301",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 610,
+   "price": 969000,
+   "list_price": 1140000,
+   "psf": 1589,
+   "view": "Pool View"
+  },
+  {
+   "unit": "302",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 618,
+   "price": 969000,
+   "list_price": 1140000,
+   "psf": 1568,
+   "view": "Pool View"
+  },
+  {
+   "unit": "315",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 607,
+   "price": 969000,
+   "list_price": 1140000,
+   "psf": 1596,
+   "view": "Pool View"
+  },
+  {
+   "unit": "303",
+   "floor": "3rd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 671,
+   "price": 979000,
+   "list_price": 1151765,
+   "psf": 1459,
+   "view": "Pool View"
+  },
+  {
+   "unit": "501",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 618,
+   "price": 989000,
+   "list_price": 1163529,
+   "psf": 1600,
+   "view": "Pool View"
+  },
+  {
+   "unit": "502",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 638,
+   "price": 989000,
+   "list_price": 1163529,
+   "psf": 1550,
+   "view": "Pool View"
+  },
+  {
+   "unit": "515",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 607,
+   "price": 989000,
+   "list_price": 1163529,
+   "psf": 1629,
+   "view": "Pool View"
+  }
+ ],
+ "dt1": [
+  {
+   "unit": "101",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1069000,
+   "list_price": 1257647,
+   "psf": 1926,
+   "view": "Pool View"
+  },
+  {
+   "unit": "103",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 568,
+   "price": 1069000,
+   "list_price": 1257647,
+   "psf": 1882,
+   "view": "Pool View"
+  },
+  {
+   "unit": "406",
+   "floor": "4th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1069000,
+   "list_price": 1257647,
+   "psf": 1827,
+   "view": "Community View"
+  },
+  {
+   "unit": "407",
+   "floor": "4th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 584,
+   "price": 1069000,
+   "list_price": 1257647,
+   "psf": 1830,
+   "view": "Community View"
+  },
+  {
+   "unit": "506",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1079000,
+   "list_price": 1269412,
+   "psf": 1844,
+   "view": "Community View"
+  },
+  {
+   "unit": "507",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 584,
+   "price": 1079000,
+   "list_price": 1269412,
+   "psf": 1848,
+   "view": "Community View"
+  },
+  {
+   "unit": "201",
+   "floor": "2nd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1079000,
+   "list_price": 1269412,
+   "psf": 1944,
+   "view": "Pool View"
+  },
+  {
+   "unit": "203",
+   "floor": "2nd",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 568,
+   "price": 1079000,
+   "list_price": 1269412,
+   "psf": 1900,
+   "view": "Pool View"
+  },
+  {
+   "unit": "606",
+   "floor": "6th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1089000,
+   "list_price": 1281176,
+   "psf": 1862,
+   "view": "Community View"
+  },
+  {
+   "unit": "401",
+   "floor": "4th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1099000,
+   "list_price": 1292941,
+   "psf": 1980,
+   "view": "Pool View"
+  },
+  {
+   "unit": "404",
+   "floor": "4th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1099000,
+   "list_price": 1292941,
+   "psf": 1942,
+   "view": "Pool View"
+  },
+  {
+   "unit": "806",
+   "floor": "8th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1109000,
+   "list_price": 1304706,
+   "psf": 1896,
+   "view": "Community View"
+  },
+  {
+   "unit": "501",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1109000,
+   "list_price": 1304706,
+   "psf": 1998,
+   "view": "Pool View"
+  },
+  {
+   "unit": "504",
+   "floor": "5th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1109000,
+   "list_price": 1304706,
+   "psf": 1959,
+   "view": "Pool View"
+  },
+  {
+   "unit": "102",
+   "floor": "1st",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 651,
+   "price": 1119000,
+   "list_price": 1316471,
+   "psf": 1719,
+   "view": "Pool View"
+  },
+  {
+   "unit": "601",
+   "floor": "6th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1119000,
+   "list_price": 1316471,
+   "psf": 2016,
+   "view": "Pool View"
+  },
+  {
+   "unit": "604",
+   "floor": "6th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1119000,
+   "list_price": 1316471,
+   "psf": 1977,
+   "view": "Pool View"
+  },
+  {
+   "unit": "906",
+   "floor": "9th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1119000,
+   "list_price": 1316471,
+   "psf": 1913,
+   "view": "Community View"
+  },
+  {
+   "unit": "701",
+   "floor": "7th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1129000,
+   "list_price": 1328235,
+   "psf": 2034,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1106",
+   "floor": "11th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1134000,
+   "list_price": 1334118,
+   "psf": 1938,
+   "view": "Community View"
+  },
+  {
+   "unit": "1107",
+   "floor": "11th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 584,
+   "price": 1134000,
+   "list_price": 1334118,
+   "psf": 1942,
+   "view": "Community View"
+  },
+  {
+   "unit": "804",
+   "floor": "8th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1139000,
+   "list_price": 1340000,
+   "psf": 2012,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1206",
+   "floor": "12th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1139000,
+   "list_price": 1340000,
+   "psf": 1947,
+   "view": "Community View"
+  },
+  {
+   "unit": "1207",
+   "floor": "12th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 584,
+   "price": 1139000,
+   "list_price": 1340000,
+   "psf": 1950,
+   "view": "Community View"
+  },
+  {
+   "unit": "1306",
+   "floor": "13th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1144000,
+   "list_price": 1345882,
+   "psf": 1956,
+   "view": "Community View"
+  },
+  {
+   "unit": "1307",
+   "floor": "13th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 584,
+   "price": 1144000,
+   "list_price": 1345882,
+   "psf": 1959,
+   "view": "Community View"
+  },
+  {
+   "unit": "901",
+   "floor": "9th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1149000,
+   "list_price": 1351765,
+   "psf": 2070,
+   "view": "Pool View"
+  },
+  {
+   "unit": "904",
+   "floor": "9th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1149000,
+   "list_price": 1351765,
+   "psf": 2030,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1506",
+   "floor": "15th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1154000,
+   "list_price": 1357647,
+   "psf": 1973,
+   "view": "Community View"
+  },
+  {
+   "unit": "1001",
+   "floor": "10th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1159000,
+   "list_price": 1363529,
+   "psf": 2088,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1004",
+   "floor": "10th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1159000,
+   "list_price": 1363529,
+   "psf": 2048,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1606",
+   "floor": "16th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 585,
+   "price": 1159000,
+   "list_price": 1363529,
+   "psf": 1981,
+   "view": "Community View"
+  },
+  {
+   "unit": "1101",
+   "floor": "11th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1164000,
+   "list_price": 1369412,
+   "psf": 2097,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1104",
+   "floor": "11th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1164000,
+   "list_price": 1369412,
+   "psf": 2057,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1707",
+   "floor": "17th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 584,
+   "price": 1164000,
+   "list_price": 1369412,
+   "psf": 1993,
+   "view": "Community View"
+  },
+  {
+   "unit": "1201",
+   "floor": "12th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1169000,
+   "list_price": 1375294,
+   "psf": 2106,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1204",
+   "floor": "12th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1169000,
+   "list_price": 1375294,
+   "psf": 2065,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1301",
+   "floor": "13th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1174000,
+   "list_price": 1381176,
+   "psf": 2115,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1304",
+   "floor": "13th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1174000,
+   "list_price": 1381176,
+   "psf": 2074,
+   "view": "Pool View"
+  },
+  {
+   "unit": "809",
+   "floor": "8th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1179000,
+   "list_price": 1387059,
+   "psf": 1923,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1401",
+   "floor": "14th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 555,
+   "price": 1179000,
+   "list_price": 1387059,
+   "psf": 2124,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1501",
+   "floor": "15th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 550,
+   "price": 1184000,
+   "list_price": 1392941,
+   "psf": 2153,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1504",
+   "floor": "15th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1184000,
+   "list_price": 1392941,
+   "psf": 2092,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1604",
+   "floor": "16th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1189000,
+   "list_price": 1398824,
+   "psf": 2101,
+   "view": "Pool View"
+  },
+  {
+   "unit": "909",
+   "floor": "9th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1189000,
+   "list_price": 1398824,
+   "psf": 1940,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1701",
+   "floor": "17th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 550,
+   "price": 1194000,
+   "list_price": 1404706,
+   "psf": 2171,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1704",
+   "floor": "17th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 566,
+   "price": 1194000,
+   "list_price": 1404706,
+   "psf": 2110,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1009",
+   "floor": "10th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1199000,
+   "list_price": 1410588,
+   "psf": 1956,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1405",
+   "floor": "14th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 604,
+   "price": 1199000,
+   "list_price": 1410588,
+   "psf": 1985,
+   "view": "Community View"
+  },
+  {
+   "unit": "1109",
+   "floor": "11th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1204000,
+   "list_price": 1416471,
+   "psf": 1964,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1003",
+   "floor": "10th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1209000,
+   "list_price": 1422353,
+   "psf": 1972,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1202",
+   "floor": "12th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 601,
+   "price": 1209000,
+   "list_price": 1422353,
+   "psf": 2012,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1209",
+   "floor": "12th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1209000,
+   "list_price": 1422353,
+   "psf": 1972,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1103",
+   "floor": "11th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1214000,
+   "list_price": 1428235,
+   "psf": 1980,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1302",
+   "floor": "13th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 601,
+   "price": 1214000,
+   "list_price": 1428235,
+   "psf": 2020,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1203",
+   "floor": "12th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1219000,
+   "list_price": 1434118,
+   "psf": 1989,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1303",
+   "floor": "13th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1224000,
+   "list_price": 1440000,
+   "psf": 1997,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1502",
+   "floor": "15th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 601,
+   "price": 1224000,
+   "list_price": 1440000,
+   "psf": 2037,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1509",
+   "floor": "15th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1224000,
+   "list_price": 1440000,
+   "psf": 1997,
+   "view": "Amenity View"
+  },
+  {
+   "unit": "1403",
+   "floor": "14th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 608,
+   "price": 1229000,
+   "list_price": 1445882,
+   "psf": 2021,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1503",
+   "floor": "15th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1234000,
+   "list_price": 1451765,
+   "psf": 2013,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1603",
+   "floor": "16th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1239000,
+   "list_price": 1457647,
+   "psf": 2021,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1703",
+   "floor": "17th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 613,
+   "price": 1244000,
+   "list_price": 1463529,
+   "psf": 2029,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1711",
+   "floor": "17th",
+   "beds": 1,
+   "type": "1 Bedroom",
+   "sqft": 616,
+   "price": 1244000,
+   "list_price": 1463529,
+   "psf": 2019,
+   "view": "Pool View"
+  },
+  {
+   "unit": "405",
+   "floor": "4th",
+   "beds": 2,
+   "type": "2 Bedroom",
+   "sqft": 944,
+   "price": 1459000,
+   "list_price": 1716471,
+   "psf": 1546,
+   "view": "Pool View"
+  },
+  {
+   "unit": "705",
+   "floor": "7th",
+   "beds": 2,
+   "type": "2 Bedroom",
+   "sqft": 944,
+   "price": 1489000,
+   "list_price": 1751765,
+   "psf": 1577,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1105",
+   "floor": "11th",
+   "beds": 2,
+   "type": "2 Bedroom",
+   "sqft": 944,
+   "price": 1524000,
+   "list_price": 1792941,
+   "psf": 1614,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1305",
+   "floor": "13th",
+   "beds": 2,
+   "type": "2 Bedroom",
+   "sqft": 944,
+   "price": 1534000,
+   "list_price": 1804706,
+   "psf": 1625,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1505",
+   "floor": "15th",
+   "beds": 2,
+   "type": "2 Bedroom",
+   "sqft": 944,
+   "price": 1544000,
+   "list_price": 1816471,
+   "psf": 1636,
+   "view": "Pool View"
+  },
+  {
+   "unit": "1605",
+   "floor": "16th",
+   "beds": 2,
+   "type": "2 Bedroom",
+   "sqft": 944,
+   "price": 1549000,
+   "list_price": 1822353,
+   "psf": 1641,
+   "view": "Pool View"
+  },
+  {
+   "unit": "610",
+   "floor": "6th",
+   "beds": 2,
+   "type": "2 Bedroom + S",
+   "sqft": 1027,
+   "price": 1579000,
+   "list_price": 1857647,
+   "psf": 1537,
+   "view": "Pool View"
+  }
+ ]
+}

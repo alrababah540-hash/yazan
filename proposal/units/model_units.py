@@ -15,10 +15,10 @@ def naseem_sched():   # [D] IMKAN 40:60 — 10% signing, 30% construction, 60% c
     return [(0, .10)] + [(m, .05) for m in (3, 6, 9, 12, 15, 18)] + [(19, .60)]
 def wilds_sched():    # [Q] Aldar offer 9 Nov 2026 — 10% booking, 40% construction, 50% handover
     return [(0, .10)] + [(m, .05) for m in (11, 14, 17, 20, 23, 26, 29, 32)] + [(41, .50)]
-def dt1_sched():      # [Q] SAMANA SO-563279 — 10% + 1% x 70 months + 5% at months 6, 12, 18, 24
-    return sorted([(0, .10)] + [(m, .01) for m in range(1, 71)] + [(m, .05) for m in (6, 12, 18, 24)])
-def sh2_sched():      # [A] SAMANA standard structure (factbook): 10% + 5% (m6) + 5% (m12) + 1% x 80 months
-    return sorted([(0, .10), (6, .05), (12, .05)] + [(m, .01) for m in range(1, 81)])
+def dt1_sched():      # [D] advisor, 14 Dec 2026: SAMANA 10/90 — 10% at booking, 90% in equal monthly payments over 70 months
+    return [(0, .10)] + [(m, .90 / 70) for m in range(1, 71)]
+def sh2_sched():      # [D] advisor, 14 Dec 2026: SAMANA 10/90 — 10% at booking, 90% in equal monthly payments over 80 months
+    return [(0, .10)] + [(m, .90 / 80) for m in range(1, 81)]
 
 n1, n2 = low('naseem', 1), low('naseem', 2)
 w1 = next(u for u in AV['wilds'] if u['unit'] == 'B2-02-04')   # unit priced in the Aldar offer of 9 Nov 2026
@@ -45,13 +45,13 @@ M.P = {
                 price_src='[Q] Aldar offer 9 Nov 2026; Aldar price book', rent={'cons': 80_000, 'base': 90_000, 'opt': 100_000},
                 rent_src='[M] Majan 2 BR ≈ AED 85k average; 2026 contracts AED 76–100k (Property Finder, Bhomes)'),
  'dt1_1': dict(SAM, name='SAMANA Downtown One', short='Downtown One 1 BR', unit=f"1 BR, {d1['view'].lower()}", unit_no=d1['unit'], sqft=d1['sqft'],
-               price=d1['price'], price_src='[D] SAMANA availability 7 Dec 2026 (15% off list)', handover_m=35, sched=dt1_sched(), plan_src='[Q] SAMANA SO-563279 structure',
+               price=d1['price'], price_src='[D] SAMANA availability 7 Dec 2026 (15% off list)', handover_m=35, sched=dt1_sched(), plan_src='[D] SAMANA 10/90 over 70 months',
                rent={'cons': 50_000, 'base': 58_000, 'opt': 65_000}, rent_src='[M] Downtown Jebel Ali 1 BR: listings avg ≈ AED 60–65k; 2026 contracts AED 49–68k'),
  'dt1_2': dict(SAM, name='SAMANA Downtown One', short='Downtown One 2 BR', unit=f"2 BR, {d2['view'].lower()}", unit_no=d2['unit'], sqft=d2['sqft'],
-               price=d2['price'], price_src='[D] SAMANA availability 7 Dec 2026 (15% off list)', handover_m=35, sched=dt1_sched(), plan_src='[Q] SAMANA SO-563279 structure',
+               price=d2['price'], price_src='[D] SAMANA availability 7 Dec 2026 (15% off list)', handover_m=35, sched=dt1_sched(), plan_src='[D] SAMANA 10/90 over 70 months',
                rent={'cons': 65_000, 'base': 72_000, 'opt': 80_000}, rent_src='[M] Suburbia 2 BR contracts 2026: AED 68,250–79,000'),
  'sh2_1': dict(SAM, name='SAMANA South Haven 2', short='South Haven 2 1 BR', unit=f"1 BR, {s1['view'].lower()}", unit_no=s1['unit'], sqft=s1['sqft'],
-               price=s1['price'], price_src='[D] SAMANA availability 7 Dec 2026 (15% off list)', handover_m=32, sched=sh2_sched(), plan_src='[A] SAMANA standard 10/5/5 + 1% x 80',
+               price=s1['price'], price_src='[D] SAMANA availability 7 Dec 2026 (15% off list)', handover_m=32, sched=sh2_sched(), plan_src='[D] SAMANA 10/90 over 80 months',
                sc_psf=12, sc_src='[M] Dubai South ≈ AED 6–14/sq ft',
                rent={'cons': 45_000, 'base': 52_000, 'opt': 60_000}, rent_src='[M] Dubai South 1 BR ≈ AED 50k (Property Finder 12-month average); contracts AED 44–57k'),
 }

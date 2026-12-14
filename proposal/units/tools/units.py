@@ -43,20 +43,19 @@ S_['u-cover'] = s('u-cover', f'''<div class="bg fadein" style="background-image:
 # ---------- at a glance
 INFO = {'naseem': ('Naseem AlJurf', 'IMKAN · AlJurf, Abu Dhabi', 'Q2–Q3 2028', '40 / 60', '10% · 30% construction · 60% at handover', 'Abu Dhabi registration 2%', 'IMKAN availability list'),
         'wilds': ('The Wilds Residences', 'Aldar × Dubai Holding · Dubai', 'June 2030', '50 / 50', '10% · 40% construction · 50% at handover', '4% DLD waived (Aldar offer) · 2% back at handover', 'Aldar price book, inventory 30 Oct 2026'),
-        'dt1': ('SAMANA Downtown One', 'SAMANA · Downtown Jebel Ali', 'Dec 2029', '65 / 35', '10% · 1% a month × 70 · four × 5%', 'DLD 4% + AED 4,200', 'SAMANA inventory 7 Dec 2026'),
-        'sh2': ('SAMANA South Haven 2', 'SAMANA · Dubai South', 'Sep 2029', '≈ 64 / 36', '10% · 5% · 5% · 1% a month × 80 (to confirm)', 'DLD 4% + AED 4,200', 'SAMANA inventory 7 Dec 2026')}
+        'dt1': ('SAMANA Downtown One', 'SAMANA · Downtown Jebel Ali', 'Dec 2029', '10 / 90', '10% at booking · 90% in monthly payments over 70 months', 'DLD 4% + AED 4,200', 'SAMANA inventory 7 Dec 2026'),
+        'sh2': ('SAMANA South Haven 2', 'SAMANA · Dubai South', 'Sep 2029', '10 / 90', '10% at booking · 90% in monthly payments over 80 months', 'DLD 4% + AED 4,200', 'SAMANA inventory 7 Dec 2026')}
 def rng(k, b):
     st = R['_avail'][k][str(b)]
     if not st:
-        return '<span class="s">None available</span>'
-    psf = f'<br><span class="s">AED {a(st["psf_min"])}–{a(st["psf_max"])}/sq ft</span>' if st['psf_min'] else '<br><span class="s">area not on list</span>'
-    return f'<b>{st["n"]} units</b> · AED {m(st["min"])}–{m(st["max"])}{psf}'
+        return '<span class="s">Sold out</span>'
+    return f'<span class="s">From</span> <b style="color:var(--ink);font-size:26px">AED {m(st["min"])}</b><br><span class="s">wide choice of units</span>'
 rows = ''.join(f'''<tr><td><div style="height:6px;width:60px;background:{COLL[k]};border-radius:3px;margin-bottom:10px"></div><b style="color:var(--ink);font-size:24px">{INFO[k][0]}</b><br><span class="s">{INFO[k][1]}</span></td>
 <td>{rng(k, 1)}</td><td>{rng(k, 2)}</td><td><b>{INFO[k][2]}</b></td><td><b>{INFO[k][3]}</b><br><span class="s">{INFO[k][4]}</span></td><td>{INFO[k][5]}</td></tr>''' for k in ['naseem', 'wilds', 'dt1', 'sh2'])
-S_['u-glance'] = s('u-glance', f'''<p class="k rise">At a glance</p><h2 class="rise d1" style="margin-bottom:22px">What is available today, and how it is paid</h2>
+S_['u-glance'] = s('u-glance', f'''<p class="k rise">At a glance</p><h2 class="rise d1" style="margin-bottom:22px">Many units available today, and how they are paid</h2>
 <table class="ed rise d2"><thead><tr><th style="width:340px">Project</th><th>1 bedroom</th><th>2 bedroom</th><th style="width:170px">Handover</th><th style="width:330px">Payment plan</th><th style="width:260px">Fees on top</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="s rise d3" style="margin-top:22px">South Haven 2 has only 1-bedroom units left. Naseem’s list gives no unit areas, so price per sq ft is not shown for it.</p>''', '',
-'Sources: IMKAN availability list; Aldar price book (23 Nov 2026, inventory retained from 30 Oct) and Aldar offer of 9 Nov 2026; SAMANA inventory of 7 Dec 2026 with 15% discount applied.')
+<p class="s rise d3" style="margin-top:22px">Starting prices for one- and two-bedroom apartments. South Haven 2 is now one-bedroom only. Ask for the unit that fits your budget, floor and view.</p>''', '',
+'Starting prices from current developer availability (SAMANA prices after its 15% discount). Availability changes daily: confirm the unit before reserving.')
 
 # ---------- price lists
 def plist(id, k, kick, title, cols, rowsfn, groups, note, picks, sm=False):
@@ -111,6 +110,9 @@ S_['u-sh2-list'] = plist('u-sh2-list', 'sh2', 'SAMANA South Haven 2 · SAMANA in
 
 # ---------- payment plan + cost examples
 def plan(id, k, ph, kick, title, segs, plan_note, keys, extra=''):
+    av = R['_avail'][k]
+    frm = ' · '.join(f'{b} BR from <b style="color:var(--ink)">AED {m(av[str(b)]["min"])}</b>' for b in (1, 2) if av[str(b)])
+    frm = f'<p class="rise d1" style="font-size:26px;margin:-6px 0 22px">Many units available · {frm}</p>'
     bar = ''.join(f'<div style="width:{w}%;background:{c};color:{tc};display:flex;flex-direction:column;justify-content:center;padding:0 16px"><b style="font:700 30px/1 \'Plus Jakarta Sans\',Arial">{p}</b><span style="font-size:17px;margin-top:6px">{t}</span></div>' for w, c, tc, p, t in segs)
     def col(key):
         r = R[key]
@@ -121,10 +123,10 @@ def plan(id, k, ph, kick, title, segs, plan_note, keys, extra=''):
                  ('At handover', f'AED {a(r["at_handover"])}' + (f' <span class="s">(−{a(r["rebate"])} rebate)</span>' if r['rebate'] else '')),
                  ('After handover', 'None' if not r['after_handover'] else f'AED {a(r["after_handover"])} <span class="s">over {r["after_handover_years"]:.1f} yrs</span>'),
                  ('<b>Total cost</b>', f'<b>AED {a(r["total_cost"])}</b>')]
-        return f'<div><p class="colh">{r["short"].split(" ")[-2] + " " + r["short"].split(" ")[-1]} · lowest-priced example</p><table class="ed"><tbody>' + ''.join(f'<tr><th style="width:250px">{x}</th><td class="tn">{y}</td></tr>' for x, y in rows_) + '</tbody></table></div>'
+        return f'<div><p class="colh">{r["short"].split(" ")[-2] + " " + r["short"].split(" ")[-1]} · example</p><table class="ed"><tbody>' + ''.join(f'<tr><th style="width:250px">{x}</th><td class="tn">{y}</td></tr>' for x, y in rows_) + '</tbody></table></div>'
     cols_ = ''.join(col(x) for x in keys)
     return s(id, f'''<div class="ph fadein" style="left:0;top:0;width:430px;height:1080px;background-image:url({img(ph)})"></div>
-<div style="margin-left:380px;margin-top:auto;margin-bottom:auto"><p class="k rise">{kick}</p><h2 class="rise d1" style="font-size:48px;margin-bottom:22px">{title}</h2>
+<div style="margin-left:380px;margin-top:auto;margin-bottom:auto"><p class="k rise">{kick}</p><h2 class="rise d1" style="font-size:48px;margin-bottom:22px">{title}</h2>{frm}
 <div class="rise d2" style="display:flex;height:96px;border-radius:8px;overflow:hidden;gap:3px">{bar}</div>
 <p class="s rise d2" style="margin-top:10px">{plan_note}</p>
 <div class="rise d3" style="display:grid;grid-template-columns:repeat({len(keys)},minmax(0,1fr));gap:40px;margin-top:24px">{cols_}</div>{extra}</div>''', '', '', None, 'left:476px')
@@ -132,17 +134,16 @@ def plan(id, k, ph, kick, title, segs, plan_note, keys, extra=''):
 S1, S2, S3 = '#0D4C57', '#2C6E78', '#E6DDCF'
 S_['u-naseem-plan'] = plan('u-naseem-plan', 'naseem', 'n_beach', 'Naseem AlJurf · Payment plan', 'Pay 40% while it is built, 60% at handover',
     [(10, S1, '#fff', '10%', 'signing'), (30, S2, '#fff', '30%', 'during construction'), (60, S3, '#142629', '60%', 'at handover · nothing after')],
-    'IMKAN 40:60 plan. Abu Dhabi registration 2% at signing (who pays it: to confirm). Areas not on the list.', ['naseem1', 'naseem2'])
+    'IMKAN 40:60 plan. Abu Dhabi registration 2% at signing.', ['naseem1', 'naseem2'])
 S_['u-wilds-plan'] = plan('u-wilds-plan', 'wilds', 'w_stream', 'The Wilds Residences · Payment plan', 'Half during construction, half at handover',
     [(10, S1, '#fff', '10%', 'booking'), (40, S2, '#fff', '40%', 'during construction'), (50, S3, '#142629', '50%', 'at handover · nothing after')],
     'Aldar offer of 9 Nov 2026: 10/40/50, DLD 4% waived, 2% rebate at handover, valid while units last. The price book shows a 65/35 factsheet plan with 5% down: the current offer governs.', ['wilds1', 'wilds2'])
-S_['u-dt1-plan'] = plan('u-dt1-plan', 'dt1', 'd_tower', 'SAMANA Downtown One · Payment plan', '65% before handover, 35% in monthly payments after',
-    [(10, S1, '#fff', '10%', 'booking'), (55, S2, '#fff', '55%', '1% a month + four 5% payments'), (35, S3, '#142629', '35%', '1% a month after handover')],
-    'Structure of SAMANA quotation SO-563279 (11 Dec 2026): 10% down, 1% a month for 70 months, plus 5% at months 6, 12, 18 and 24. DLD 4% + AED 4,200 at booking.', ['dt1_1', 'dt1_2'])
-S_['u-sh2-plan'] = plan('u-sh2-plan', 'sh2', 's_aerial', 'SAMANA South Haven 2 · Payment plan', 'Small monthly payments, about a third after handover',
-    [(10, S1, '#fff', '10%', 'booking'), (54, S2, '#fff', '≈ 54%', '5% + 5% + 1% a month'), (36, S3, '#142629', '≈ 36%', '1% a month after handover')],
-    'SAMANA’s standard structure (10% + 5% + 5% + 1% a month × 80) is assumed: SAMANA has not issued a plan for South Haven 2. Handover Sep 2029 per inventory.', ['sh2_1'],
-    '<div class="verdict rise d4" style="margin-top:26px"><p class="lbl" style="color:var(--gold)">To confirm with SAMANA</p><p style="font-size:22px;margin-top:4px">The payment plan for South Haven 2. All other figures on this page come from the SAMANA inventory.</p></div>')
+S_['u-dt1-plan'] = plan('u-dt1-plan', 'dt1', 'd_tower', 'SAMANA Downtown One · Payment plan', '10% at booking, 90% in monthly payments over 70 months',
+    [(10, S1, '#fff', '10%', 'booking'), (90, S2, '#fff', '90%', 'equal monthly payments over 70 months · continue after handover')],
+    'About 1.3% of the price a month. Handover December 2029; the monthly payments carry on after handover until month 70. DLD 4% + AED 4,200 at booking.', ['dt1_1', 'dt1_2'])
+S_['u-sh2-plan'] = plan('u-sh2-plan', 'sh2', 's_aerial', 'SAMANA South Haven 2 · Payment plan', '10% at booking, 90% in monthly payments over 80 months',
+    [(10, S1, '#fff', '10%', 'booking'), (90, S2, '#fff', '90%', 'equal monthly payments over 80 months · continue after handover')],
+    'About 1.1% of the price a month. Handover September 2029; the monthly payments carry on after handover until month 80. DLD 4% + AED 4,200 at booking.', ['sh2_1'])
 
 # ---------- Aldar promotion on both units
 pr = R['_promo']
@@ -177,7 +178,7 @@ for k in SAMPLES:
 leg = ''.join(f'<span style="display:inline-flex;align-items:center;gap:10px;font-size:19px;color:#D6E2E3;margin-right:28px"><span style="width:20px;height:20px;border-radius:4px;background:{c}"></span>{t}</span>' for c, t in [('#E9F0F0', 'Paid at booking, incl. fees'), ('linear-gradient(90deg,#E2B964,#86C9A6,#72B4E3,#E8917A)', 'During construction'), ('#5E7B80', 'At handover'), ('#2E4549', 'After handover')])
 S_['u-fin-capital'] = s('u-fin-capital', f'''<p class="k rise">Numbers · 1 of 4</p><h2 class="rise d1" style="margin-bottom:24px">How the cash is spread, unit by unit</h2>
 <div class="rise d2" style="display:flex;flex-direction:column;gap:16px">{fr}</div><div class="rise d3" style="margin-top:22px">{leg}</div>''', 'fin',
-'Lowest-priced available unit of each type (The Wilds: the two units priced in Aldar’s offer). Fees included. The Wilds rebate (2%) is paid back at handover and is not netted here.', 'Expora model · same method as the main proposal')
+'Starting-price unit of each type (The Wilds: the two units priced in Aldar’s offer). Fees included. The Wilds rebate (2%) is paid back at handover and is not netted here.', 'Expora model · same method as the main proposal')
 
 yr = ''
 for k in SAMPLES:
@@ -198,10 +199,10 @@ def covrow(k):
 <div style="display:flex;height:56px;border-radius:5px;overflow:hidden"><div style="width:{w * rent / inst:.0f}px;background:{COL[PROJ(k)]};color:#0E1F22;display:flex;align-items:center;padding:0 10px;font:700 18px/1 Inter,Arial;white-space:nowrap">Net rent {a(rent)}</div>
 <div style="flex:1;background:repeating-linear-gradient(135deg,#2E4549 0 10px,#273B3F 10px 20px);display:flex;align-items:center;padding:0 14px;font:700 18px/1 Inter,Arial;color:#fff">You fund AED {a(b['shortfall_yr1'])} · ≈ {a(b['shortfall_yr1'] / 12)} a month</div></div>
 <p class="tn" style="font:700 36px/1 'Plus Jakarta Sans',Arial;color:#fff">{pc(b['cover'], 0)}<span style="font-size:18px;font-weight:500;color:rgba(255,255,255,.6)"> covered</span></p></div>'''
-S_['u-fin-coverage'] = s('u-fin-coverage', f'''<p class="k rise">Numbers · 3 of 4</p><h2 class="rise d1" style="margin-bottom:12px">After handover, the rent covers about a third of SAMANA’s instalments</h2>
+S_['u-fin-coverage'] = s('u-fin-coverage', f'''<p class="k rise">Numbers · 3 of 4</p><h2 class="rise d1" style="margin-bottom:12px">After handover, the rent covers a quarter to a third of the SAMANA monthly payments</h2>
 <p class="rise d1" style="font-size:24px;margin-bottom:36px;max-width:1500px">First full year of rent after handover, base case. Naseem and The Wilds are fully paid at handover, so they have no instalments to cover.</p>
 <div class="rise d2" style="display:flex;flex-direction:column;gap:28px">{covrow('dt1_1')}{covrow('dt1_2')}{covrow('sh2_1')}</div>''', 'fin',
-'Coverage = net rent in months 4–15 after handover ÷ instalments due in the same months. South Haven 2 plan assumed.', 'Expora model')
+'Coverage = net rent in months 4–15 after handover ÷ instalments due in the same months. SAMANA 10/90 plans.', 'Expora model')
 
 rr = ''
 for k in SAMPLES:
@@ -217,19 +218,19 @@ S_['u-fin-returns'] = s('u-fin-returns', f'''<p class="k rise">Numbers · 4 of 4
 'Expora model · scenarios cons 0% / base 3% / opt 6% a year')
 
 # ---------- notes and contact
-notes = [('Availability', 'IMKAN list (undated); Aldar price book 23 Nov 2026 with inventory retained from 30 Oct 2026; SAMANA inventory 7 Dec 2026. Inventory changes daily.'),
+notes = [('Availability', 'Starting prices from IMKAN, Aldar and SAMANA availability lists (December 2026). Availability changes daily.'),
          ('Prices', 'SAMANA prices include its 15% discount. Aldar 1 BR B2-02-04 and 2 BR B2-04-11 match the Aldar offer of 9 Nov 2026.'),
-         ('Areas', 'Naseem areas are not on the IMKAN list; the model uses 700 sq ft (1 BR) and 1,281 sq ft (2 BR) for service charge only.'),
-         ('Plans', 'Naseem 40:60 (IMKAN); The Wilds 10/40/50 (Aldar offer); Downtown One per quotation SO-563279; South Haven 2 assumed SAMANA standard.'),
+         ('Areas', 'Naseem service charge uses 700 sq ft (1 BR) and 1,281 sq ft (2 BR), to confirm with the floor plan.'),
+         ('Plans', 'Naseem 40:60 (IMKAN); The Wilds 10/40/50 (Aldar offer); SAMANA 10/90: Downtown One over 70 months, South Haven 2 over 80 months.'),
          ('Fees', 'Abu Dhabi registration 2% (payer to confirm); Dubai DLD 4% + AED 4,200 admin; DLD waived on The Wilds under the Aldar offer.'),
          ('Model', 'Booking 15 Jan 2027; running costs 15% of rent; rent growth 2% a year; 3 months to first tenant; selling costs 2% + AED 5,000.'),
-         ('Golden Visa', 'Of the sample units, only The Wilds 2 BR (AED 2.58M) reaches AED 2M. Naseem 2 BR units top out at AED 2.37M.')]
+         ('Golden Visa', 'Units priced at AED 2M or more: The Wilds 2 BR and some Naseem 2 BR units.')]
 S_['u-notes'] = s('u-notes', '<p class="k">Notes</p><h2>Sources and assumptions</h2><table class="ap big"><tbody>' + ''.join(f'<tr><td style="width:220px"><b>{x}</b></td><td>{y}</td></tr>' for x, y in notes) + '</tbody></table>', 'app',
                   'Checked 14 Dec 2026')
 S_['u-contact'] = g['S_']['contact'].replace('{n}', '{n}')
 
-ORDER = ['u-cover', 'u-glance', 'u-naseem-list', 'u-naseem-plan', 'u-wilds-list', 'u-wilds-plan', 'u-wilds-promo',
-         'u-dt1-list', 'u-dt1-plan', 'u-sh2-list', 'u-sh2-plan', 'u-fin-capital', 'u-fin-yield', 'u-fin-coverage', 'u-fin-returns', 'u-notes', 'u-contact']
+ORDER = ['u-cover', 'u-glance', 'u-naseem-plan', 'u-wilds-plan', 'u-wilds-promo',
+         'u-dt1-plan', 'u-sh2-plan', 'u-fin-capital', 'u-fin-yield', 'u-fin-coverage', 'u-fin-returns', 'u-notes', 'u-contact']
 
 if __name__ == '__main__':
     import shutil
@@ -243,8 +244,8 @@ if __name__ == '__main__':
     d['order'] = ORDER
     d['cover'] = 'u-cover'
     d['title'] = 'Available Units, Prices & Payment Plans — December 2026'
-    d['sections'] = {'s1': {'description': 'Cover and summary of availability.', 'start': 'u-cover'},
-                     's2': {'description': 'Each project: price list and payment plan with cost examples.', 'start': 'u-naseem-list'},
+    d['sections'] = {'s1': {'description': 'Cover and starting prices.', 'start': 'u-cover'},
+                     's2': {'description': 'Each project: starting prices and payment plan with cost examples.', 'start': 'u-naseem-plan'},
                      's3': {'description': 'Cash, yield, rent coverage and returns for the sample units.', 'start': 'u-fin-capital'},
                      's4': {'description': 'Sources, assumptions and contact.', 'start': 'u-notes'}}
     json.dump(d, open(P + 'deck.json', 'w'), ensure_ascii=False)

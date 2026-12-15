@@ -47,3 +47,19 @@ Riviera Residences on Al Reem Island, Abu Dhabi, designed by Herzog & de Meuron.
 Architecture: Herzog & de Meuron · Consulting: DAR · Landscape: Michel Desvigne Paysagiste · Developer: MERED
 
 #RivieraResidences #HerzogDeMeuron #AlReemIsland #AbuDhabi #ArchitectureAndDesign #LuxuryArchitecture #WaterfrontLiving #AbuDhabiRealEstate
+
+---
+
+## Version 2: alternate photography (`slides-v2/`)
+
+The same 7-slide story and design system, made with different photos from the PDF. Edit it in `source/arch_v2.py` (same settings as `arch.py`).
+
+| Slide | Source image (PDF page) |
+|---|---|
+| 01 | `i-008-016`: stepped Sky Villa terraces lit at night, with the skyline (p. 8) |
+| 02 | `i-012-022`: the tower façade above the pool gardens (p. 12); detail crop from `i-011-021` (p. 11) |
+| 03 | `i-004-012`: opening the oyster (main); `i-004-011`: mother-of-pearl (inset) (p. 4) |
+| 04 | `i-050-091`: the MERED lobby, ghosted (p. 50) |
+| 05 | `i-034-056`: Bay Villa terrace opening onto the lagoon (p. 34) |
+| 06 | `i-035-057`: villa living room in the evening (p. 35) |
+| 07 | `i-007-015`: both towers and the marina from the air (p. 7) |

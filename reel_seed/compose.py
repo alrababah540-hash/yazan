@@ -1,6 +1,6 @@
 """Seed Residences – cinematic Instagram Reel compositor (1080x1920, 30 fps).
 Every frame is a pure function of time t: Higgsfield clips + official Modon stills (2.5D moves),
-colour grade, kinetic typography, animated map and EXPORA REALTY branding.
+colour grade, kinetic typography, animated map and Yazan Aljalamneh branding.
 Usage: python compose.py [--from F --to F] [--still T --out file.png]"""
 import json, math, os, subprocess, sys, functools
 import numpy as np
@@ -229,7 +229,7 @@ def typography(base, t):
     # watermark (scenes 2-5)
     if 4.6 < t < 28.8:
         a = ease(prog(t, 4.6, 5.4)) * (1 - ease(prog(t, 28.3, 28.8)))
-        L = Layer(); tracked(L.d, (M, 118), 'EXPORA REALTY', font('sans_med', 22), IVORY, 7); base = comp(base, L, 0.62 * a)
+        L = Layer(); tracked(L.d, (M, 118), 'YAZAN ALJALAMNEH', font('sans_med', 22), IVORY, 7); base = comp(base, L, 0.62 * a)
     # S1 hook
     base = text_block(base, t, 0.35, 3.55, [
         (0.0, lambda d, r: label(d, W / 2, 1240 + r, 'ABU DHABI', 27, (230, 200, 142), 12, 'c')),
@@ -306,11 +306,13 @@ def typography(base, t):
     if t > 33.2:
         p = eout(prog(t, 33.35, 34.1))
         L = Layer(); d = L.d
-        tracked(d, (W / 2, 790), 'EXPORA', font('serif', 150), IVORY, 34, 'c')
-        tracked(d, (W / 2, 950), 'REALTY', font('sans_light', 46), GOLD, 30, 'c')
-        rule(d, W / 2 - 70, 1050, 140)
+        tracked(d, (W / 2, 700), 'Yazan', font('serif', 150), IVORY, 14, 'c')
+        tracked(d, (W / 2, 875), 'ALJALAMNEH', font('sans_light', 46), GOLD, 24, 'c')
+        rule(d, W / 2 - 70, 975, 140)
         for k, line in enumerate(['ABU DHABI REAL ESTATE', 'INVESTMENT OPPORTUNITIES', 'OFF-PLAN PROPERTIES']):
-            label(d, W / 2, 1100 + k * 50, line, 24, IVORY, 8, 'c')
+            label(d, W / 2, 1025 + k * 50, line, 24, IVORY, 8, 'c')
+        label(d, W / 2, 1235, 'CALL  ·  WHATSAPP', 22, (230, 200, 142), 8, 'c')
+        tracked(d, (W / 2, 1270), '050 500 4472', font('serif', 88), IVORY, 6, 'c')
         tracked(d, (W / 2, 1760), 'Seed Residences by Modon · Visuals: official Modon renders, motion-enhanced. Artist’s impressions.', font('sans', 18), TAUPE, 0, 'c')
         base = comp(base, L, p, 10 * (1 - p))
     return base

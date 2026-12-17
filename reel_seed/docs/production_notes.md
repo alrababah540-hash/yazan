@@ -1,4 +1,4 @@
-# Seed Residences by Modon — Cinematic Instagram Reel (EXPORA REALTY)
+# Seed Residences by Modon — Cinematic Instagram Reel (Yazan Aljalamneh)
 
 **Final video:** `reel_seed/output/seed_residences_reel_1080x1920.mp4` (1080×1920, 30 fps, 35.0 s, H.264 + AAC)
 **Instagram cover:** `reel_seed/output/seed_residences_cover_1080x1920.jpg` (+ `_4x5_grid.jpg` preview of the profile-grid crop)
@@ -33,7 +33,7 @@
 
 ## 3. Creative concept
 
-**"The capital's new centre."** A dark, gold-graded, architectural film that moves from **city scale → the tower → the lifestyle → the connection → the brand**. Type is a classic serif (Cormorant Garamond) paired with tracked Inter caps in champagne gold. A dark vignette and gold light sweep mark each chapter. EXPORA REALTY appears as a quiet watermark and owns the final card, so the expert brand frames the project without hard selling.
+**"The capital's new centre."** A dark, gold-graded, architectural film that moves from **city scale → the tower → the lifestyle → the connection → the brand**. Type is a classic serif (Cormorant Garamond) paired with tracked Inter caps in champagne gold. A dark vignette and gold light sweep mark each chapter. Yazan Aljalamneh appears as a quiet watermark and owns the final card, so the expert brand frames the project without hard selling.
 
 ## 4. Scene-by-scene breakdown
 
@@ -51,7 +51,7 @@
 | 5 Location | 24.0–26.6 | Animated map (Natural Earth coastline): camera pulls out from AlMarkaz ADGM, gold rail line draws to DIFC, Dubai | LOCATION / Abu Dhabi — Dubai / **30** MINUTES TO DIFC* | "A short walk from AlMarkaz Station, on Etihad Rail's planned high-speed line to DIFC." | A7sus pad |
 | | 26.6–29.0 | `10_AlMarkaz_Station_1` → **Higgsfield** glide through the concourse | ALMARKAZ STATION / *On Etihad Rail's planned high-speed line* + footnote | | riser |
 | 6 Final | 29.0–33.3 | `08_Terrace_View` → **Higgsfield** dusk terrace move | **SEED RESIDENCES** / *Where the capital's next chapter begins.* | "Seed Residences. Where the capital's next chapter begins." | Impact + Dm9 resolve |
-| | 33.3–35.0 | Same shot blurred to dark → end card | **EXPORA REALTY** · Abu Dhabi Real Estate · Investment Opportunities · Off-Plan Properties · image credit line | — | Tail fade |
+| | 33.3–35.0 | Same shot blurred to dark → end card | **Yazan Aljalamneh** · Abu Dhabi Real Estate · Investment Opportunities · Off-Plan Properties · Call · WhatsApp 050 500 4472 · image credit line | — | Tail fade |
 
 Transitions: 0.3 s eased cross-dissolves on every cut, gold light sweeps at chapter changes (4, 9, 16, 29 s), fade from/to black.
 
@@ -85,10 +85,10 @@ Higgsfield source frames (exact 9:16 crops of the official images) are in `reel_
 > Abu Dhabi's next centre is taking shape. 🏙️
 > Seed Residences by Modon sits in the central district of AlMarkaz ADGM, a 1.3 million m² masterplan joined by the 1.5 km Green Spine, a short walk from L'IMAD Towers and the planned AlMarkaz Station on Etihad Rail's high-speed line.
 > Luxury and ultra-luxury homes. Terrace pools. Water views.
-> DM for the full brief and availability.
+> Call or WhatsApp 050 500 4472 for the full brief and availability.
 >
-> EXPORA REALTY | Abu Dhabi Real Estate | Investment Opportunities | Off-Plan Properties
-> #AbuDhabiRealEstate #OffPlan #Modon #AlMarkazADGM #SeedResidences #AbuDhabi #LuxuryHomes #ExporaRealty
+> Yazan Aljalamneh | Abu Dhabi Real Estate | Investment Opportunities | Off-Plan Properties
+> #AbuDhabiRealEstate #OffPlan #Modon #AlMarkazADGM #SeedResidences #AbuDhabi #LuxuryHomes #YazanAljalamneh
 >
 > *Visuals are official Modon renders (artist's impressions). Journey time is as published by Modon for a planned line.*
 

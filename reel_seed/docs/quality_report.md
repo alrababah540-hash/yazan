@@ -41,7 +41,7 @@
 
 ## Typography and spelling
 
-Every on-screen string was checked: ABU DHABI · The capital's new centre. · SEED RESIDENCES · BY MODON · ALMARKAZ ADGM · 1.3M m² · MASTERPLAN · THREE DISTRICTS · ALMARKAZ ADGM · 1.5 km · THE GREEN SPINE · AN ELEVATED PARK · CENTRAL DISTRICT · A short walk from L'IMAD Towers · AMENITIES Terrace pool · ARRIVAL The lobby · RESIDENCES Light-filled living · Luxury & ultra-luxury homes · LOCATION Abu Dhabi — Dubai · 30 MINUTES TO DIFC* · ALMARKAZ STATION On Etihad Rail's planned high-speed line · Where the capital's next chapter begins. · EXPORA REALTY · ABU DHABI REAL ESTATE · INVESTMENT OPPORTUNITIES · OFF-PLAN PROPERTIES.
+Every on-screen string was checked: ABU DHABI · The capital's new centre. · SEED RESIDENCES · BY MODON · ALMARKAZ ADGM · 1.3M m² · MASTERPLAN · THREE DISTRICTS · ALMARKAZ ADGM · 1.5 km · THE GREEN SPINE · AN ELEVATED PARK · CENTRAL DISTRICT · A short walk from L'IMAD Towers · AMENITIES Terrace pool · ARRIVAL The lobby · RESIDENCES Light-filled living · Luxury & ultra-luxury homes · LOCATION Abu Dhabi — Dubai · 30 MINUTES TO DIFC* · ALMARKAZ STATION On Etihad Rail's planned high-speed line · Where the capital's next chapter begins. · Yazan Aljalamneh · ABU DHABI REAL ESTATE · INVESTMENT OPPORTUNITIES · OFF-PLAN PROPERTIES.
 
 The developer's own spelling is kept: **AlMarkaz** (one word), **L'IMAD**. Typographic apostrophes are used throughout.
 

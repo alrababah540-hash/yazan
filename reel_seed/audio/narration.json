@@ -1,0 +1,47 @@
+{
+ "sid": 9,
+ "lines": [
+  {
+   "id": "v1",
+   "t": 0.35,
+   "text": "Abu Dhabi is building a new centre.",
+   "tts": "Abu Dhabi is building a new centre.",
+   "speed": 0.92
+  },
+  {
+   "id": "v2",
+   "t": 4.25,
+   "text": "Seed Residences, by Modon. In the heart of AlMarkaz ADGM.",
+   "tts": "Seed Residences, by Modon. In the heart of Al Markaz, A D G M.",
+   "speed": 1.03
+  },
+  {
+   "id": "v3",
+   "t": 9.4,
+   "text": "A 1.3-million-square-metre masterplan, joined by the Green Spine, a 1.5-kilometre elevated park.",
+   "tts": "A one point three million square metre masterplan, joined by the Green Spine, a one and a half kilometre elevated park.",
+   "speed": 1.02
+  },
+  {
+   "id": "v4",
+   "t": 16.3,
+   "text": "Luxury and ultra-luxury homes, with terrace pools, a sky deck, and open views of the water.",
+   "tts": "Luxury and ultra luxury homes, with terrace pools, a sky deck, and open views of the water.",
+   "speed": 0.98
+  },
+  {
+   "id": "v5",
+   "t": 23.9,
+   "text": "A short walk from AlMarkaz Station, on Etihad Rail's planned high-speed line to DIFC.",
+   "tts": "A short walk from Al Markaz Station, on Etihad Rail's planned high speed line, to D I F C.",
+   "speed": 1.06
+  },
+  {
+   "id": "v6",
+   "t": 30.4,
+   "text": "Seed Residences. Where the capital's next chapter begins.",
+   "tts": "Seed Residences. Where the capital's next chapter begins.",
+   "speed": 0.9
+  }
+ ]
+}

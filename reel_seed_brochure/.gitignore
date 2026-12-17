@@ -1,0 +1,7 @@
+build/clipframes/
+build/seg_*.mp4
+build/video.mp4
+build/concat.txt
+build/log_*.txt
+build/*.wav
+__pycache__/

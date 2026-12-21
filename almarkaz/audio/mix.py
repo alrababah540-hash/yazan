@@ -1,9 +1,9 @@
 """Reel mix: ElevenLabs score + ElevenLabs VO (placed on TL.vo) + synthesized SFX on picture cuts.
 Outputs build/vo.wav, build/sfx.wav, build/music.wav, build/mix.wav (pre-master)."""
 import numpy as np, subprocess, json, os
-R = 48000; DUR = 51.0; N = int(R * DUR)
+R = 48000; DUR = 42.5; N = int(R * DUR)
 D = os.path.dirname(os.path.abspath(__file__)); B = f'{D}/build'; os.makedirs(B, exist_ok=True)
-VO = {'A1': 0.30, 'A2': 6.90, 'A3': 14.20, 'A4': 21.65, 'A5': 30.40, 'A6': 40.90}   # Arabic VO; mirrors render/timeline.js
+VO = {'A1': 0.25, 'A2': 5.05, 'A3': 10.05, 'A4': 15.35, 'A5b': 23.55, 'A5c': 28.45, 'A6a': 33.9, 'A6b': 36.15}   # Arabic VO v3; mirrors render/timeline.js
 
 def load(path):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-ac', '2', '-ar', str(R), '-f', 'f32le', '-'])
@@ -47,41 +47,49 @@ def shimmer(dur=2.5, g=0.12):
 
 # --- VO
 vo = np.zeros((N, 2), np.float32)
-for k, t in VO.items(): place(vo, load(f'{D}/vo_ar/{k}.wav'), t, 1.0)
+for k, t in VO.items(): place(vo, load(f'{D}/vo_ar3/{k}.wav'), t, 1.0)
 # --- SFX on cuts (seconds mirror timeline.js)
 sfx = np.zeros((N, 2), np.float32)
-place(sfx, boom(3.2, 58, 28, 0.95), 0.16)          # AED 1 BILLION
-place(sfx, boom(1.8, 75, 40, 0.55), 1.05)          # first picture
-place(sfx, whoosh(0.7, 0.55, 0.32), 4.35 - 0.55)    # sold out
-place(sfx, boom(1.6, 70, 38, 0.45), 4.35)
-place(sfx, whoosh(1.0, 0.8, 0.3), 6.8 - 0.8)
-place(sfx, whoosh(1.0, 0.8, 0.26), 10.4 - 0.8)
-place(sfx, whoosh(1.3, 1.0, 0.42), 14.1 - 1.0)      # into map
-place(sfx, boom(1.4, 80, 45, 0.35), 14.1)
-for tt in (16.2, 16.55): place(sfx, tick(0.12), tt)  # map highlights
-place(sfx, whoosh(1.0, 0.8, 0.3), 17.3 - 0.8)
-for tt in (17.45, 17.65, 17.85): place(sfx, tick(0.10), tt)
-C = 21.55                                           # chart
-place(sfx, whoosh(1.2, 0.9, 0.38), C - 0.9)
-for dt in (0.55, 2.7, 3.4, 4.5): place(sfx, tick(0.13), C + dt)
-place(sfx, boom(1.6, 72, 40, 0.42), C + 4.55)       # +104%
-place(sfx, whoosh(0.9, 0.7, 0.3), 28.55 - 0.7)      # connected
-place(sfx, shimmer(2.6, 0.10), 28.6)
-place(sfx, whoosh(1.2, 0.9, 0.34), 30.2 - 0.9)      # Seed Residences
-place(sfx, boom(1.8, 66, 36, 0.4), 30.2)
-place(sfx, whoosh(0.8, 0.6, 0.24), 33.6 - 0.6)      # Seed 1
-place(sfx, tick(0.12), 33.8)
-place(sfx, whoosh(0.8, 0.6, 0.24), 36.6 - 0.6)      # Seed 2
-place(sfx, tick(0.12), 36.8)
-place(sfx, whoosh(1.3, 1.0, 0.36), 39.6 - 1.0)      # three projects
-place(sfx, boom(2.2, 60, 30, 0.55), 39.6)
-for dt in (0.45, 0.73, 1.01): place(sfx, tick(0.11), 39.6 + dt)
-place(sfx, shimmer(2.4, 0.11), 41.8)                # ALMARKAZ | ADGM
-place(sfx, whoosh(1.1, 0.9, 0.3), 43.4 - 0.9)
-place(sfx, boom(3.2, 55, 27, 0.75), 48.0)          # brand
-place(sfx, shimmer(2.4, 0.12), 48.1)
+place(sfx, boom(3.2, 58, 28, 0.95), 0.12)          # AED 1 BILLION
+place(sfx, boom(1.8, 75, 40, 0.5), 0.95)           # first picture
+place(sfx, whoosh(0.7, 0.55, 0.3), 3.2 - 0.55)      # sold out
+place(sfx, boom(1.6, 70, 38, 0.45), 3.3)
+place(sfx, whoosh(1.0, 0.8, 0.3), 5.0 - 0.8)
+place(sfx, whoosh(1.0, 0.8, 0.24), 7.5 - 0.8)
+place(sfx, whoosh(1.2, 0.9, 0.4), 10.0 - 0.9)       # into map
+place(sfx, boom(1.4, 80, 45, 0.33), 10.0)
+for tt in (11.6, 11.9): place(sfx, tick(0.12), tt)   # map highlights
+place(sfx, whoosh(1.0, 0.8, 0.28), 12.8 - 0.8)
+for tt in (12.95, 13.12): place(sfx, tick(0.10), tt)
+C = 15.3                                            # chart
+place(sfx, whoosh(1.1, 0.85, 0.36), C - 0.85)
+for dt in (0.4, 1.55, 2.15, 3.0): place(sfx, tick(0.13), C + dt)
+place(sfx, boom(1.6, 72, 40, 0.4), C + 3.05)        # +104%
+place(sfx, whoosh(0.8, 0.6, 0.28), 20.1 - 0.6)      # connected
+place(sfx, shimmer(1.8, 0.09), 20.15)
+place(sfx, whoosh(0.8, 0.6, 0.26), 21.2 - 0.6)      # bridge: Equinox chapter
+place(sfx, tick(0.11), 21.35)
+place(sfx, whoosh(1.4, 1.0, 0.38), 22.2 - 1.0)      # gold sweep into Seed
+place(sfx, shimmer(1.8, 0.11), 22.0)
+place(sfx, boom(1.8, 66, 36, 0.42), 22.2)
+place(sfx, whoosh(0.8, 0.6, 0.24), 23.7 - 0.6)      # Seed 1
+place(sfx, tick(0.12), 23.85); place(sfx, tick(0.09), 25.6)
+place(sfx, whoosh(0.8, 0.6, 0.24), 28.4 - 0.6)      # Seed 2
+place(sfx, tick(0.12), 28.55); place(sfx, tick(0.09), 31.9)
+place(sfx, whoosh(1.3, 1.0, 0.36), 33.8 - 1.0)      # three projects
+place(sfx, boom(2.2, 60, 30, 0.52), 33.8)
+for dt in (0.35, 0.57, 0.79): place(sfx, tick(0.11), 33.8 + dt)
+place(sfx, shimmer(2.2, 0.11), 35.75)               # ALMARKAZ | ADGM
+place(sfx, whoosh(1.0, 0.8, 0.28), 37.1 - 0.8)
+place(sfx, boom(3.0, 55, 27, 0.7), 39.9)           # end card
+place(sfx, shimmer(2.4, 0.12), 40.0)
+place(sfx, tick(0.08), 40.95)                       # CTA
 # --- music: skip the 0.45 s lead-in so the score lands with the first hit; fade to DUR
-mus = load(f'{D}/music/m3.mp3')[int(0.3 * R):][:N]
+m = load(f'{D}/music/m3.mp3')[int(0.3 * R):]
+# v3: remove 13 beats (92 BPM) from the mid build so the lift lands on Seed and the resolve under the end card
+MA, MB, XF = int(20.57 * R), int((20.57 + 13 * 60 / 92) * R), int(0.4 * R)
+f = np.linspace(0, 1, XF)[:, None]
+mus = np.concatenate([m[:MA - XF], m[MA - XF:MA] * (1 - f) + m[MB - XF:MB] * f, m[MB:]])[:N]
 mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
 t = np.arange(N) / R; mus *= np.clip((DUR - t) / 1.6, 0, 1)[:, None]
 save(vo, f'{B}/vo.wav'); save(sfx, f'{B}/sfx.wav'); save(mus, f'{B}/music.wav')

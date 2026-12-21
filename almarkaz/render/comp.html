@@ -49,6 +49,12 @@ canvas{position:absolute;inset:0}
 .ntag .nm{font-family:'Cormorant',serif;font-weight:600;font-size:92px;line-height:1;color:#fff;letter-spacing:.04em;text-shadow:0 2px 26px rgba(0,0,0,.6)}
 .ntag .nm b{color:#DDB46A;font-weight:700}
 .ntag .ns{font:600 23px 'Inter';letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-top:16px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.ntag .ix{font:600 22px 'Inter';letter-spacing:.4em;color:var(--gold2);margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.ntag .ix span{color:rgba(255,255,255,.55)}
+.ntag .ns2{font:500 21px 'Inter';letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-top:12px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+#sweep{position:absolute;top:0;bottom:0;width:520px;left:-600px;background:linear-gradient(100deg,transparent 0%,rgba(241,217,160,0) 30%,rgba(241,217,160,.34) 50%,rgba(241,217,160,0) 70%,transparent 100%);mix-blend-mode:screen;opacity:0;pointer-events:none}
+.cta{display:inline-block;font:600 21px 'Inter';letter-spacing:.2em;text-transform:uppercase;color:#fff;border:1px solid rgba(212,175,106,.8);border-radius:40px;padding:16px 30px;background:rgba(12,12,14,.35)}
+.cta b{color:var(--gold2);font-weight:600}
 .ptr{position:absolute;width:2px;background:linear-gradient(180deg,var(--gold),rgba(212,175,106,0));opacity:0}
 .pc{position:absolute;opacity:0;text-align:center}
 .pc .im{width:292px;height:430px;border:1.5px solid rgba(212,175,106,.75);border-radius:4px;background-size:cover;background-position:50% 30%;box-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -159,9 +165,10 @@ E.mapk=el('Where it sits','t kick','top:250px');
 // S3 KPIs
 E.kpi=el(`<div class="kick" style="text-align:left;margin-bottom:10px">ADGM · Q3 2026 vs Q3 2025</div>
  <div class="kpi"><span class="k">Workforce</span><span><span class="v" id="kv1">0</span><span class="d">+26%</span></span></div>
- <div class="kpi"><span class="k">Operating firms</span><span><span class="v" id="kv2">0</span><span class="d">+33%</span></span></div>
- <div class="kpi"><span class="k">Assets under mgmt</span><span><span class="v" style="font-size:70px">growth</span><span class="d">+50%</span></span></div>`,'card','top:330px');
-E.s3src=el('Source: ADGM Q3 2026 results, Dec 2026 (year-on-year)','src','top:1500px');
+ <div class="kpi"><span class="k">Operational entities</span><span><span class="v" id="kv2">0</span><span class="d">+33%</span></span></div>
+ <div class="kpi"><span class="k">Assets under mgmt</span><span><span class="v" style="font-size:70px">growth</span><span class="d">+50%</span></span></div>
+ <div style="font:500 19px Inter;color:rgba(255,255,255,.62);margin-top:14px;letter-spacing:.02em">Workforce across Al Maryah &amp; Al Reem islands · total AUM not disclosed</div>`,'card','top:330px');
+E.s3src=el('Source: ADGM Q3 2026 results, released 7 Dec 2026 · change vs Q3 2025','src','top:1500px');
 // S4 chart
 E.chart=el('','layer');E.chart.id='chart';
 E.chk=el('The market signal','t kick','top:300px');
@@ -187,14 +194,19 @@ E.q2=el('<div class="hl serif gold" style="font-size:96px;line-height:1.02;font-
 // brand
 E.bn=el('<div class="hl serif" style="font-size:96px;letter-spacing:.08em">YAZAN</div><div class="hl serif" style="font-size:96px;letter-spacing:.08em">ALJALAMNEH</div>','t','top:700px');
 E.brule=el('','rule','top:960px');
-E.bt=el('<div style="font:600 27px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)">Abu Dhabi Real Estate &nbsp;|&nbsp; Investment Insights</div>','t','top:1000px');
+E.bt=el('<div style="font:600 27px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)">ABU DHABI REAL ESTATE &nbsp;|&nbsp; INVESTMENT INSIGHTS</div>','t','top:1000px');
 E.bx=el('<div style="font:600 30px Inter;letter-spacing:.5em;color:#fff">EXPORA&nbsp;REALTY</div>','t','top:1110px');
+E.cta=el('<span class="cta">Connect for Abu Dhabi <b>real estate investment insights</b></span>','t','top:1230px');
 E.disc=el('For information only — not investment advice. Renders: Modon; planned projects and infrastructure are subject to change.','src','top:1520px;text-align:center;font-size:18px');
 // S6 Seed Residences
-E.sdk=el('Also at AlMarkaz ADGM','t kick','top:250px');
+E.sdk=el('Next at AlMarkaz ADGM','t kick','top:250px');
+E.eqt=el('<div class="ix" style="font:600 22px Inter;letter-spacing:.4em;color:var(--gold2)">CHAPTER ONE</div><div class="nm">EQUINOX <b>RESIDENCES</b></div><div class="ns">Sold out in hours · AED 1 billion</div>','ntag','top:215px');
+E.sweep=el('','','');E.sweep.id='sweep';
 E.sdT=el('<div class="hl serif" style="font-size:118px">Seed</div><div class="hl serif gold" style="font-size:96px;font-style:italic;font-weight:500">Residences</div><div class="kick" style="color:#fff;font-size:22px;margin-top:22px;letter-spacing:.3em">Two residential towers · Central district</div>','t','top:300px');
-E.sd1=el('<div class="nm">SEED <b>RESIDENCES 1</b></div><div class="ns">Luxury &amp; ultra-luxury homes</div>','ntag','top:215px');
-E.sd2=el('<div class="nm">SEED <b>RESIDENCES 2</b></div><div class="ns">Steps from L’IMAD Towers &amp; AlMarkaz Station</div>','ntag','top:215px');
+E.sd1=el('<div class="ix">01 <span>/ 02</span></div><div class="nm">SEED <b>RESIDENCES 1</b></div><div class="ns">Luxury &amp; ultra-luxury homes</div>','ntag','top:170px');
+E.sd1b=el('<span class="cta" style="font-size:20px;padding:12px 24px;background:rgba(12,12,14,.5)">Offices, shops &amp; <b>restaurants close by</b></span>','ntag','top:1215px');
+E.sd2=el('<div class="ix">02 <span>/ 02</span></div><div class="nm">SEED <b>RESIDENCES 2</b></div><div class="ns">Near AlMarkaz Station &amp; the Green Spine</div>','ntag','top:170px');
+E.sd2b=el('<span class="cta" style="font-size:20px;padding:12px 24px;background:rgba(12,12,14,.5)">The 1.5 km <b>Green Spine</b> runs through the area</span>','ntag','top:1215px');
 E.ptr1=el('','ptr','');E.ptr2=el('','ptr','');
 E.s6src=el('Renders: Modon · Seed Residences 1 &amp; 2, AlMarkaz ADGM. Sales status not disclosed by Modon.','src','top:1500px');
 // S7 three projects, one destination
@@ -213,19 +225,19 @@ const G=$('#grain').getContext('2d'),GD=G.createImageData(540,960);
 function grain(seed){let s=seed*9301+49297;for(let i=0;i<GD.data.length;i+=4){s=(s*16807)%2147483647;const v=128+((s&255)-128)*.9;GD.data[i]=GD.data[i+1]=GD.data[i+2]=v;GD.data[i+3]=255}G.putImageData(GD,0,0)}
 function shade(t){ // legibility gradients per scene
   const S=TL.at;let top=0,bot=.35,full=0;
-  if(t<S.s2)full=t<1.1?1:.38; else if(t<S.map){top=.78;full=.12} else if(t<S.kpi)full=0; else if(t<S.chart)full=.35; else if(t<S.conn)full=.72; else if(t<S.seed)full=.5; else if(t<S.seed1){top=.55;full=.1} else if(t<S.three){top=.62;full=.05} else if(t<S.close){top=.5;full=.25} else if(t<S.brand)full=.42; else full=lerp(.42,.8,prog(t,S.brand,S.brand+.8));
+  if(t<S.s2)full=t<1.1?1:.38; else if(t<S.map){top=.78;full=.12} else if(t<S.kpi)full=0; else if(t<S.chart)full=.35; else if(t<S.conn)full=.72; else if(t<S.bridge)full=.5; else if(t<S.seed){top=.6;full=.12} else if(t<S.seed1){top=.55;full=.1} else if(t<S.three){top=.62;full=.05} else if(t<S.close){top=.5;full=.25} else if(t<S.brand)full=.42; else full=lerp(.42,.8,prog(t,S.brand,S.brand+.8));
   $('#shade').style.background=`linear-gradient(180deg,rgba(0,0,0,${top}) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 58%,rgba(0,0,0,${bot}) 100%),rgba(0,0,0,${full})`}
 window.renderAt=async function(t,frame){
   const S=TL.at;
   await drawBG(t); shade(t); grain(frame||Math.round(t*30));
   // S1
-  env(E.bil,t,.18,1.15,{fi:.5,sc:.06,rise:0,blur:14}); env(E.r225,t,1.95,4.35,{sc:.04}); env(E.sold,t,4.6,S.s2-.05,{fi:.35});
-  env(E.s1src,t,2.2,S.s2-.1,{rise:0,blur:0});
+  env(E.bil,t,.15,1.2,{fi:.45,sc:.06,rise:0,blur:14}); env(E.r225,t,1.32,3.2,{sc:.04}); env(E.sold,t,3.3,S.s2-.05,{fi:.35});
+  env(E.s1src,t,1.5,S.s2-.1,{rise:0,blur:0});
   // S2
   env(E.s2k,t,S.s2+.2,S.map-.1,{rise:12});
-  env(E.sqm,t,S.s2+.35,S.s2b-.05); counter(E.sqm.querySelector('.n'),t,S.s2+.35,1.2,1.3,n=>n.toFixed(1)+'M');
-  env(E.homes,t,S.s2b+.1,S.map-.05); counter(E.homes.querySelector('.n'),t,S.s2b+.1,1.3,14000,n=>fmt(Math.round(n/100)*100)+'+');
-  env(E.work,t,S.s2b+1.1,S.map-.05); counter(E.work.querySelector('.n'),t,S.s2b+1.1,1.3,40000,n=>fmt(Math.round(n/100)*100)+'+');
+  env(E.sqm,t,S.s2+.35,S.s2b-.05); counter(E.sqm.querySelector('.n'),t,S.s2+.35,1.0,1.3,n=>n.toFixed(1)+'M');
+  env(E.homes,t,S.s2b+.1,S.map-.05); counter(E.homes.querySelector('.n'),t,S.s2b+.1,1.0,14000,n=>fmt(Math.round(n/100)*100)+'+');
+  env(E.work,t,S.s2b+.8,S.map-.05); counter(E.work.querySelector('.n'),t,S.s2b+.8,1.0,40000,n=>fmt(Math.round(n/100)*100)+'+');
   env(E.s2src,t,S.s2+.3,S.map-.1,{rise:0,blur:0});
   // S3
   env(E.mapk,t,S.map+.25,S.kpi-.1,{rise:10});
@@ -234,31 +246,35 @@ window.renderAt=async function(t,frame){
   // S4 chart
   env(E.chk,t,S.chart+.1,S.conn-.05,{rise:10}); env(E.cht,t,S.chart+.2,S.conn-.05);
   const cv=t>=S.chart&&t<S.conn; E.chart.style.opacity=cv?1-eio(prog(t,S.conn-.3,S.conn)):0; ax.style.opacity=eo(prog(t,S.chart+.4,S.chart+.8));
-  ROWS.forEach((r,i)=>{const t0=S.chart+[2.7,3.4,4.5][i],u=eo5(prog(t,t0,t0+(i==2?1.3:.9)));r.el.style.opacity=eo(prog(t,t0,t0+.3));
+  ROWS.forEach((r,i)=>{const t0=S.chart+[1.55,2.15,3.0][i],u=eo5(prog(t,t0,t0+(i==2?1.1:.8)));r.el.style.opacity=eo(prog(t,t0,t0+.3));
     const w=Math.abs(r[1])*PX*u,bar=r.el.querySelector('.bar'),val=r.el.querySelector('.val');
     if(r[1]<0){bar.style.left=(AX-w)+'px';bar.style.width=w+'px';bar.style.background='#6B6F78';val.style.left=(AX-w-150)+'px';val.style.color='#B9BCC4'}
     else{bar.style.left=(AX+2)+'px';bar.style.width=w+'px';bar.style.background=i==2?'linear-gradient(90deg,#9E7A3C,#F1D9A0)':'linear-gradient(90deg,#7d6232,#C9A45C)';val.style.left=(AX+w+18)+'px';val.style.color=i==2?'#F1D9A0':'#fff'}
     val.textContent=(r[1]>0?'+':'−')+Math.round(Math.abs(r[1])*u)+'%'});
-  env(E.range,t,S.chart+.55,S.conn-.05,{rise:20}); env(E.offp,t,S.chart+5.5,S.conn-.05,{rise:14}); env(E.s4src,t,S.chart+.4,S.conn-.1,{rise:0,blur:0});
+  env(E.range,t,S.chart+.4,S.conn-.05,{rise:20}); env(E.offp,t,S.chart+3.7,S.conn-.05,{rise:14}); env(E.s4src,t,S.chart+.4,S.conn-.1,{rise:0,blur:0});
   // S4b
-  E.w4.forEach((e,i)=>env(e,t,S.conn+.02+i*.16,S.seed-.05,{rise:40,fi:.35}));env(E.conn,t,S.conn+.7,S.seed-.05,{fi:.4});
+  E.w4.forEach((e,i)=>env(e,t,S.conn+.02+i*.11,S.bridge-.05,{rise:40,fi:.3,fo:.25}));env(E.conn,t,S.conn+.45,S.bridge-.05,{fi:.35,fo:.25});
+  // bridge: Equinox chapter tag, then gold sweep into Seed
+  env(E.eqt,t,S.bridge+.1,S.seed+.05,{fi:.35,fo:.3,rise:16});
+  {const u=prog(t,S.seed-.45,S.seed+.5);E.sweep.style.left=(-600+u*2200)+'px';E.sweep.style.opacity=(u>0&&u<1)?Math.sin(u*Math.PI):0}
   // S6 Seed
-  env(E.sdk,t,S.seed+.25,S.seed1-.1,{rise:10}); env(E.sdT,t,S.seed+.45,S.seed1-.1,{fi:.6});
-  env(E.sd1,t,S.seed1+.15,S.seed2-.08,{fi:.5,rise:22}); env(E.sd2,t,S.seed2+.15,S.three-.08,{fi:.5,rise:22});
-  const P1=[548,350,430],P2=[528,350,430];
+  env(E.sdk,t,S.seed+.15,S.seed1-.05,{rise:10,fi:.35,fo:.25}); env(E.sdT,t,S.seed+.25,S.seed1-.05,{fi:.45,fo:.25});
+  env(E.sd1,t,S.seed1+.12,S.seed2-.08,{fi:.5,rise:22}); env(E.sd2,t,S.seed2+.12,S.three-.08,{fi:.5,rise:22});
+  env(E.sd1b,t,S.seed1+1.9,S.seed2-.08,{fi:.5,rise:14}); env(E.sd2b,t,S.seed2+3.5,S.three-.08,{fi:.5,rise:14});
+  const P1=[548,350,350],P2=[528,350,350]; // pointers retired in v3 (tags sit directly above each crown)
   [[E.ptr1,P1,S.seed1,S.seed2],[E.ptr2,P2,S.seed2,S.three]].forEach(([e,p,a,b])=>{const g=eo(prog(t,a+.45,a+1.1));e.style.left=p[0]+'px';e.style.top=p[1]+'px';e.style.height=(p[2]-p[1])*g+'px';e.style.opacity=(t>=a&&t<b)?Math.min(g*1.5,1-eio(prog(t,b-.3,b))):0});
   env(E.s6src,t,S.seed+.3,S.three-.1,{rise:0,blur:0});
   // S7 three projects
-  env(E.th1,t,S.three+.2,S.mk-.05,{fi:.5}); env(E.th2,t,S.three+.75,S.mk-.05,{fi:.55});
+  env(E.th1,t,S.three+.15,S.mk-.05,{fi:.45}); env(E.th2,t,S.three+.6,S.mk-.05,{fi:.5});
   env(E.mk,t,S.mk+.05,S.close-.05,{fi:.6,sc:.04,rise:0,blur:14});
-  E.pcs.forEach((e,i)=>env(e,t,S.three+.45+i*.28,S.close-.08,{fi:.55,rise:60}));
+  E.pcs.forEach((e,i)=>env(e,t,S.three+.35+i*.22,S.close-.08,{fi:.55,rise:60}));
   E.plink.style.width=(940*eio(prog(t,S.three+.5,S.three+1.6)))+'px';E.plink.style.opacity=(t>=S.three&&t<S.close)?1-eio(prog(t,S.close-.35,S.close)):0;
   env(E.s7src,t,S.three+.4,S.close-.1,{rise:0,blur:0});
   // S5
-  env(E.q1,t,S.close+.1,S.brand-.05,{fi:.6}); env(E.q2,t,S.close+1.9,S.brand-.05,{fi:.6});
+  env(E.q1,t,S.close+.1,S.brand-.05,{fi:.5}); env(E.q2,t,S.close+1.05,S.brand-.05,{fi:.5});
   // brand
-  env(E.bn,t,S.brand+.3,99,{fi:.8,rise:20,sc:.03}); E.brule.style.width=(520*eio(prog(t,S.brand+.7,S.brand+1.5)))+'px';
-  env(E.bt,t,S.brand+.9,99,{rise:14}); env(E.bx,t,S.brand+1.25,99,{rise:10}); env(E.disc,t,S.brand+1.0,99,{rise:0,blur:0});
+  env(E.bn,t,S.brand+.2,99,{fi:.7,rise:20,sc:.03}); E.brule.style.width=(520*eio(prog(t,S.brand+.45,S.brand+1.1)))+'px';
+  env(E.bt,t,S.brand+.55,99,{rise:14}); env(E.bx,t,S.brand+.8,99,{rise:10}); env(E.cta,t,S.brand+1.05,99,{rise:12,fi:.5}); env(E.disc,t,S.brand+.9,99,{rise:0,blur:0});
   // captions
   const c=TL.caps.find(c=>t>=c[0]&&t<c[1]); if(c){E.cap.innerHTML=c[2];env(E.cap,t,c[0],c[1],{fi:.12,fo:.1,rise:8,blur:0})}else E.cap.style.opacity=0;
 };

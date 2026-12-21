@@ -1,14 +1,29 @@
-# AlMarkaz ADGM — Market-Analysis Reel (v2)
+# AlMarkaz ADGM — Market-Analysis Reel (final cut, v3)
 
-**Deliverable:** `output/almarkaz_adgm_reel_v2_1080x1920.mp4`
-- Format: 1080×1920 (9:16), 30 fps, about 51 s, H.264 + AAC.
-- Loudness: −14 LUFS integrated, −1.5 dBTP.
+**Publish this file:** `output/almarkaz_adgm_reel_final_1080x1920.mp4`
+- Format: 1080×1920 (9:16), 30 fps, **42.5 s**, H.264 + AAC 256k.
+- Loudness: −13.9 LUFS integrated, −1.5 dBTP.
 - On-screen text is English only. The voiceover is Arabic, in a Jordanian "white" dialect with a male analyst delivery.
 
-v2 updates the v1 cut. It does not rebuild it:
-- **Kept:** the Equinox hook, masterplan, map, ADGM KPIs, market chart, "increasingly connected", the closing question and the brand card. Their timing is adjusted to the Arabic VO.
-- **Added:** a Seed Residences sequence (the pair, then Seed 1, then Seed 2) and a "Three residential projects. One destination." finale with "ALMARKAZ | ADGM".
-- **Replaced:** the English VO with Arabic narration. The English captions now subtitle the Arabic.
+v3 is a refinement pass on v2 (51 s), not a redesign:
+- **Shorter:** 51 → 42.5 s. The narration is tighter (eight lines, re-voiced with the same Gideon preset, tempo ×1.2) and scenes are trimmed. No figure or scene topic was dropped.
+- **Equinox → Seed bridge:**
+  - the "increasingly connected" card hands off to the Equinox render with a "CHAPTER ONE · EQUINOX RESIDENCES · Sold out in hours · AED 1 billion" tag;
+  - a gold light sweep wipes into the Seed pair shot, titled "NEXT AT ALMARKAZ ADGM · Seed Residences";
+  - the music lift lands on that reveal.
+- **Seed storytelling:**
+  - each tower has its own narration line and a longer shot (4.7 s and 5.4 s, up from 3 s);
+  - each has a "01 / 02" or "02 / 02" chapter index, its name and an official Modon descriptor;
+  - each has a fact chip: Seed 1 "Offices, shops & restaurants close by", Seed 2 "The 1.5 km Green Spine runs through the area".
+- **ADGM figures re-verified** (see §1). The labels now use ADGM's wording: "Operational entities" in place of "Operating firms". A note says the workforce covers Al Maryah and Al Reem islands and that ADGM gives no total AUM. The source line now reads "released 7 Dec 2026 · change vs Q3 2025".
+- **End card:**
+  - YAZAN ALJALAMNEH / ABU DHABI REAL ESTATE | INVESTMENT INSIGHTS / EXPORA REALTY;
+  - a subtle gold-outlined CTA: "Connect for Abu Dhabi real estate investment insights";
+  - the disclaimer.
+- **Music:** the same score, with 13 beats removed from the mid-build so it resolves under the end card.
+- **Credits:** v3 used about 3.2 Higgsfield credits (seven voice lines). No new video was needed: all footage is reused.
+
+v2 notes (kept for reference) follow.
 
 ---
 
@@ -18,7 +33,7 @@ v2 updates the v1 cut. It does not rebuild it:
 |---|---|---|
 | Equinox Residences sell-out | AED 1bn, all 225 residences sold within hours; 31 storeys; Modon's first residential offering at AlMarkaz ADGM | Modon via [WAM](https://www.wam.ae/en/article/c3rizgf-modon-announces-sell-out-equinox-residences-abu), [Zawya](https://www.zawya.com/en/press-release/companies-news/modon-announces-the-sell-out-of-equinox-residences-abu-dhabi-at-almarkaz-adgm-2954915), [TradeArabia](https://tradearabia.com/News/491437/Modon-announces-sell-out-of-its-first-residential-offering-at-AlMarkaz-ADGM/CONS) (15 Dec 2026) |
 | Masterplan | 1.3M sqm, 14,000+ homes, 40,000+ workplaces, planned AlMarkaz Station on the Etihad Rail high-speed line | [Zawya / Modon](https://www.zawya.com/en/press-release/modon-announces-almarkaz-adgm-a-1.3-million-square-metre-masterplan-breaking-ground-on-limad-towers-2857349), [ADGM](https://www.adgm.com/media/announcements/modon-announces-almarkaz-adgm), [Gulf News](https://gulfnews.com/business/property/abu-dhabi-unveils-almarkaz-adgm-megaproject-with-over-14000-homes-and-seven-hotels-1.500775071), Modon CMS (world.modon.com) |
-| ADGM Q3 2026 YoY | Workforce 50,078 (+26%), operating entities 4,291 (+33%), AUM +50% | [ADGM Q3 2026](https://www.adgm.com/media/announcements/adgm-extends-its-lead-as-the-regions-largest-international-financial-centre-by-active-licences-with-strong-q3-2026-growth), [The National](https://www.thenationalnews.com/business/banking/2026/12/07/abu-dhabis-adgm-tops-300-funds-as-assets-under-management-climb-50/) |
+| ADGM Q3 2026 vs Q3 2025 (re-verified for v3) | Workforce 50,078 (+26% YoY; Al Maryah & Al Reem islands; first time above 50,000), operational entities 4,291 (+33% YoY), AUM +50% YoY (no total disclosed). Results released 7 Dec 2026. The H1 2026 workforce was 49,027; that is a different base and is not used | [ADGM Q3 2026](https://www.adgm.com/media/announcements/adgm-extends-its-lead-as-the-regions-largest-international-financial-centre-by-active-licences-with-strong-q3-2026-growth), [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/economy/adgm-records-strong-momentum-across-capital-businesses-funds-and-talent-in-q3-2026/), [The National](https://www.thenationalnews.com/business/banking/2026/12/07/abu-dhabis-adgm-tops-300-funds-as-assets-under-management-climb-50/) |
 | Abu Dhabi residential Q3 2026 YoY | Transactions −7%, value +32%, AED 10M+ deals +104%, off-plan 81% of deals and 95% of AED 10M+ deals | Savills via [Gulf News](https://gulfnews.com/business/property/abu-dhabi-records-dh215-billion-in-residential-property-sales-in-q3-2026-across-6085-transactions-1.500717696), [Arabian Business](https://www.arabianbusiness.com/real-estate/abu-dhabi-luxury-property-sales-q3-2026) |
 | Apartment prices | +9% (Savills) to +24% (ValuStrat), shown as a range; Colliers +11% completed apartments | [The National (ValuStrat)](https://www.thenationalnews.com/business/property/2026/10/29/abu-dhabi-apartment-prices-rise-24-per-cent-in-third-quarter/), [Colliers Q3 2026](https://www.colliers.com/en-ae/research/uae-real-estate-market-report-q3-2026) |
 | Seed Residences 1 & 2 | Official Modon text: "luxury and ultra-luxury homes in the central district, a short walk from L'IMAD Towers and AlMarkaz Station" | Modon CMS (world.modon.com, AlMarkaz project pages) |
@@ -32,38 +47,43 @@ v2 updates the v1 cut. It does not rebuild it:
 - **Prime vs wider market.** The narration and chart separate prime demand from the wider market. Transactions fell; value and AED 10M+ deals rose.
 - **Map.** OSM/Overture land polygons are used. Al Maryah (existing) is shown solid. AlMarkaz (in development) is a dashed marker with no invented boundary. The rail station is labelled "Planned · exact site not shown".
 
-## 2. Arabic voiceover script (Jordanian white dialect) + English subtitle
+## 2. Arabic voiceover script, v3 (Jordanian white dialect) + English subtitle
 
-Voice: Gideon, a deep male preset (ElevenLabs v4 via Higgsfield). Lines were trimmed, pauses capped at 0.28 s, and tempo lifted ×1.08 with formants preserved. The Arabic was checked by transcribing it back with Whisper-small (multilingual), and every line matched the script.
+Voice: Gideon, a deep male preset (ElevenLabs v4 via Higgsfield). Pauses were capped at 0.22 s and tempo lifted ×1.2 with formants preserved. The Arabic was checked by transcribing it back with Whisper-small (multilingual), and every line matched the script.
 
 | # | In | Arabic | English (subtitle / meaning) |
 |---|---|---|---|
-| A1 | 0.30 | مليار درهم... ميتين وخمسة وعشرين شقة... انباعت كلها خلال ساعات. | AED 1 billion. 225 residences. All sold within hours. *(carried by hook titles)* |
-| A2 | 6.90 | هاد Equinox Residences، أول إطلاق سكني بالمركز. والمخطط كامل؟ مدينة أعمال متكاملة. | This is Equinox Residences, the first residential launch at AlMarkaz. The full masterplan? An integrated business city. |
-| A3 | 14.20 | المركز قبال جزيرة الماريه، قلب سوق أبوظبي العالمي. وهناك، الموظفين والشركات عم يزيدوا بسرعة. | AlMarkaz faces Al Maryah Island, the heart of ADGM. And there, jobs and companies are growing fast. |
-| A4 | 21.65 | بس خلّينا نكون واقعيين: السوق صار انتقائي. مش كل إشي طالع... بس العقار المميز، بالموقع الصح، هو اللي عليه الطلب. | But let's be realistic: the market has become selective. Not everything is rising. Prime property in the right location is where the demand is. |
-| A5 | 30.40 | وبعد Equinox، بيجي Seed Residences: برجين، Seed One و Seed Two، على بُعد خطوات من أبراج L'IMAD ومحطة المركز. يعني بتسكن جنب شغلك. | After Equinox comes Seed Residences: two towers, Seed 1 and Seed 2, steps from L'IMAD Towers and AlMarkaz Station. In other words: live next to where you work. |
-| A6 | 40.90 | تلات مشاريع سكنية، بوجهة وحدة. والسؤال مش بس شو انباع... السؤال: شو عم ينبني حواليه. | Three residential projects, one destination. The question isn't just what sold — it's what's being built around it. *(carried by titles)* |
+| A1 | 0.25 | مليار درهم... ميتين وخمسة وعشرين شقة... انباعت كلها خلال ساعات. | AED 1 billion. 225 residences. All sold within hours. *(carried by hook titles)* |
+| A2 | 5.05 | Equinox كان أول إطلاق سكني بالمركز... جزء من مدينة أعمال متكاملة. | Equinox was the first residential launch at AlMarkaz, part of an integrated business city. |
+| A3 | 10.05 | قبال جزيرة الماريه، قلب سوق أبوظبي العالمي... وين الموظفين والشركات عم يزيدوا بسرعة. | Facing Al Maryah Island, the heart of ADGM, where jobs and companies are growing fast. |
+| A4 | 15.35 | بس السوق صار انتقائي. مش كل إشي طالع... الطلب رايح على العقار المميز، بالموقع الصح. | But the market has become selective. Not everything is rising: demand is going to prime property in the right location. |
+| A5b | 23.55 | Seed One: بيوت فاخرة، على بُعد خطوات من أبراج L'IMAD. | Seed 1: luxury homes, steps from L'IMAD Towers. |
+| A5c | 28.45 | و Seed Two: جنب محطة المركز والـ Green Spine... يعني بتسكن جنب شغلك. | And Seed 2: close to AlMarkaz Station and the Green Spine. In other words: live near where you work. |
+| A6a | 33.90 | تلات مشاريع سكنية، بوجهة وحدة. | Three residential projects, one destination. *(titles)* |
+| A6b | 36.15 | والسؤال مش بس شو انباع... السؤال: شو عم ينبني حواليه. | The question isn't just what sold — it's what's being built around it. *(titles)* |
 
-## 3. Storyboard / edit decision list
+The Equinox→Seed bridge (21.0–23.5 s) and the end card are left without narration on purpose. Music and SFX carry them, and the CTA stays visual and subtle.
 
-| Time | Picture | On-screen (English) | Audio |
-|---|---|---|---|
-| 0.00–1.05 | Black | AED 1 BILLION | Sub boom; A1 |
-| 1.05–4.35 | s1: Equinox push-in (Kling) | 225 Residences · source line | |
-| 4.35–6.80 | Equinox front still, Ken Burns | SOLD OUT in hours. | Whoosh/boom |
-| 6.80–10.40 | s2: sunset dolly to L'IMAD | AlMarkaz ADGM · 1.3M sqm | A2 + subtitles |
-| 10.40–14.10 | s3: top-view glide | 14,000+ homes · 40,000+ workplaces | |
-| 14.10–17.30 | Canvas map, Abu Dhabi to Al Maryah/Reem | Al Maryah Island · ADGM · AlMarkaz (in development) · planned rail | A3 |
-| 17.30–21.55 | s4: Central plaza | ADGM Q3 KPI card (50,078 +26%, 4,291 +33%, AUM +50%) | |
-| 21.55–28.55 | s5 blurred, as plate | Market signal: price range, bars −7% / +32% / +104%, off-plan 81% / 95% | A4 |
-| 28.55–30.20 | s5 L'IMAD orbit | Capital · Business · Talent · Real estate — increasingly connected. | Shimmer |
-| **30.20–33.60** | **s7 (new): Seed pair aerial push** | Also at AlMarkaz ADGM · **Seed Residences** · Two residential towers · Central district | A5; boom |
-| **33.60–36.60** | **s8 (new): Seed 1 tilt** | **SEED RESIDENCES 1** · Luxury & ultra-luxury homes | Whoosh/tick |
-| **36.60–39.60** | **s9 (new): Seed 2 orbit** | **SEED RESIDENCES 2** · Steps from L'IMAD Towers & AlMarkaz Station | Whoosh/tick |
-| **39.60–43.40** | **s10 (new): district aerial glide** | **THREE RESIDENTIAL PROJECTS. ONE DESTINATION.** + 3 project cards (Equinox: "Sold out · Dec 2026") → **ALMARKAZ \| ADGM** | A6; boom, ticks, shimmer |
-| 43.40–48.00 | s6: waterfront pull-back | The question isn't just what sold. / It's what's being built around it. | |
-| 48.00–51.00 | Sunset still, darkened | YAZAN ALJALAMNEH · Abu Dhabi Real Estate \| Investment Insights · EXPORA REALTY · disclaimer | Brand boom |
+## 3. Storyboard / edit decision list (v3)
+
+| Time | Picture | On-screen (English) |
+|---|---|---|
+| 0.00–0.95 | Black | AED 1 BILLION |
+| 0.95–3.20 | s1: Equinox push-in | 225 Residences · source line |
+| 3.20–5.00 | Equinox front still | SOLD OUT in hours. |
+| 5.00–7.50 | s2: sunset dolly | AlMarkaz ADGM · 1.3M sqm masterplan |
+| 7.50–10.00 | s3: top-view glide | 14,000+ planned homes · 40,000+ planned workplaces |
+| 10.00–12.80 | Map | Al Maryah Island · ADGM · AlMarkaz ADGM (in development) · planned rail station |
+| 12.80–15.30 | s4: Central plaza | ADGM Q3 2026 vs Q3 2025: workforce 50,078 +26%, operational entities 4,291 +33%, AUM +50% |
+| 15.30–20.10 | s5 blurred | Market signal: prices +9% to +24% · transactions −7% · value +32% · AED 10M+ deals +104% · off-plan 81% / 95% |
+| 20.10–21.20 | s5 L'IMAD | Capital · Business · Talent · Real estate — increasingly connected. |
+| **21.20–22.20** | Equinox still (bridge) | CHAPTER ONE · EQUINOX RESIDENCES · Sold out in hours · AED 1 billion → gold sweep |
+| **22.20–23.70** | s7: Seed pair | NEXT AT ALMARKAZ ADGM · Seed Residences · Two residential towers · Central district |
+| **23.70–28.40** | s8: Seed 1 | 01 / 02 · SEED RESIDENCES 1 · Luxury & ultra-luxury homes · chip: Offices, shops & restaurants close by |
+| **28.40–33.80** | s9: Seed 2 | 02 / 02 · SEED RESIDENCES 2 · Near AlMarkaz Station & the Green Spine · chip: The 1.5 km Green Spine runs through the area |
+| 33.80–37.10 | s10: district aerial | Three residential projects. One destination. + 3 project cards → ALMARKAZ \| ADGM |
+| 37.10–39.90 | s6: waterfront | The question isn't just what sold. / It's what's being built around it. |
+| 39.90–42.50 | Sunset, darkened | YAZAN ALJALAMNEH · ABU DHABI REAL ESTATE \| INVESTMENT INSIGHTS · EXPORA REALTY · CTA · disclaimer |
 
 ## 4. Asset list
 
@@ -127,12 +147,12 @@ v2 credits:
 ## 8. Editing instructions / rebuild
 
 ```bash
-python3 audio/prep_vo_ar.py          # Arabic VO: trim, pause cap, tempo 1.08
+python3 audio/prep_vo_ar.py v3       # Arabic VO v3: trim, pause cap, tempo 1.2, split A6
 python3 audio/mix.py                 # VO + SFX + score -> audio/build/mix.wav
-# master: +2.6 dB, true-peak limit (see audio/build) -> audio/build/master.wav
-cd render && node render.js --from 0 --to 1530 --out ../build/frames
-ffmpeg -framerate 30 -i build/frames/%05d.jpg -i audio/build/master.wav -c:v libx264 -crf 17 -maxrate 18M -bufsize 36M \
-  -pix_fmt yuv420p -c:a aac -b:a 256k -t 51 -movflags +faststart output/almarkaz_adgm_reel_v2_1080x1920.mp4
+# master: +2.75 dB, true-peak limit (see audio/build) -> audio/build/master.wav
+cd render && node render.js --from 0 --to 1275 --out ../build/frames
+ffmpeg -framerate 30 -i build/frames/%05d.jpg -i audio/build/master.wav -c:v libx264 -preset slow -crf 17 -maxrate 18M -bufsize 36M \
+  -pix_fmt yuv420p -c:a aac -b:a 256k -t 42.5 -movflags +faststart output/almarkaz_adgm_reel_final_1080x1920.mp4
 ```
 
 - **Timeline:** `render/timeline.js` (scene cut points `at`, background segments `segs`, VO in-points `vo` and subtitles `caps`). Keep `audio/mix.py` VO and SFX times in step with it.

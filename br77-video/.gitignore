@@ -1,0 +1,7 @@
+# Rendered output and client-supplied material stay local (not published to the repo)
+out/
+*.mp4
+assets/
+fonts/
+tools/src_*
+audio/music.wav

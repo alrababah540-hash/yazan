@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Beach Resort Residence 77 — Arabic reel</title>
+<style>
+@font-face{font-family:Amiri;src:url(fonts/Amiri-Regular.ttf);font-weight:400}
+@font-face{font-family:Amiri;src:url(fonts/Amiri-Bold.ttf);font-weight:700}
+@font-face{font-family:Kufi;src:url(fonts/NotoKufiArabic.ttf);font-weight:100 900}
+:root{
+  --deep:#0E5254;   /* brochure cover teal */
+  --teal:#1F7A78;
+  --aqua:#5CC2BC;
+  --mint:#DDF2EE;
+  --foam:#F5FBFA;
+  --sand:#D9C3A5;   /* warm wood-fin accent */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--deep);font-family:Amiri,serif;color:#fff}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity,filter}
+.disp{font-family:Amiri;font-weight:400;line-height:1.25}
+.kufi{font-family:Kufi;font-weight:300}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.shadow{text-shadow:0 2px 30px rgba(0,40,42,.45)}
+
+/* S1 window */
+#s1 .bg{filter:saturate(.8) brightness(1.06)}
+#win{position:absolute;left:310px;top:760px;width:460px;height:620px;transform-origin:230px 310px}
+#win .light{position:absolute;inset:22px;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#FFFDF6 55%,#EAF6F2 100%)}
+#win .frame{position:absolute;inset:0;border:22px solid var(--foam);box-shadow:0 18px 40px rgba(14,82,84,.18)}
+#win .sill{position:absolute;left:-34px;right:-34px;bottom:-26px;height:26px;background:var(--foam);box-shadow:0 10px 24px rgba(14,82,84,.16)}
+#win .shut-wrap{position:absolute;inset:22px;perspective:1400px}
+.shut{position:absolute;top:0;bottom:0;width:50%;background:
+  repeating-linear-gradient(180deg,var(--teal) 0 22px,#17696A 22px 26px,#2A8986 26px 28px);
+  border:10px solid #1B6F6E}
+#shL{left:0;transform-origin:0 50%}
+#shR{right:0;transform-origin:100% 50%}
+#s1w{position:absolute;inset:0;background:#FBFEFD;opacity:0}
+
+/* S2 view word */
+#s2{background:var(--foam)}
+#s2 .bgtex{opacity:.35}
+#view{font-family:Amiri;font-weight:700;font-size:330px;line-height:1.1;
+  background-image:url(assets/skyline.jpg);background-size:auto 150%;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* S3 tower */
+#s3 .grad{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(14,82,84,.92) 0%,rgba(14,82,84,.55) 45%,rgba(14,82,84,0) 100%)}
+
+/* S4 split */
+.panel{position:absolute;left:0;width:1080px;overflow:hidden}
+.panel img{position:absolute;left:0;top:50%;width:1080px;height:1920px;object-fit:cover;transform:translateY(-50%)}
+.panel .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,50,52,.45),rgba(6,50,52,.05) 75%)}
+.panel .tb{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+
+/* S5 map */
+#s5,#s6,#s8{background:var(--deep)}
+.texbg{position:absolute;inset:-40px;background:url(assets/cover.jpg) center/cover;opacity:.55}
+.mlayer{position:absolute;transform-origin:0 0}
+.mlayer>img{position:absolute;inset:0;width:100%;height:100%}
+#mB>img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 260px);mask-image:linear-gradient(180deg,transparent 0,#000 260px)}
+#s5 .topgrad{position:absolute;left:0;right:0;top:0;height:880px;background:linear-gradient(180deg,rgba(14,82,84,.97) 0%,rgba(14,82,84,.85) 38%,rgba(14,82,84,0) 100%)}
+#s5 .botgrad{position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(0deg,rgba(14,82,84,.6),rgba(14,82,84,0))}
+.plot{position:absolute;width:0;height:0}
+.plot .dot{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 40px 12px rgba(217,195,165,.8)}
+.plot .ring{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;border:3px solid #fff}
+.pill{position:absolute;white-space:nowrap;font-family:Kufi;font-weight:400;font-size:28px;color:#fff;background:rgba(14,82,84,.92);border:1px solid rgba(221,242,238,.5);padding:10px 26px;border-radius:40px}
+.tdot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(255,255,255,.6)}
+.maplabel{position:absolute;white-space:nowrap;font-family:Amiri;font-size:44px;color:var(--mint);text-shadow:0 2px 14px rgba(0,30,32,.9)}
+
+/* S6 stats */
+.big{font-family:Amiri;font-weight:700;font-size:250px;line-height:1;color:var(--aqua)}
+.card{position:absolute;left:90px;width:900px;height:620px;top:1080px;border:12px solid var(--foam);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.card img{width:100%;height:100%;object-fit:cover}
+
+/* S7 montage */
+#s7 .mimg{position:absolute;inset:0;opacity:0;overflow:hidden}
+#s7 .mimg img{width:100%;height:100%;object-fit:cover}
+#s7 .grad{position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(0deg,rgba(14,82,84,.97) 0%,rgba(14,82,84,.85) 40%,rgba(14,82,84,.5) 65%,rgba(14,82,84,0) 100%)}
+
+/* S9 end */
+#s9 .bg{transform-origin:50% 50%}
+#s9 .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(14,82,84,0) 0%,rgba(5,40,42,.55) 100%)}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1: every home has a window -->
+  <section class="scene" id="s1">
+    <img class="full bg" src="assets/mint.jpg">
+    <div class="t disp" id="s1a" style="top:400px;font-size:96px;color:var(--deep)">لكلّ بيتٍ</div>
+    <div class="t disp" id="s1b" style="top:520px;font-size:96px;color:var(--deep)">نافذة.</div>
+    <div id="win">
+      <div class="light"></div>
+      <div class="shut-wrap"><div class="shut" id="shL"></div><div class="shut" id="shR"></div></div>
+      <div class="frame"></div>
+      <div class="sill"></div>
+    </div>
+    <div id="s1w"></div>
+  </section>
+
+  <!-- S2: few have a view like this -->
+  <section class="scene" id="s2">
+    <img class="full bgtex" src="assets/mint.jpg">
+    <div class="t disp" id="s2a" style="top:560px;font-size:76px;color:var(--deep)">لكنّ القليلَ فقط يملك</div>
+    <div class="t" id="s2b" style="top:640px"><span id="view">إطلالة</span></div>
+    <div class="t disp" id="s2c" style="top:1060px;font-size:76px;color:var(--deep)">كهذه.</div>
+  </section>
+
+  <!-- S3: the tower -->
+  <section class="scene" id="s3">
+    <img class="full" id="tower" src="assets/tower.jpg" style="object-position:50% 60%">
+    <div class="grad"></div>
+    <div class="t" id="s3a" style="top:190px"><img src="assets/br77_white.png" style="width:640px"></div>
+    <div class="t kufi" id="s3b" style="top:470px;font-size:36px;letter-spacing:2px;color:var(--mint)">جزيرة الريم · أبوظبي</div>
+    <div class="t disp shadow" id="s3c" style="top:560px;font-size:62px">حيث تعانق المدينةُ البحر</div>
+  </section>
+
+  <!-- S4: beach & mangroves -->
+  <section class="scene" id="s4">
+    <div class="panel" id="p4a" style="top:0;height:1920px">
+      <img src="assets/beach.jpg"><div class="veil"></div>
+      <div class="tb">
+        <div class="t disp shadow" id="s4a" style="position:relative;font-size:72px">أمامك،</div>
+        <div class="t disp shadow" id="s4b" style="position:relative;font-size:150px;line-height:1.1">الشاطئ.</div>
+      </div>
+    </div>
+    <div class="panel" id="p4b" style="top:1920px;height:960px">
+      <img src="assets/mangrove.jpg"><div class="veil"></div>
+      <div class="tb">
+        <div class="t disp shadow" id="s4c" style="position:relative;font-size:72px">ومن خلفه،</div>
+        <div class="t disp shadow" id="s4d" style="position:relative;font-size:130px;line-height:1.1">غابات القرم.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: from here, across the water (user map screenshots, cleaned) -->
+  <section class="scene" id="s5">
+    <div class="mlayer" id="mA" style="left:-490px;top:0;width:1899px;height:1920px">
+      <img src="assets/map_close.jpg">
+      <div class="plot" style="left:1030px;top:1050px"><div class="ring" id="ringA"></div><div class="dot"></div></div>
+      <div class="pill" id="pillA" style="left:1030px;top:1110px;transform:translateX(-50%)">بيتش ريزورت ريزيدنس <span class="ltr">77</span></div>
+    </div>
+    <div class="mlayer" id="mB" style="left:-60px;top:486px;width:1525px;height:1434px">
+      <img src="assets/map_wide.jpg">
+      <svg id="cone" width="1525" height="1434" style="position:absolute;left:0;top:0;overflow:visible">
+        <defs><linearGradient id="cg" x1="936" y1="880" x2="80" y2="860" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>
+        <polygon points="936,880 60,600 60,1100" fill="url(#cg)"/>
+      </svg>
+      <div class="maplabel" id="lblMg" style="left:520px;top:800px">غابات القرم</div>
+      <div class="tdot" id="dLimad" style="left:286px;top:768px"></div>
+      <div class="tdot" id="dAdgm" style="left:154px;top:901px"></div>
+      <div class="pill" id="pillB" style="left:120px;top:960px">سوق أبوظبي العالمي · <span class="ltr">6</span> دقائق</div>
+      <div class="plot" style="left:936px;top:880px"><div class="ring" id="ringB"></div><div class="dot"></div></div>
+    </div>
+    <div class="topgrad"></div><div class="botgrad"></div>
+    <div class="t disp" id="s5a" style="top:230px;font-size:96px">من هنا،</div>
+    <div class="t disp" id="s5b" style="top:250px;font-size:76px">تطلّ عبر الماء</div>
+    <div class="t disp" id="s5c" style="top:355px;font-size:76px">على وسط مدينةٍ جديد يرتفع.</div>
+    <div class="t kufi" id="s5d" style="top:1880px;font-size:16px;color:#fff;opacity:.55">Imagery ©2026 Google, Airbus, Maxar Technologies, CNES / Airbus</div>
+  </section>
+
+  <!-- S6: numbers -->
+  <section class="scene" id="s6">
+    <div class="texbg"></div>
+    <div id="s6A" style="position:absolute;inset:0">
+      <div class="t kufi" id="s6a0" style="top:300px;font-size:38px;color:var(--mint)">نحو</div>
+      <div class="t big" id="s6a1" style="top:370px"><span class="ltr" id="n92">92%</span></div>
+      <div class="t disp" id="s6a2" style="top:660px;font-size:66px;line-height:1.35">من الوحدات تطلّ<br>مباشرةً على البحر</div>
+      <div class="card" id="c1"><img id="c1i" src="assets/terrace.jpg"></div>
+    </div>
+    <div id="s6B" style="position:absolute;inset:0;opacity:0">
+      <div class="t big" id="s6b1" style="top:370px"><span class="ltr" id="n73">73%</span></div>
+      <div class="t disp" id="s6b2" style="top:660px;font-size:66px;line-height:1.35">من أرض المشروع<br>حدائق ومساحات خضراء</div>
+      <div class="card" id="c2"><img id="c2i" src="assets/aerial.jpg"></div>
+    </div>
+  </section>
+
+  <!-- S7: resort montage -->
+  <section class="scene" id="s7">
+    <div class="mimg" id="m1"><img src="assets/a1.jpg"></div>
+    <div class="mimg" id="m2"><img src="assets/a2.jpg"></div>
+    <div class="mimg" id="m3"><img src="assets/a3.jpg"></div>
+    <div class="mimg" id="m4"><img src="assets/a4.jpg"></div>
+    <div class="grad"></div>
+    <div class="t kufi" id="s7a" style="top:1440px;font-size:36px;letter-spacing:1px;color:var(--aqua)">مسابح · نادٍ صحي · نادي الشاطئ</div>
+    <div class="t disp" id="s7b" style="top:1520px;font-size:96px">منتجعٌ تعيشه كلّ يوم.</div>
+  </section>
+
+  <!-- S8: from home -->
+  <section class="scene" id="s8">
+    <div class="texbg"></div>
+    <div class="t disp" id="s8a" style="top:400px;font-size:92px">وترى ذلك كلّه</div>
+    <div class="t disp" id="s8b" style="top:520px;font-size:92px">من بيتك.</div>
+    <div class="card" id="c3" style="top:760px;left:60px;width:960px;height:560px"><img id="c3i" src="assets/bedroom.jpg"></div>
+    <div class="t kufi" id="s8c" style="top:1350px;font-size:24px;color:var(--mint);opacity:.6">الصور توضيحية</div>
+  </section>
+
+  <!-- S9: end card -->
+  <section class="scene" id="s9">
+    <img class="full bg" id="s9bg" src="assets/cover.jpg">
+    <div class="shade"></div>
+    <div class="t" id="s9a" style="top:700px"><img src="assets/br77_white.png" style="width:700px"></div>
+    <div class="t" id="s9b" style="top:1060px"><img src="assets/burtville_white.png" style="width:150px"></div>
+    <div class="t disp" id="s9c" style="top:1330px;font-size:104px">الإطلالة لك.</div>
+    <div class="t kufi" id="s9d" style="top:1500px;font-size:30px;color:var(--mint)">تملّك حر · التسليم الربع الرابع <span class="ltr">2031</span></div>
+  </section>
+
+  <div id="black"></div>
+</div>
+
+<script>
+const DURATION = 37.5;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// scene window: fade in over fi, out over fo
+function scene(id, t, a, b, fi = .5, fo = .5) {
+  const v = Math.min(fi ? P(t, a, a + fi) : (t >= a ? 1 : 0), fo ? 1 - P(t, b - fo, b) : (t < b ? 1 : 0));
+  const el = $(id); el.style.opacity = v; el.style.visibility = v > 0 ? 'visible' : 'hidden';
+  return v > 0;
+}
+// soft text reveal: blur + rise in, blur out
+function txt(id, t, a, out = null, d = .8) {
+  const i = eo(P(t, a, a + d)), o = out == null ? 0 : eio(P(t, out, out + .5));
+  const el = $(id);
+  el.style.opacity = i * (1 - o);
+  el.style.filter = `blur(${(1 - i) * 16 + o * 12}px)`;
+  el.style.transform = `translateY(${(1 - i) * 34 - o * 20}px)`;
+}
+
+function render(t) {
+  // ---------- S1  0 – 4.6  window ----------
+  if (scene('s1', t, 0, 4.6, 0, .01)) {
+    txt('s1a', t, .3, 2.7); txt('s1b', t, .9, 2.7);
+    const w = $('win');
+    const wi = eo(P(t, .1, 1.1));
+    const open = eio(P(t, 2.4, 3.3));
+    $('shL').style.transform = `rotateY(${-108 * open}deg)`;
+    $('shR').style.transform = `rotateY(${108 * open}deg)`;
+    const z = eio(P(t, 3.1, 4.5));
+    const s = lerp(1, 12, z * z);
+    // zoom toward window centre while moving it to screen centre
+    const dy = lerp(0, 960 - (760 + 310), z);
+    w.style.opacity = wi;
+    w.style.transform = `translateY(${dy + (1 - wi) * 40}px) scale(${s})`;
+    $('s1w').style.opacity = P(t, 4.0, 4.5);
+  }
+  // ---------- S2  4.5 – 8.3  "few have a view like this" ----------
+  if (scene('s2', t, 4.5, 8.3, .01, .5)) {
+    txt('s2a', t, 4.7); txt('s2b', t, 5.2, null, 1.1); txt('s2c', t, 5.9);
+    $('view').style.backgroundPosition = `${lerp(35, 65, P(t, 4.5, 8.3))}% 50%`;
+    const zo = eio(P(t, 7.5, 8.3));
+    $('s2b').style.transform += ` scale(${1 + zo * .35})`;
+  }
+  // ---------- S3  7.8 – 11.7  tower ----------
+  if (scene('s3', t, 7.8, 11.7, .5, .45)) {
+    $('tower').style.transform = `scale(${lerp(1.16, 1.0, eo(P(t, 7.8, 11.7)))})`;
+    txt('s3a', t, 8.3); txt('s3b', t, 8.9); txt('s3c', t, 9.5);
+  }
+  // ---------- S4  11.4 – 16.1  beach / mangroves ----------
+  if (scene('s4', t, 11.4, 16.1, .4, .45)) {
+    const sp = eio(P(t, 13.3, 14.1));
+    const h = lerp(1920, 960, sp);
+    $('p4a').style.height = h + 'px';
+    $('p4b').style.top = h + 'px';
+    $('p4a').querySelector('img').style.transform = `translateY(-50%) scale(${lerp(1.12, 1.0, P(t, 11.4, 16.1))})`;
+    $('p4b').querySelector('img').style.transform = `translateY(-50%) scale(${lerp(1.0, 1.1, P(t, 13.3, 16.1))})`;
+    txt('s4a', t, 11.8); txt('s4b', t, 12.25, null, 1);
+    txt('s4c', t, 14.2); txt('s4d', t, 14.65, null, 1);
+  }
+  // ---------- S5  15.8 – 20.9  map: from here, across the water ----------
+  if (scene('s5', t, 15.8, 20.9, .45, .45)) {
+    const x = eio(P(t, 17.7, 18.5));                       // close -> wide
+    const sA = lerp(1.08, 1.0, P(t, 15.8, 17.7)) * lerp(1, .62, x);
+    $('mA').style.transformOrigin = '1030px 1050px';
+    $('mA').style.transform = `scale(${sA})`;
+    $('mA').style.opacity = 1 - x;
+    $('mB').style.transformOrigin = '936px 880px';
+    $('mB').style.transform = `scale(${lerp(1.6, 1.0, x) * lerp(1, 1.04, P(t, 18.5, 20.9))})`;
+    $('mB').style.opacity = x;
+    const pulse = k => { const q = ((t - 16.2) % 1.4) / 1.4; $(k).style.transform = `scale(${1 + q * 3})`; $(k).style.opacity = t < 16.2 ? 0 : (1 - q) * .9; };
+    pulse('ringA'); pulse('ringB');
+    const pa = eo(P(t, 16.5, 17.2)); $('pillA').style.opacity = pa * (1 - x);
+    $('pillA').style.transform = `translateX(-50%) translateY(${(1 - pa) * 20}px)`;
+    const c = eio(P(t, 18.4, 19.3));
+    $('cone').style.transformOrigin = '936px 880px';
+    $('cone').style.transform = `scale(${c})`; $('cone').style.opacity = c;
+    txt('s5a', t, 16.1, 18.0); txt('s5b', t, 18.3); txt('s5c', t, 18.8);
+    txt('lblMg', t, 19.0, null, .6); txt('dLimad', t, 19.1, null, .4); txt('dAdgm', t, 19.2, null, .4); txt('pillB', t, 19.4, null, .6);
+    $('s5d').style.opacity = .5;
+  }
+  t -= 0.5;   // later scenes start 0.5 s later to make room for the map scene
+  // ---------- S6  20.1 – 24.7  numbers ----------
+  if (scene('s6', t, 20.1, 24.7, .45, .45)) {
+    const sw = eio(P(t, 22.3, 22.9));
+    $('s6A').style.opacity = 1 - sw; $('s6B').style.opacity = sw;
+    txt('s6a0', t, 20.4); txt('s6a1', t, 20.4); txt('s6a2', t, 20.8);
+    $('n92').textContent = Math.round(92 * eo(P(t, 20.4, 21.6))) + '%';
+    const c1 = eo(P(t, 20.9, 21.7));
+    $('c1').style.opacity = c1; $('c1').style.transform = `translateY(${(1 - c1) * 60}px)`;
+    $('c1i').style.transform = `scale(${lerp(1.0, 1.1, P(t, 20.9, 23))})`;
+    txt('s6b1', t, 22.5); txt('s6b2', t, 22.8);
+    $('n73').textContent = Math.round(73 * eo(P(t, 22.5, 23.6))) + '%';
+    const c2 = eo(P(t, 22.7, 23.5));
+    $('c2').style.opacity = c2; $('c2').style.transform = `translateY(${(1 - c2) * 60}px)`;
+    $('c2i').style.transform = `scale(${lerp(1.1, 1.0, P(t, 22.7, 24.7))})`;
+  }
+  // ---------- S7  24.4 – 28.7  resort montage ----------
+  if (scene('s7', t, 24.4, 28.7, .45, .45)) {
+    const starts = [24.4, 25.45, 26.5, 27.55];
+    starts.forEach((s0, k) => {
+      const el = $('m' + (k + 1));
+      el.style.opacity = k === 0 ? 1 : P(t, s0 - .3, s0 + .1);
+      const zz = P(t, s0 - .3, s0 + 1.5);
+      el.querySelector('img').style.transform = `scale(${lerp(1.14, 1.0, zz)}) translateX(${lerp(k % 2 ? -18 : 18, 0, zz)}px)`;
+    });
+    txt('s7a', t, 24.8); txt('s7b', t, 25.2, null, 1);
+  }
+  // ---------- S8  28.4 – 32.3  from home ----------
+  if (scene('s8', t, 28.4, 32.3, .45, .5)) {
+    txt('s8a', t, 28.7); txt('s8b', t, 29.3);
+    const c = eo(P(t, 29.0, 29.9));
+    $('c3').style.opacity = c; $('c3').style.transform = `translateY(${(1 - c) * 60}px)`;
+    $('c3i').style.transform = `scale(${lerp(1.0, 1.12, P(t, 29.0, 32.3))})`;
+    txt('s8c', t, 29.8);
+    $('s8c').style.opacity *= .6;
+  }
+  // ---------- S9  31.9 – 37  end card ----------
+  if (scene('s9', t, 31.9, 37, .6, 0)) {
+    $('s9bg').style.transform = `scale(${lerp(1.15, 1.0, eo(P(t, 31.9, 37)))})`;
+    txt('s9a', t, 32.3, null, 1.1);
+    const up = eio(P(t, 33.5, 34.3));
+    $('s9a').style.transform += ` translateY(${-200 * up}px) scale(${1 - .14 * up})`;
+    txt('s9b', t, 33.9); $('s9b').style.transform += ` translateY(${-150}px)`;
+    txt('s9c', t, 34.4, null, 1); txt('s9d', t, 35.0);
+  }
+  $('black').style.opacity = P(t, 36.2, 37);
+}
+window.render = render;
+window.DURATION = DURATION;
+if (!/[?&]render/.test(location.search)) {   // live preview in a browser
+  const t0 = performance.now();
+  (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>

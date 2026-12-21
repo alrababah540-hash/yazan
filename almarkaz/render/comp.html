@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>AlMarkaz reel compositor</title>
+<style>
+@font-face{font-family:'Cormorant';font-weight:500;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:'Cormorant';font-weight:600;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:'Cormorant';font-weight:700;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2)}
+@font-face{font-family:'Cormorant';font-weight:500;font-style:italic;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2)}
+:root{--gold:#D4AF6A;--gold2:#F1D9A0;--gold3:#9E7A3C;--ink:#0B0B0D;--char:#16171B;--mut:#8D8F96}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000}
+.bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%;will-change:transform,opacity,filter}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;inset:0;pointer-events:none}
+.shade{position:absolute;inset:0}
+.serif{font-family:'Cormorant',serif}
+.sans{font-family:'Inter','Inter Display',sans-serif}
+.gold{color:#DDB46A;text-shadow:0 0 34px rgba(212,175,106,.35),0 2px 18px rgba(0,0,0,.55)}
+.t{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:transform,opacity,filter}
+.kick{font-family:'Inter',sans-serif;font-weight:600;font-size:26px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.hl{font-family:'Cormorant',serif;font-weight:600;color:#fff;line-height:.92;letter-spacing:.01em;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.rule{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);left:50%;transform:translateX(-50%);width:0}
+.src{position:absolute;left:70px;right:70px;font:500 21px 'Inter';letter-spacing:.04em;color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9);opacity:0;text-align:left}
+.cap{position:absolute;left:90px;right:90px;top:1330px;text-align:center;font:600 46px/1.22 'Inter';color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);opacity:0}
+.cap b{color:var(--gold2);font-weight:700}
+.stat{position:absolute;left:90px;right:90px;text-align:center;opacity:0;padding:30px 0 34px;background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(8,8,10,.46) 0%,rgba(8,8,10,.24) 45%,rgba(8,8,10,.08) 68%,transparent 85%)}
+.stat .n{font-family:'Cormorant',serif;font-weight:600;font-size:150px;line-height:1;letter-spacing:.005em}
+.stat .l{text-shadow:0 2px 12px rgba(0,0,0,.8);font:600 25px 'Inter';letter-spacing:.38em;text-transform:uppercase;color:#fff;margin-top:6px}
+.chip{display:inline-block;font:700 24px 'Inter';letter-spacing:.06em;color:#0B0B0D;background:var(--gold);padding:6px 14px;border-radius:4px;margin-left:12px;vertical-align:middle}
+#mapLabels div{position:absolute;white-space:nowrap;opacity:0}
+.mlab{font:600 22px 'Inter';letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.mlab.big{font-size:28px;color:#fff}
+.mtag{font:700 18px 'Inter';letter-spacing:.14em;text-transform:uppercase;color:#0B0B0D;background:var(--gold);padding:5px 10px;border-radius:3px}
+.mtag.dash{background:transparent;color:var(--gold2);border:1.5px dashed var(--gold);font-weight:600}
+.card{position:absolute;left:70px;right:70px;background:rgba(12,12,14,.72);border:1px solid rgba(212,175,106,.45);border-radius:6px;padding:30px 36px;opacity:0;backdrop-filter:blur(6px)}
+.kpi{display:flex;align-items:baseline;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.kpi:last-child{border-bottom:none}
+.kpi .k{font:600 24px 'Inter';letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.kpi .v{font-family:'Cormorant',serif;font-weight:600;font-size:92px;line-height:1;color:#fff}
+.kpi .d{font:700 30px 'Inter';color:var(--gold2);margin-left:14px}
+#chart .row{position:absolute;left:70px;right:70px;height:150px;opacity:0}
+#chart .rl{font:600 25px 'Inter';letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+#chart .bar{position:absolute;top:56px;height:62px;border-radius:2px}
+#chart .val{position:absolute;top:50px;font-family:'Cormorant',serif;font-weight:700;font-size:72px;line-height:1}
+#axis{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+#grain{mix-blend-mode:overlay;opacity:.11}
+.ntag{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.ntag .nm{font-family:'Cormorant',serif;font-weight:600;font-size:92px;line-height:1;color:#fff;letter-spacing:.04em;text-shadow:0 2px 26px rgba(0,0,0,.6)}
+.ntag .nm b{color:#DDB46A;font-weight:700}
+.ntag .ns{font:600 23px 'Inter';letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-top:16px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.ptr{position:absolute;width:2px;background:linear-gradient(180deg,var(--gold),rgba(212,175,106,0));opacity:0}
+.pc{position:absolute;opacity:0;text-align:center}
+.pc .im{width:292px;height:430px;border:1.5px solid rgba(212,175,106,.75);border-radius:4px;background-size:cover;background-position:50% 30%;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.pc .pl{font:700 19px 'Inter';letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-top:16px;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.pc .pst{font:600 16px 'Inter';letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-top:6px}
+</style></head>
+<body><div id="stage">
+  <img id="bg0" class="bg"><img id="bg1" class="bg"><img id="bg2" class="bg">
+  <canvas id="map" width="1080" height="1920" style="opacity:0"></canvas>
+  <div id="mapLabels" class="layer"></div>
+  <div id="shade" class="shade"></div>
+  <div id="ui" class="layer"></div>
+  <canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+  <div id="vig" class="shade" style="background:radial-gradient(ellipse 85% 70% at 50% 48%,transparent 55%,rgba(0,0,0,.55) 100%)"></div>
+</div>
+<script src="map_data.js"></script>
+<script src="timeline.js"></script>
+<script>
+const $=s=>document.querySelector(s), ui=$('#ui');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eio=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2, eo=u=>1-Math.pow(1-u,3), eo5=u=>1-Math.pow(1-u,5);
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+function el(html,cls,style){const d=document.createElement('div');d.className=cls||'';if(style)d.style.cssText=style;d.innerHTML=html;ui.appendChild(d);return d}
+// visibility envelope: fade/rise in at t0, out at t1
+function env(e,t,t0,t1,o={}){const fi=o.fi??.45,fo=o.fo??.35,rise=o.rise??34,blur=o.blur??10,sc=o.sc??0;
+  const a=eo(prog(t,t0,t0+fi)), b=1-eio(prog(t,t1-fo,t1)); const v=Math.min(a,b);
+  e.style.opacity=(t<t0||t>t1)?0:v; const y=(1-a)*rise-(1-b)*rise*0.4;
+  e.style.transform=`translateY(${y}px) scale(${1+sc*(1-a)})`; e.style.filter=blur?`blur(${(1-v)*blur}px)`:'' ; return v}
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function counter(e,t,t0,dur,to,f=fmt){e.textContent=f(to*eo5(prog(t,t0,t0+dur)))}
+
+/* ---------------- background segments ---------------- */
+const SEGS=TL.segs; const bgs=[$('#bg0'),$('#bg1'),$('#bg2')];
+function segFrame(s,t){
+  if(s.seq){const f=Math.round((s.src0+(t-s.t0)*(s.rate||1))*30)+1;return `../build/seq/${s.seq}/${String(clamp(f,1,151)).padStart(4,'0')}.jpg`}
+  return s.img}
+function kb(s,t){const u=eio(prog(t,s.t0,s.t1+(s.xfNext||0)));const k=s.kb||[1,1,0,0,0,0];
+  return `translate(${lerp(k[2],k[4],u)}px,${lerp(k[3],k[5],u)}px) scale(${lerp(k[0],k[1],u)})`}
+async function drawBG(t){
+  const act=[];SEGS.forEach((s,i)=>{const nx=SEGS[i+1];const end=s.t1+(nx?(nx.xf||0):0);if(t>=s.t0&&t<end)act.push(s)});
+  const loads=[];bgs.forEach(b=>b.style.opacity=0);
+  act.slice(-3).forEach((s,j)=>{const b=bgs[j];
+    if(s.type==='map'||s.type==='black'){b.style.opacity=0;return}
+    const src=segFrame(s,t);if(!b.src.endsWith(src.replace('..','')))b.src=src;loads.push(b.decode().catch(()=>{}));
+    b.style.opacity=s.xf?eo(prog(t,s.t0,s.t0+s.xf)):1;b.style.transform=kb(s,t);
+    b.style.filter=(typeof s.filter==='function'?s.filter(t):s.filter)||'';b.style.zIndex=j});
+  const m=act.find(s=>s.type==='map');$('#map').style.opacity=m?(m.xf?eo(prog(t,m.t0,m.t0+m.xf)):1):0;
+  if(m)drawMap(t,m);else $('#mapLabels').style.opacity=0;
+  await Promise.all(loads);
+}
+
+/* ---------------- map ---------------- */
+const MC=$('#map').getContext('2d'); const [CX,CY]=MAP.centre; const KX=111320*Math.cos(CY*Math.PI/180),KY=110574;
+const XY=(lon,lat)=>[(lon-CX)*KX,(lat-CY)*KY];
+function pip(p,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[x,y]=r[j];if((b>p[1])!=(y>p[1])&&p[0]<(x-a)*(p[1]-b)/(y-b)+a)c=!c}return c}
+const MARYAH=MAP.land.find(r=>pip(XY(54.3885,24.5005),r.outer));
+const ML={};function mlab(id,html,cls){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('#mapLabels').appendChild(d);ML[id]=d;return d}
+mlab('ad','Abu Dhabi Island','mlab big');mlab('reem','Al Reem Island','mlab');mlab('saad','Saadiyat Island','mlab');
+mlab('mar','Al Maryah Island','mlab big');mlab('adgm','ADGM','mtag');mlab('mk','AlMarkaz ADGM','mtag');
+mlab('mkd','In development','mtag dash');mlab('rail','Planned · Etihad Rail high-speed station<br><span style="font-weight:500;letter-spacing:.08em">AlMarkaz Station · exact site not shown</span>','mtag dash');
+mlab('north','N ↑','mlab');mlab('osm','Map data © OpenStreetMap contributors','mlab');
+function drawMap(t,s){
+  const u=eio(prog(t,s.t0+0.1,s.t1-0.35));
+  const c0=XY(54.405,24.47),c1=XY(54.3945,24.5010);const cx=lerp(c0[0],c1[0],u),cy=lerp(c0[1],c1[1],u);
+  const w=Math.exp(lerp(Math.log(26000),Math.log(3300),u)); const sc=1080/w; const oy=820;
+  const P=([x,y])=>[540+(x-cx)*sc,oy-(y-cy)*sc];
+  const g=MC; g.setTransform(1,0,0,1,0,0);
+  const wg=g.createLinearGradient(0,0,0,1920);wg.addColorStop(0,'#07090c');wg.addColorStop(1,'#0d1015');g.fillStyle=wg;g.fillRect(0,0,1080,1920);
+  // faint grid
+  g.strokeStyle='rgba(212,175,106,0.05)';g.lineWidth=1;for(let i=0;i<1080;i+=90){g.beginPath();g.moveTo(i,0);g.lineTo(i,1920);g.stroke()}for(let j=0;j<1920;j+=90){g.beginPath();g.moveTo(0,j);g.lineTo(1080,j);g.stroke()}
+  const path=r=>{g.beginPath();r.outer.forEach((p,i)=>{const q=P(p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();(r.holes||[]).forEach(h=>{h.forEach((p,i)=>{const q=P(p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath()})};
+  MAP.land.forEach(r=>{path(r);g.fillStyle='#1b1c21';g.fill('evenodd');g.strokeStyle='rgba(212,175,106,0.38)';g.lineWidth=1.4;g.stroke()});
+  // Al Reem (OSM-named) subtle outline
+  const ra=clamp((u-.35)/.3);MAP.reem.forEach(r=>{path(r);g.fillStyle=`rgba(212,175,106,${.06*ra})`;g.fill('evenodd')});
+  // Al Maryah highlight (existing: solid)
+  const ma=clamp((u-.55)/.25);if(MARYAH){path(MARYAH);g.fillStyle=`rgba(212,175,106,${.30*ma})`;g.fill();g.strokeStyle=`rgba(241,217,160,${.9*ma})`;g.lineWidth=2.5;g.stroke()}
+  // AlMarkaz: approximate location marker (in development: dashed ring, no invented boundary)
+  const ka=clamp((u-.72)/.2);const k=P(XY(54.3975,24.5035));
+  if(ka>0){const pulse=(t*0.9)%1;g.setLineDash([10,8]);g.strokeStyle=`rgba(241,217,160,${ka})`;g.lineWidth=2.5;g.beginPath();g.arc(k[0],k[1],58,0,7);g.stroke();g.setLineDash([]);
+    g.strokeStyle=`rgba(212,175,106,${ka*(1-pulse)})`;g.beginPath();g.arc(k[0],k[1],20+pulse*70,0,7);g.stroke();
+    g.fillStyle=`rgba(241,217,160,${ka})`;g.beginPath();g.arc(k[0],k[1],9,0,7);g.fill()}
+  // scale bar 1 km
+  const sb=1000*sc;g.fillStyle='rgba(255,255,255,.7)';g.fillRect(80,1500,sb,3);g.font='600 20px Inter';g.fillText('1 km',80,1490);
+  $('#mapLabels').style.opacity=1;
+  const L=(id,lon,lat,a,dx=0,dy=0,anchor='c')=>{const d=ML[id],q=P(XY(lon,lat));d.style.opacity=a;const w=d.offsetWidth,h=d.offsetHeight;
+    d.style.left=(q[0]+dx-(anchor==='c'?w/2:anchor==='r'?w:0))+'px';d.style.top=(q[1]+dy-h/2)+'px'};
+  L('ad',54.37,24.462,1-clamp((u-.25)/.25));L('saad',54.44,24.535,1-clamp((u-.3)/.25));L('reem',54.408,24.497,clamp((u-.4)/.2)*(1-clamp((u-.8)/.15)),0,0);
+  L('mar',54.3887,24.4985,ma,0,0);L('adgm',54.3887,24.4985,ma,0,46);
+  L('mk',54.3975,24.5035,ka,0,-118);L('mkd',54.3975,24.5035,ka,0,-78);L('rail',54.3975,24.4935,clamp((u-.88)/.1),0,150);
+  ML.north.style.cssText+=`;left:960px;top:270px;opacity:${clamp(u*4)}`;ML.osm.style.cssText+=`;left:80px;top:1530px;opacity:.55;font-size:15px;letter-spacing:.12em`;
+}
+
+/* ---------------- UI elements ---------------- */
+const E={};
+// S1 hook
+E.bil=el('<div class="hl serif gold" style="font-size:190px">AED 1</div><div class="hl serif gold" style="font-size:150px;letter-spacing:.06em">BILLION</div>','t','top:600px');
+E.r225=el('<div class="hl serif" style="font-size:230px">225</div><div class="kick" style="color:#fff;font-size:30px;margin-top:4px">Residences</div>','t','top:560px');
+E.sold=el('<div class="hl serif" style="font-size:132px">SOLD OUT</div><div class="hl serif gold" style="font-size:118px;font-style:italic;font-weight:500">in hours.</div>','t','top:600px');
+E.s1src=el('Equinox Residences · 31 storeys · AlMarkaz ADGM&nbsp;&nbsp;|&nbsp;&nbsp;Source: Modon, Dec 2026','src','top:1500px');
+// S2 scale
+E.sqm=el('<div class="n gold">1.3M</div><div class="l">sqm masterplan</div>','stat','top:470px');
+E.homes=el('<div class="n gold">14,000+</div><div class="l">planned homes</div>','stat','top:380px');
+E.work=el('<div class="n gold">40,000+</div><div class="l">planned workplaces</div>','stat','top:660px');
+E.s2src=el('Source: Modon AlMarkaz ADGM masterplan, Dec 2026 · Renders: Modon','src','top:1500px');
+E.s2k=el('AlMarkaz ADGM','t kick','top:330px');
+// S3 map header
+E.mapk=el('Where it sits','t kick','top:250px');
+// S3 KPIs
+E.kpi=el(`<div class="kick" style="text-align:left;margin-bottom:10px">ADGM · Q3 2026 vs Q3 2025</div>
+ <div class="kpi"><span class="k">Workforce</span><span><span class="v" id="kv1">0</span><span class="d">+26%</span></span></div>
+ <div class="kpi"><span class="k">Operating firms</span><span><span class="v" id="kv2">0</span><span class="d">+33%</span></span></div>
+ <div class="kpi"><span class="k">Assets under mgmt</span><span><span class="v" style="font-size:70px">growth</span><span class="d">+50%</span></span></div>`,'card','top:330px');
+E.s3src=el('Source: ADGM Q3 2026 results, Dec 2026 (year-on-year)','src','top:1500px');
+// S4 chart
+E.chart=el('','layer');E.chart.id='chart';
+E.chk=el('The market signal','t kick','top:300px');
+E.cht=el('<div class="hl serif" style="font-size:74px;line-height:1">Abu Dhabi residential</div><div class="hl serif gold" style="font-size:60px;font-style:italic;font-weight:500">Q3 2026, year-on-year</div>','t','top:360px');
+const ROWS=[['Transactions',-7],['Sales value',32],['Deals above AED 10M',104]];
+const AX=210,PX=4.7; // axis x, px per %
+ROWS.forEach((r,i)=>{const d=document.createElement('div');d.className='row';d.style.top=(700+i*160)+'px';
+  d.innerHTML=`<div class="rl">${r[0]}</div><div class="bar"></div><div class="val"></div>`;E.chart.appendChild(d);r.el=d});
+const ax=document.createElement('div');ax.id='axis';ax.style.cssText=`left:${70+AX}px;top:740px;height:450px;opacity:0`;E.chart.appendChild(ax);
+E.range=el(`<div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font:600 25px Inter;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85)">Apartment prices</span>
+ <span style="font-family:Cormorant;font-weight:700;font-size:68px;color:#fff">+9% <span style="color:var(--mut);font-weight:500;font-size:48px">to</span> <span class="gold">+24%</span></span></div>
+ <div style="font:500 21px Inter;color:rgba(255,255,255,.66);margin-top:0">range across indices: Savills · Colliers · ValuStrat</div>
+ <div style="height:1px;background:rgba(255,255,255,.18);margin-top:18px"></div>`,'t','top:520px;text-align:left;left:70px;right:70px');
+E.offp=el(`<span style="font:600 24px Inter;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)">Off-plan share</span>
+ <span style="font:700 30px Inter;color:#F1D9A0;margin-left:14px">81%</span><span style="font:500 22px Inter;color:rgba(255,255,255,.7)"> of all deals · </span><span style="font:700 30px Inter;color:#F1D9A0">95%</span><span style="font:500 22px Inter;color:rgba(255,255,255,.7)"> of AED 10M+</span>`,'t','top:1205px;text-align:left;left:70px;right:70px');
+E.s4src=el('Sources: Savills Abu Dhabi residential Q3 2026 (transactions, value, AED 10M+ deals); Colliers & ValuStrat Q3 2026 (prices)','src','top:1480px');
+// S4b connected
+const W4=['Capital','Business','Talent','Real estate'];E.w4=W4.map((w,i)=>el(`<div class="hl serif" style="font-size:118px">${w}</div>`,'t',`top:${400+i*150}px`));
+E.conn=el('<div class="hl serif gold" style="font-size:84px;font-style:italic;font-weight:500">increasingly connected.</div>','t','top:1020px');
+// S5 closing
+E.q1=el('<div class="hl serif" style="font-size:96px;line-height:1.02">The question<br>isn\'t just<br>what sold.</div>','t','top:430px');
+E.q2=el('<div class="hl serif gold" style="font-size:96px;line-height:1.02;font-style:italic;font-weight:500">It\'s what\'s being<br>built around it.</div>','t','top:880px');
+// brand
+E.bn=el('<div class="hl serif" style="font-size:96px;letter-spacing:.08em">YAZAN</div><div class="hl serif" style="font-size:96px;letter-spacing:.08em">ALJALAMNEH</div>','t','top:700px');
+E.brule=el('','rule','top:960px');
+E.bt=el('<div style="font:600 27px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)">Abu Dhabi Real Estate &nbsp;|&nbsp; Investment Insights</div>','t','top:1000px');
+E.bx=el('<div style="font:600 30px Inter;letter-spacing:.5em;color:#fff">EXPORA&nbsp;REALTY</div>','t','top:1110px');
+E.disc=el('For information only — not investment advice. Renders: Modon; planned projects and infrastructure are subject to change.','src','top:1520px;text-align:center;font-size:18px');
+// S6 Seed Residences
+E.sdk=el('Also at AlMarkaz ADGM','t kick','top:250px');
+E.sdT=el('<div class="hl serif" style="font-size:118px">Seed</div><div class="hl serif gold" style="font-size:96px;font-style:italic;font-weight:500">Residences</div><div class="kick" style="color:#fff;font-size:22px;margin-top:22px;letter-spacing:.3em">Two residential towers · Central district</div>','t','top:300px');
+E.sd1=el('<div class="nm">SEED <b>RESIDENCES 1</b></div><div class="ns">Luxury &amp; ultra-luxury homes</div>','ntag','top:215px');
+E.sd2=el('<div class="nm">SEED <b>RESIDENCES 2</b></div><div class="ns">Steps from L’IMAD Towers &amp; AlMarkaz Station</div>','ntag','top:215px');
+E.ptr1=el('','ptr','');E.ptr2=el('','ptr','');
+E.s6src=el('Renders: Modon · Seed Residences 1 &amp; 2, AlMarkaz ADGM. Sales status not disclosed by Modon.','src','top:1500px');
+// S7 three projects, one destination
+E.th1=el('<div class="hl serif" style="font-size:88px;line-height:1">Three residential projects.</div>','t','top:250px');
+E.th2=el('<div class="hl serif gold" style="font-size:96px;line-height:1;font-style:italic;font-weight:500">One destination.</div>','t','top:350px');
+E.mk=el('<div style="font-family:Cormorant;font-weight:600;font-size:86px;letter-spacing:.1em;white-space:nowrap;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.6)">ALMARKAZ <span style="color:#DDB46A;font-weight:500">|</span> ADGM</div>','t','top:250px');
+const PCS=[['../assets/crops/I_equinox_front.jpg','Equinox<br>Residences','Sold out · Dec 2026'],['../assets/crops/K_seed1.jpg','Seed<br>Residences 1',''],['../assets/crops/L_seed2.jpg','Seed<br>Residences 2','']];
+E.plink=el('','rule','top:935px');
+E.pcs=PCS.map((p,i)=>el(`<div class="im" style="background-image:url(${p[0]})"></div><div class="pl">${p[1]}</div><div class="pst">${p[2]||'&nbsp;'}</div>`,'pc',`left:${54+i*330}px;top:720px`));
+E.s7src=el('Equinox sell-out: Modon, 15 Dec 2026 · Renders: Modon','src','top:1500px');
+// captions
+E.cap=el('','cap');
+
+/* ---------------- frame ---------------- */
+const G=$('#grain').getContext('2d'),GD=G.createImageData(540,960);
+function grain(seed){let s=seed*9301+49297;for(let i=0;i<GD.data.length;i+=4){s=(s*16807)%2147483647;const v=128+((s&255)-128)*.9;GD.data[i]=GD.data[i+1]=GD.data[i+2]=v;GD.data[i+3]=255}G.putImageData(GD,0,0)}
+function shade(t){ // legibility gradients per scene
+  const S=TL.at;let top=0,bot=.35,full=0;
+  if(t<S.s2)full=t<1.1?1:.38; else if(t<S.map){top=.78;full=.12} else if(t<S.kpi)full=0; else if(t<S.chart)full=.35; else if(t<S.conn)full=.72; else if(t<S.seed)full=.5; else if(t<S.seed1){top=.55;full=.1} else if(t<S.three){top=.62;full=.05} else if(t<S.close){top=.5;full=.25} else if(t<S.brand)full=.42; else full=lerp(.42,.8,prog(t,S.brand,S.brand+.8));
+  $('#shade').style.background=`linear-gradient(180deg,rgba(0,0,0,${top}) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 58%,rgba(0,0,0,${bot}) 100%),rgba(0,0,0,${full})`}
+window.renderAt=async function(t,frame){
+  const S=TL.at;
+  await drawBG(t); shade(t); grain(frame||Math.round(t*30));
+  // S1
+  env(E.bil,t,.18,1.15,{fi:.5,sc:.06,rise:0,blur:14}); env(E.r225,t,1.95,4.35,{sc:.04}); env(E.sold,t,4.6,S.s2-.05,{fi:.35});
+  env(E.s1src,t,2.2,S.s2-.1,{rise:0,blur:0});
+  // S2
+  env(E.s2k,t,S.s2+.2,S.map-.1,{rise:12});
+  env(E.sqm,t,S.s2+.35,S.s2b-.05); counter(E.sqm.querySelector('.n'),t,S.s2+.35,1.2,1.3,n=>n.toFixed(1)+'M');
+  env(E.homes,t,S.s2b+.1,S.map-.05); counter(E.homes.querySelector('.n'),t,S.s2b+.1,1.3,14000,n=>fmt(Math.round(n/100)*100)+'+');
+  env(E.work,t,S.s2b+1.1,S.map-.05); counter(E.work.querySelector('.n'),t,S.s2b+1.1,1.3,40000,n=>fmt(Math.round(n/100)*100)+'+');
+  env(E.s2src,t,S.s2+.3,S.map-.1,{rise:0,blur:0});
+  // S3
+  env(E.mapk,t,S.map+.25,S.kpi-.1,{rise:10});
+  env(E.kpi,t,S.kpi+.1,S.chart-.05,{rise:50}); counter($('#kv1'),t,S.kpi+.2,1.4,50078); counter($('#kv2'),t,S.kpi+.4,1.4,4291);
+  env(E.s3src,t,S.kpi+.2,S.chart-.1,{rise:0,blur:0});
+  // S4 chart
+  env(E.chk,t,S.chart+.1,S.conn-.05,{rise:10}); env(E.cht,t,S.chart+.2,S.conn-.05);
+  const cv=t>=S.chart&&t<S.conn; E.chart.style.opacity=cv?1-eio(prog(t,S.conn-.3,S.conn)):0; ax.style.opacity=eo(prog(t,S.chart+.4,S.chart+.8));
+  ROWS.forEach((r,i)=>{const t0=S.chart+[2.7,3.4,4.5][i],u=eo5(prog(t,t0,t0+(i==2?1.3:.9)));r.el.style.opacity=eo(prog(t,t0,t0+.3));
+    const w=Math.abs(r[1])*PX*u,bar=r.el.querySelector('.bar'),val=r.el.querySelector('.val');
+    if(r[1]<0){bar.style.left=(AX-w)+'px';bar.style.width=w+'px';bar.style.background='#6B6F78';val.style.left=(AX-w-150)+'px';val.style.color='#B9BCC4'}
+    else{bar.style.left=(AX+2)+'px';bar.style.width=w+'px';bar.style.background=i==2?'linear-gradient(90deg,#9E7A3C,#F1D9A0)':'linear-gradient(90deg,#7d6232,#C9A45C)';val.style.left=(AX+w+18)+'px';val.style.color=i==2?'#F1D9A0':'#fff'}
+    val.textContent=(r[1]>0?'+':'−')+Math.round(Math.abs(r[1])*u)+'%'});
+  env(E.range,t,S.chart+.55,S.conn-.05,{rise:20}); env(E.offp,t,S.chart+5.5,S.conn-.05,{rise:14}); env(E.s4src,t,S.chart+.4,S.conn-.1,{rise:0,blur:0});
+  // S4b
+  E.w4.forEach((e,i)=>env(e,t,S.conn+.02+i*.16,S.seed-.05,{rise:40,fi:.35}));env(E.conn,t,S.conn+.7,S.seed-.05,{fi:.4});
+  // S6 Seed
+  env(E.sdk,t,S.seed+.25,S.seed1-.1,{rise:10}); env(E.sdT,t,S.seed+.45,S.seed1-.1,{fi:.6});
+  env(E.sd1,t,S.seed1+.15,S.seed2-.08,{fi:.5,rise:22}); env(E.sd2,t,S.seed2+.15,S.three-.08,{fi:.5,rise:22});
+  const P1=[548,350,430],P2=[528,350,430];
+  [[E.ptr1,P1,S.seed1,S.seed2],[E.ptr2,P2,S.seed2,S.three]].forEach(([e,p,a,b])=>{const g=eo(prog(t,a+.45,a+1.1));e.style.left=p[0]+'px';e.style.top=p[1]+'px';e.style.height=(p[2]-p[1])*g+'px';e.style.opacity=(t>=a&&t<b)?Math.min(g*1.5,1-eio(prog(t,b-.3,b))):0});
+  env(E.s6src,t,S.seed+.3,S.three-.1,{rise:0,blur:0});
+  // S7 three projects
+  env(E.th1,t,S.three+.2,S.mk-.05,{fi:.5}); env(E.th2,t,S.three+.75,S.mk-.05,{fi:.55});
+  env(E.mk,t,S.mk+.05,S.close-.05,{fi:.6,sc:.04,rise:0,blur:14});
+  E.pcs.forEach((e,i)=>env(e,t,S.three+.45+i*.28,S.close-.08,{fi:.55,rise:60}));
+  E.plink.style.width=(940*eio(prog(t,S.three+.5,S.three+1.6)))+'px';E.plink.style.opacity=(t>=S.three&&t<S.close)?1-eio(prog(t,S.close-.35,S.close)):0;
+  env(E.s7src,t,S.three+.4,S.close-.1,{rise:0,blur:0});
+  // S5
+  env(E.q1,t,S.close+.1,S.brand-.05,{fi:.6}); env(E.q2,t,S.close+1.9,S.brand-.05,{fi:.6});
+  // brand
+  env(E.bn,t,S.brand+.3,99,{fi:.8,rise:20,sc:.03}); E.brule.style.width=(520*eio(prog(t,S.brand+.7,S.brand+1.5)))+'px';
+  env(E.bt,t,S.brand+.9,99,{rise:14}); env(E.bx,t,S.brand+1.25,99,{rise:10}); env(E.disc,t,S.brand+1.0,99,{rise:0,blur:0});
+  // captions
+  const c=TL.caps.find(c=>t>=c[0]&&t<c[1]); if(c){E.cap.innerHTML=c[2];env(E.cap,t,c[0],c[1],{fi:.12,fo:.1,rise:8,blur:0})}else E.cap.style.opacity=0;
+};
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>

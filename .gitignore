@@ -17,3 +17,10 @@ frames_reel2/
 audio/build_reel2/*.wav
 frames_reel3/
 audio/build_reel3/*.wav
+
+# AlMarkaz reel
+almarkaz/build/
+almarkaz/audio/ar_test/
+almarkaz/output/almarkaz_adgm_reel_1080x1920.mp4
+almarkaz/audio/build/*.wav
+!almarkaz/audio/build/master.wav

@@ -6,11 +6,15 @@ section{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bott
 section>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 section>i{position:absolute;inset:0;background:var(--v)}   /* tone of the picture itself, deepened where text sits */
 section>b{position:absolute;inset:0;background:#4b5563;mix-blend-mode:color}   /* brand Slate pulled through the picture */
+.m>img{filter:contrast(.84) saturate(.78) brightness(1.03)}          /* soft, matte grade */
+.m>u{position:absolute;inset:0;background:#e6d5b8;mix-blend-mode:soft-light;opacity:.28}
+.sig{position:absolute;right:64px;bottom:54px;text-align:right;color:#e6d5b8;font:400 38px/1.2 A}.sig span{display:block;font:400 25px/1.4 J}
+.m .fade{position:absolute;inset:auto 0 0;height:300px;background:radial-gradient(460px 210px at 92% 78%,#1f2937d8,transparent),linear-gradient(transparent,#1f2937b8)}
 .t{position:absolute;color:var(--c)}.t p{text-wrap:pretty}
 .f{font-family:H;font-weight:400}.f h2{font:400 58px/1.12 V;text-wrap:balance}
 .m{font-family:J;font-weight:400}.m h2{font:400 54px/1.18 A;text-wrap:balance}
 .t p{font-size:30px;line-height:1.42}.t h2+p{margin-top:20px}.t small{display:block;font-size:20px;line-height:1.5;margin-top:26px;opacity:.86}
-</style><body><script src=slides.js></script><script>
-for(const [id,s] of Object.entries(S)){const e=document.createElement('section');e.id=id;e.className=id[0];
- e.innerHTML=`<img src="${s.img||'gen/'+id+'.png'}" style="${s.is||''}">`+(s.g?`<b style="opacity:${s.g}"></b>`:'')+(s.l?`<b style="background:#1f2937;mix-blend-mode:screen;opacity:${s.l}"></b>`:'')+(s.v?`<i style="--v:${s.v}"></i>`:'')+(s.svg?`<svg viewBox="0 0 1080 1350" style="position:absolute;inset:0;font-family:V">${s.svg}</svg>`:'')+s.t.map(t=>`<div class=t style="--c:${t.c||s.c};${t.s}">${t.h}</div>`).join('');document.body.append(e)}
+</style><body><script src=contact.js></script><script src=slides.js></script><script>
+for(const [id,s] of Object.entries(S)){const e=document.createElement('section');e.id=id;if(s.file)e.dataset.file=s.file;e.className=id[0];
+ e.innerHTML=`<img src="${s.img||'gen/'+id+'.png'}" style="${s.is||''}">`+(s.g?`<b style="opacity:${s.g}"></b>`:'')+(s.l?`<b style="background:#1f2937;mix-blend-mode:screen;opacity:${s.l}"></b>`:'')+(id[0]=='m'?'<u></u>':'')+(s.v?`<i style="--v:${s.v}"></i>`:'')+(id[0]=='m'&&!s.end?'<div class=fade></div>':'')+(s.svg?`<svg viewBox="0 0 1080 1350" style="position:absolute;inset:0;font-family:V">${s.svg}</svg>`:'')+s.t.map(t=>`<div class=t style="--c:${t.c||s.c};${t.s}">${t.h}</div>`).join('')+(id[0]=='m'&&!s.end?'<div class=sig>'+ME.name+'<span>'+ME.company+'</span></div>':'');document.body.append(e)}
 </script>

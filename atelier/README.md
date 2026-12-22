@@ -12,3 +12,4 @@ Colour (Marsa): Sand #E6D5B8 lettering, Slate #4B5563 pulled through every pictu
 Real renders: Marsa 1, 3, 4, 5, 6, 7, 9 (sky extended and lettering added on 1, 3, 4, 5, 6; buildings and people compared with the originals). Marsa 2 and 8 are symbolic scenes and show no project design.
 Facts: Aldar, 22 July and 17 September 2026. The AED 100 billion value is dated on the slide because Aldar's results release of 27 October 2026 gives AED 60 billion.
 Renders, generated scenes and finished slides are not committed: the repo is public and the pictures belong to Aldar and DCT Abu Dhabi.
+Contact details live in `contact.js`, which is not committed: `const ME={name:'...',company:'...',phone:'...'};`

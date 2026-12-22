@@ -40,7 +40,7 @@ cell=lambda c,bg,w,x='':f'<div style="flex:0 0 {w}px;box-sizing:border-box;backg
 rowd=lambda cs,h:f'<div style="display:flex;height:{h}px;flex:none">{"".join(cs)}</div>'
 # name, title, language, primary box, dark(bg,main,accent,overlap), light(...), swatches, idea, typography, sample
 C={
-1:('Arcade','High-end hospitality, and the arcades of Arab cities',(1100,330),('#A9472A','#F0DFC4','#4A1A0E'),('#F0DFC4','#A9472A','#4A1A0E'),[('Terracotta','#A9472A'),('Sand','#F0DFC4'),('Kiln','#4A1A0E')],
+1:('Arcade','High-end hospitality, and the arcades of Arab cities',(1100,330),('#A9472A','#F0DFC4','#F0DFC4'),('#F0DFC4','#A9472A','#4A1A0E'),[('Terracotta','#A9472A'),('Sand','#F0DFC4'),('Kiln','#4A1A0E')],
  'One arch builds the name. It stands up as A, doubles as M, turns over as U and holds up the crossbar of H. Read together, the letters make a colonnade. The monogram is a doorway: the A is the arch, and the Z is the threshold you step over.',
  'Custom condensed capitals, drawn nearly three times as tall as they are wide, in one even weight.'),
 2:('Two points','Swiss modernism',(900,470),('#1438C8','#FFFFFF','#FFFFFF'),('#FFFFFF','#1438C8','#1438C8'),[('Cobalt','#1438C8'),('White','#FFFFFF')],

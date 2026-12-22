@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Marsa and Fahid, cover series</title>
+<style>
+@font-face{font-family:B;font-weight:400 900;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{font-family:P,sans-serif;background:#888}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:40px;isolation:isolate}
+.v{position:absolute;left:0;top:0;width:1080px;overflow:hidden}
+.v img{position:absolute;max-width:none}
+.w{position:absolute;left:0;width:1080px;text-align:center;font-family:B,serif;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.t{position:absolute;left:64px;width:952px;font-size:38px;line-height:1.36;text-wrap:balance}
+.f{position:absolute;left:64px;font-size:20px}
+</style><body><script src="scenes.js"></script><script>
+for(const k in DECKS)DECKS[k].forEach((c,i)=>document.write(`<section class="s" id="${k}-${i+1}">${scene(c)}</section>`));
+</script></body></html>

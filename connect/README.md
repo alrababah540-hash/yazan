@@ -11,3 +11,7 @@ Sources
 - Map: `data/abudhabi_map_v2.json` (Overture Maps / OpenStreetMap, ODbL); the route on it is schematic
 
 Photos and finished slides are not committed: this repo is public and the renders belong to Aldar.
+
+## Separate decks (latest)
+`node connect/render_decks.js` renders `decks.html`: 7 slides for Marsa (`marsa-1..7`) and 7 for Fahid (`fahid-1..7`). `connect.html` is the earlier combined version.
+Fahid's coastline, beach and home figures: Aldar's Fahid Island launch release. Yas and Saadiyat attractions on `fahid-3` are general knowledge, not from Aldar's drive-time pages.

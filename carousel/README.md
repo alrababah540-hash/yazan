@@ -12,3 +12,10 @@ To rebuild, put these files in `carousel/photos/`:
 | talay-villa | Aldar | aldar.com, Talay launch release (17 Sep 2026) |
 | fahid-residences | Aldar | aldar.com, Fahid launch-week sales release (20 Jun 2025) |
 | fahid-beach, fahid-aerial, fahid-park | Aldar | domusweb.it, Kengo Kuma Fahid gallery (10 Dec 2025) |
+
+## One carousel per project (animated)
+
+`decks.html` holds both 7-slide decks. `node carousel/render_decks.js stills` writes the stills, and
+`node carousel/render_decks.js video <marsa|fahid> <1-7>` writes a 6 s clip. Output goes to `carousel/out/` (not committed).
+
+Extra photos: `marsa-daralfunoon` (DCT Abu Dhabi, archdaily.com/1053993); `fahid-villa`, `fahid-boardwalk` (Aldar, Domus gallery above).

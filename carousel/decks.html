@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Two carousels</title>
+<style>
+@font-face{font-family:C;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:C;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{overflow:hidden;width:1080px;height:1350px;font-family:P,sans-serif}
+#w{position:absolute;top:0;left:0;width:7560px;height:1350px;overflow:hidden;background:var(--panel);color:var(--ink)}
+.marsa{--panel:#1F2937;--ink:#E6D5B8}.fahid{--panel:#E6D5B8;--ink:#1F2937}
+.ph{position:absolute;top:0;overflow:hidden}.ph i{position:absolute;inset:0;background-size:cover}
+svg{position:absolute;inset:0}
+.t{position:absolute;width:936px}
+.l{display:block;overflow:hidden;padding-bottom:.24em;margin-bottom:-.24em}.l>span{display:block}
+.h{font-family:C,serif;font-weight:500;line-height:.9;letter-spacing:-.02em;font-variant-numeric:lining-nums;white-space:nowrap}
+.p{font-size:37px;line-height:1.36;font-weight:400}
+.row{display:grid;grid-template-columns:310px 1fr;align-items:baseline;column-gap:26px;font-size:34px;line-height:1.32}
+.wide{grid-template-columns:400px 1fr}.row b{font-family:C,serif;font-weight:600;font-size:54px;line-height:1;font-variant-numeric:lining-nums}
+.cr{position:absolute;top:28px;font-size:19px;color:#fff;background:rgba(31,41,55,.72);padding:5px 12px;border-radius:6px;white-space:nowrap;transform:translateX(-100%)}
+</style><div id="w"></div>
+<script>
+const L=(c,s,st='')=>`<span class="l ${c}" style="${st}"><span>${s}</span></span>`;
+const H=(px,s)=>L('h',s,`font-size:${px}px`), P=(s,mt=0)=>L('p',s,`margin-top:${mt}px`), R=(b,s,mt=26,c='')=>L('',`<span class="row ${c}"><b>${b}</b><span>${s}</span></span>`,`margin-top:${mt}px`);
+const DCT='Render: DCT Abu Dhabi',ALD='Render: Aldar';
+const D={
+marsa:{edge:[[0,850],[540,752],[1080,842],[1620,955],[2160,900],[2700,838],[3240,950],[3780,985],[4320,650],[4860,505],[5400,740],[5940,925],[6480,850],[7020,790],[7560,880]],
+ bands:[['#4B5563',1,34,22,.0021],['#E6D5B8',.5,62,30,.0034]],
+ ph:[[0,1,1000,'marsa-promenade','50% 20%'],[1,2,1080,'marsa-waterfront','50% 60%'],[3,1,1200,'marsa-daralfunoon','50% 30%'],[4,1,860,'marsa-daralfunoon-night','50% 38%'],[5,2,1130,'talay-villa','50% 45%']],
+ cr:[DCT,DCT,DCT,DCT,DCT,ALD,ALD],
+ t:[[888,H(188,'Marsa')+H(188,'Al Saadiyat')+P('The final phase of Saadiyat Island',38)],
+ [994,H(196,'AED 100bn')+P('Abu Dhabi’s new waterfront district,',22)+P('planned for more than 58,000 residents')],
+ [994,H(196,'8 km')+P('of coastline, with 5.6 km of beaches and',22)+P('a marina for more than 350 boats')],
+ [1034,H(150,'Dar al Funoon')+P('Frank Gehry’s performing arts venue for more',24)+P('than 6,000 guests, expected to open in 2030')],
+ [712,H(124,'Closely connected')+R('By train','Underground Etihad Rail high-speed station',50)+R('By road','New roads and tunnels to Reem and Umm Yifeenah islands')+R('On foot','A scenic walkway to the Saadiyat Cultural District')],
+ [968,H(200,'Talay')+P('The first homes: 351 standalone villas',44)+P('with 4, 5 and 6 bedrooms')],
+ [930,H(124,'Off-plan')+H(124,'villa living')+P('Sales opened 23 September 2026.',34)+P('Save this for your Saadiyat shortlist.')]]},
+fahid:{edge:[[0,850],[540,815],[1080,880],[1620,905],[2160,868],[2700,850],[3240,900],[3780,935],[4320,700],[4860,590],[5400,655],[5940,560],[6480,790],[7020,850],[7560,800]],
+ bands:[['#E6D5B8',.6,30,16,.0018],['#ffffff',.38,58,24,.0029]],
+ ph:[[0,1,970,'fahid-villa','74% 50%'],[1,2,960,'fahid-beach','50% 100%'],[3,1,1060,'fahid-park','92% 60%'],[4,1,800,'fahid-boardwalk','78% 60%'],[5,2,1080,'fahid-residences','50% 50%']],
+ cr:[ALD,ALD,ALD,ALD,ALD,ALD,ALD],
+ t:[[912,H(236,'Fahid')+H(150,'Island')+P('Between Yas and Saadiyat, made for wellness',26)],
+ [968,H(196,'AED 40bn+')+P('An island of more than 6,000 homes,',22)+P('from apartments to ultra-luxury villas')],
+ [968,H(196,'11 km')+P('of coastline, with 4.6 km of beaches and',22)+P('a 2 km waterfront promenade')],
+ [998,H(136,'A world first')+P('The first Fitwel-certified island. 30% is natural',26)+P('space, with a 10 km park for running and cycling.')],
+ [738,H(124,'Life in reach')+R('15 minutes','Or less to Yas theme parks, the Cultural District and the airport',48)+R('School','King’s College School Wimbledon, planned for September 2028')+R('Design','Homes by Kengo Kuma, Koichi Takada and others')],
+ [738,H(124,'Three launches')+R('Beach Residences','7 beachfront buildings with 65 homes in each',46,'wide')+R('The Beach House','11 towers, from studios to 3 bedrooms + maid',26,'wide')+R('Beach Terraces','501 homes in 6 buildings, by Koichi Takada',26,'wide')],
+ [918,H(124,'Beach living,')+H(124,'off-plan')+P('All three launches are by Aldar.',34)+P('Save this for your island shortlist.')]]}};
+const deck=new URLSearchParams(location.search).get('deck')||'marsa',d=D[deck],w=document.getElementById('w');w.className=deck;
+const Y=x=>{const e=d.edge;let i=0;while(i<e.length-2&&x>e[i+1][0])i++;const u=(x-e[i][0])/(e[i+1][0]-e[i][0]);
+ const m=j=>j<=0||j>=e.length-1?0:(e[j+1][1]-e[j-1][1])/2;const u2=u*u,u3=u2*u;
+ return (2*u3-3*u2+1)*e[i][1]+(u3-2*u2+u)*m(i)+(-2*u3+3*u2)*e[i+1][1]+(u3-u2)*m(i+1)};
+const path=f=>{let s='M0 1350';for(let x=0;x<=7560;x+=12)s+=`L${x} ${f(x).toFixed(1)}`;return s+'L7560 1350Z'};
+w.innerHTML=d.ph.map(p=>`<div class="ph" style="left:${p[0]*1080}px;width:${p[1]*1080}px;height:${p[2]}px"><i style="background-image:url(photos/${p[3]}.jpg);background-position:${p[4]}"></i></div>`).join('')
+ +`<svg width="7560" height="1350">${[...d.bands].reverse().map(b=>`<path class="bd" fill="${b[0]}" fill-opacity="${b[1]}" d="${path(x=>Y(x)-b[2]-b[3]*Math.sin(x*b[4]+b[2]))}"/>`).join('')}<path fill="var(--panel)" d="${path(Y)}"/></svg>`
+ +d.t.map((t,i)=>`<div class="t" style="left:${i*1080+72}px;top:${t[0]}px">${t[1]}</div>`).join('')+d.cr.map((c,i)=>`<div class="cr" style="left:${i*1080+1052}px">${c}</div>`).join('');
+const imgs=[...document.querySelectorAll('.ph i')],bds=[...document.querySelectorAll('.bd')],ts=[...document.querySelectorAll('.t')].map(t=>[...t.children].map(l=>l.firstChild));
+const out=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),4);
+// Everything rests at t=DUR, so the end of each video matches the still and lines up with its neighbours.
+window.DUR=6;
+window.seek=(i,t)=>{w.style.transform=`translateX(${-i*1080}px)`;
+ const z=1+.10*Math.pow(1-t/DUR,1.6);imgs.forEach(e=>e.style.transform=`scale(${z})`);
+ bds.forEach((b,k)=>b.setAttribute('transform',`translate(0 ${(k?9:14)*Math.sin(2*Math.PI*t/DUR+k*.0)})`));
+ ts[i].forEach((l,k)=>{const u=out((t-.25-k*.13)/1.15);l.style.transform=`translateY(${(1-u)*125}%)`})};
+seek(+new URLSearchParams(location.search).get('s')||0,DUR);
+</script></html>

@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Same water</title><script src="map.js"></script>
+<style>
+@font-face{font-family:B;font-weight:400 900;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2)}
+:root{--sand:#E6D5B8;--slate:#4B5563;--dark:#1F2937}
+*{box-sizing:border-box;margin:0}body{font-family:P,sans-serif;background:#888}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;background:var(--dark);margin-bottom:40px}
+.a{position:absolute}.im{position:absolute;background-size:cover;background-repeat:no-repeat}
+.d{font-family:B,serif;font-weight:400;letter-spacing:-.035em;line-height:.86;font-optical-sizing:auto;white-space:nowrap}
+.p{font-size:33px;line-height:1.42}.c{font-size:22px;line-height:1.4}.sand{background:var(--sand);color:var(--dark)}
+.d{z-index:1}.p,.c{z-index:2}.sh{position:absolute;left:0;right:0}
+</style>
+
+<section class="s" id="s1">
+ <div class="im" style="left:0;top:0;width:1080px;height:675px;background-image:url(photos/marsa-waterfront.jpg);background-size:1700px auto;background-position:-560px -150px"></div>
+ <div class="im" style="left:0;top:675px;width:1080px;height:675px;transform:rotate(180deg);background-image:url(photos/fahid-beach.jpg);background-size:1840px auto;background-position:-160px -40px"></div>
+ <div class="a d" style="left:0;width:1080px;text-align:center;top:577px;font-size:204px">Same water</div>
+ <div class="a p" style="left:64px;top:60px;font-weight:500">Marsa Al Saadiyat</div>
+ <div class="a p" style="right:64px;bottom:44px;font-weight:500;color:var(--dark);transform:rotate(180deg)">Fahid Island</div>
+</section>
+
+<section class="s" id="s2"><svg class="a" width="1080" height="1350" style="inset:0"><defs><linearGradient id="g" x2="0" y2="1"><stop offset=".45" stop-color="#000"/><stop offset=".58" stop-color="#fff"/></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350"><rect width="1080" height="1350" fill="url(#g)"/></mask></defs>
+ <image href="photos/water.jpg" x="-560" y="0" width="2249" height="1350" preserveAspectRatio="xMidYMid slice"/>
+ <path id="land" fill="#E6D5B8" mask="url(#m)"/><path id="yas" fill="#E6D5B8"/><path id="sad" fill="#1F2937"/><path id="fah" fill="#1F2937"/></svg>
+ <div class="sh" style="top:0;height:820px;background:linear-gradient(rgba(9,38,42,.86),rgba(9,38,42,.66) 70%,transparent)"></div><svg class="a" style="inset:0" width="1080" height="1350" stroke="#fff" stroke-width="2.5" fill="#fff"><path d="M190 604V970M845 604V1077"/><circle cx="190" cy="970" r="7"/><circle cx="845" cy="1077" r="7"/></svg>
+ <div class="a d" style="left:58px;top:70px;font-size:128px;line-height:.94">Abu Dhabi is<br>building along<br>its coast</div>
+ <div class="a" id="lm"></div><div class="a" id="lf"></div><div class="a c" id="ly" style="color:#1F2937">Yas</div>
+ <div class="a c" style="left:0;bottom:0;padding:9px 20px 11px 64px;background:#1F2937;color:#E6D5B8;font-size:19px">Map data © OpenStreetMap contributors, Overture Maps (ODbL). Markers approximate.</div>
+</section>
+
+<section class="s" id="s3">
+ <div class="im" style="inset:0;background-image:url(photos/marsa-aerial-dusk.jpg);background-size:auto 1420px;background-position:-230px -10px"></div>
+ <div class="a d" style="left:44px;top:58px;font-size:352px">Marsa</div>
+ <div class="a d" style="left:480px;top:362px;font-size:108px">Al Saadiyat</div>
+ <div class="sh" style="bottom:0;height:520px;background:linear-gradient(transparent,rgba(8,20,44,.86) 70%)"></div>
+ <div class="a p" style="left:64px;bottom:64px;width:830px">The last chapter on Saadiyat Island: a new district by Aldar around the emirate’s largest marina, with a performing arts centre designed by Frank Gehry.</div>
+</section>
+
+<section class="s sand" id="s4">
+ <div class="im" style="left:330px;top:0;width:750px;height:848px;background-image:url(photos/talay-entrance.jpg);background-position:50% 50%"></div>
+ <div class="im" style="left:0;top:912px;width:500px;height:438px;background-image:url(photos/talay-areesh.jpg);background-position:78% 50%;background-size:auto 520px"></div>
+ <div class="a d" style="left:52px;top:236px;font-size:236px;color:var(--dark)">Shade</div><div class="a" style="left:330px;top:0;width:750px;height:848px;overflow:hidden"><div class="a d" style="left:-278px;top:236px;font-size:236px;color:#fff;text-shadow:0 0 40px rgba(20,25,30,.45)">Shade</div></div>
+ <div class="a p" style="left:556px;top:904px;width:460px">At Talay, curved stone frames the entrance. Screens made with Emirati artist Abdalla Almulla recall areesh, the woven palm-frond walls of traditional building.</div>
+ <div class="a c" style="left:64px;top:690px;width:220px">351 villas with four, five or six bedrooms</div>
+</section>
+
+<section class="s" id="s5"><div id="strips"></div>
+ <div class="sh" style="bottom:0;height:560px;background:linear-gradient(transparent,rgba(10,26,40,.82) 72%)"></div>
+ <div class="a d" style="left:58px;bottom:150px;font-size:138px;line-height:.92">Further along<br>the coast</div>
+ <div class="a p" style="left:64px;bottom:64px">From Marsa Al Saadiyat to Fahid Island</div>
+</section>
+
+<section class="s" id="s6">
+ <div class="im" style="inset:0;background-image:url(photos/fahid-beach.jpg);background-size:3168px auto;background-position:-1080px 0"></div>
+ <div class="a d" style="left:44px;top:770px;font-size:366px">Fahid</div>
+ <div class="sh" style="bottom:0;height:480px;background:linear-gradient(transparent,rgba(4,44,58,.72) 75%)"></div>
+ <div class="a p" style="left:64px;bottom:64px;width:850px">An entire island by Aldar, between Saadiyat and Yas. Beach on one side, mangroves on the other, and never more than a five-minute walk to the water.</div>
+</section>
+
+<section class="s" id="s7">
+ <div class="im" style="left:0;top:0;width:540px;height:690px;background-image:url(photos/talay-dusk.jpg);background-position:58% 50%"></div>
+ <div class="im" style="left:540px;top:0;width:540px;height:690px;background-image:url(photos/fahid-villa.jpg);background-position:80% 50%"></div>
+ <div class="a sand" style="left:540px;top:690px;width:540px;height:660px"></div>
+ <div id="cmp"></div>
+</section>
+
+<section class="s" id="s8">
+ <div class="im" style="inset:0;background-image:url(photos/sunset-sea.jpg);background-size:auto 1350px;background-position:-190px 0"></div>
+ <div class="a d" style="left:54px;top:600px;font-size:170px;line-height:.92">Choose the<br>shore before<br>the home</div>
+ <div class="sh" style="bottom:0;height:420px;background:linear-gradient(transparent,rgba(8,34,44,.7))"></div><div class="a p" style="left:64px;bottom:120px;font-weight:500">Abu Dhabi real estate investment advisory</div><div class="a c" style="left:64px;bottom:62px">Off-plan projects by Aldar. Renders: Aldar, DCT Abu Dhabi. Details may change.</div>
+</section>
+<script>
+for(const k of['land','yas','sad','fah'])document.getElementById(k).setAttribute('d',MAP[k]);
+const lab=(id,x,y,n,v,w)=>{const e=document.getElementById(id);e.style.cssText=`left:${x}px;top:${y}px;width:${w}px`;e.innerHTML=`<div class="d" style="font-size:62px;line-height:1">${n}</div><div class="p" style="font-size:30px;margin-top:8px">${v}</div>`};
+lab('lm',64,472,'Marsa Al Saadiyat','AED 100bn development',480);lab('lf',640,472,'Fahid Island','AED 40bn+ development',420);
+document.getElementById('ly').style.cssText+='left:1012px;top:1140px;font-size:24px';
+// Screen: Marsa slats thin out left to right until only Fahid is left. Both horizons sit on the same line.
+let h='',n=15,w=1080/n;h+=`<div class="im" style="inset:0;background-image:url(photos/fahid-beach.jpg);background-size:3168px auto;background-position:0 0"></div>`;
+for(let i=0;i<n;i++){const u=i/(n-1),sw=Math.round(w*(1-Math.pow(u,.8))*1.0);if(sw<3)continue;const x=Math.round(i*w);h+=`<div class="im" style="left:${x}px;top:0;width:${sw}px;height:1350px;background-image:url(photos/marsa-cultural-dusk.jpg);background-size:auto 1500px;background-position:${-x-330}px -150px"></div>`}
+document.getElementById('strips').innerHTML=h;
+const L=[['8 km','coastline'],['5.6 km','beaches'],['350+','marina berths'],['351','villas launched']],R=[['11 km','coastline'],['4.6 km','beaches'],['10 km','landscaped park'],['6,000+','homes planned']];
+const col=(x,t,rows)=>`<div class="a d" style="left:${x+48}px;top:738px;font-size:124px">${t}</div><div class="a" style="left:${x+48}px;top:868px;font-size:29px;font-weight:500">${x?"Fahid Island":"Marsa Al Saadiyat"}</div>`+rows.map((r,i)=>`<div class="a" style="left:${x+48}px;width:444px;top:${962+i*84}px;display:grid;grid-template-columns:200px 1fr;align-items:baseline"><span style="font-size:50px;line-height:1;letter-spacing:-.02em">${r[0]}</span><span style="font-size:29px">${r[1]}</span></div>`).join('');
+document.getElementById('cmp').innerHTML=`<div style="color:#E6D5B8">${col(0,'Culture',L)}</div><div style="color:#1F2937">${col(540,'Calm',R)}</div>`;
+</script></html>

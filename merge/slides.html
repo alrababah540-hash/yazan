@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2);font-weight:400 900}
+@font-face{font-family:P;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:P;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2);font-weight:500}
+*{margin:0;box-sizing:border-box}body{background:#777}
+section{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:P;--bg:#E6D5B8;--ink:#1F2937;--soft:#4B5563;background:var(--bg);color:var(--ink);margin-bottom:20px}
+.slate{--bg:#4B5563;--ink:#E6D5B8;--soft:#E6D5B8}.dark{--bg:#1F2937;--ink:#E6D5B8;--soft:#E6D5B8}
+.pic{position:absolute;inset:0 0 auto 0;width:1080px;height:864px;object-fit:cover;display:block}
+.panel{position:absolute;left:0;right:0;top:864px;bottom:0;padding:42px 64px 34px;display:flex;flex-direction:column}
+h2{font:600 50px/1.12 B;font-variation-settings:'opsz' 18;letter-spacing:-.005em;text-wrap:balance}
+dl,table{margin-top:auto;font-size:29px;line-height:1.25;width:100%;border-collapse:collapse}
+dl div{display:grid;grid-template-columns:270px 1fr;padding:7px 0}dt{color:var(--soft)}dd{font-weight:500}
+td{padding:7px 0;font-weight:500}td:first-child{font-weight:400;color:var(--soft);width:236px}tr:first-child td{font-weight:400;color:var(--soft)}
+small{font-size:21px;margin-top:16px;color:var(--soft)}
+.cover .pic,.last .pic{height:1350px}
+.cover .c{position:absolute;left:64px;right:64px;top:70px;color:#E6D5B8}.cover.ink .c{color:#1F2937}
+.cover h2{font-size:84px;line-height:1.04;font-weight:500;font-variation-settings:'opsz' 32}.cover p{font-size:32px;margin-top:26px}
+.last .pic{height:780px;object-position:50% 100%}.last .panel{top:780px}.last .b{font:500 36px/1.2 B;font-variation-settings:'opsz' 20;margin-top:24px}
+.last small{text-wrap:balance;font-size:19px;line-height:1.35;margin-top:14px}
+</style><body><script src=slides.js></script><script>
+for(const k of ['m','f'])S[k].forEach((s,i)=>{
+ const e=document.createElement('section');e.id=k+(i+1);e.className=(s.cover?'cover ':'')+(s.last?'last ':'')+(s.c||'')+(s.ink?' ink':'');
+ const body=s.r?'<dl>'+s.r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')+'</dl>':s.tb?'<table>'+s.tb.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>':'';
+ e.innerHTML=`<img class=pic src="gen/${s.img}.png" ${s.y?`style="object-position:50% ${s.y}"`:''}>`+(s.cover?`<div class=c><h2>${s.t}</h2><p>${s.b}</p></div>`:`<div class=panel><h2>${s.t}</h2>${body}${s.b?`<div class=b>${s.b}</div>`:''}<small>${s.f||s.s}</small></div>`);
+ document.body.append(e)})
+</script>

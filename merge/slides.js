@@ -1,0 +1,23 @@
+// t: headline, r: [label, value] rows, tb: table, s: source, c: panel colour (sand | slate | dark), y: vertical image focus
+const S={
+ m:[
+  {img:'m1',cover:1,t:'What to know about<br>the final phase of<br>Saadiyat Island',b:'Six numbers, explained'},
+  {img:'m2',c:'sand',t:'351 standalone villas in two gated communities',tb:[['','Talay','Talay Beach'],['4 bedrooms','60 villas, 502 m²','81 villas, 506 m²'],['5 bedrooms','49 villas, 582 m²','42 villas, 587 m²'],['6 bedrooms','58 villas, 630 m²','61 villas, 634 m²']],s:'Saleable area. Talay brochure, September 2026'},
+  {img:'m3',c:'dark',t:'A 46 km cycling loop, within 150 metres of every home',r:[['On foot','140 km of connected paths'],['To the museums','A walkway to Saadiyat Cultural District'],['By rail','A planned underground high-speed station'],['In between','Linear parks and a central park']],s:'Aldar, 22 July 2026'},
+  {img:'m4',c:'slate',t:'350+ berths in what will be Abu Dhabi’s largest marina',r:[['Boats','From sailing boats to superyachts'],['Waterfront','1 km of shops, dining and a yacht club'],['Hotels','Two luxury hotels planned'],['Next door','A new theatre district']],s:'Aldar, 22 July 2026'},
+  {img:'m5',c:'sand',t:'5.6 km of beach on an 8 km coastline',r:[['Talay residents','Access to the beaches'],['Inside Talay','Pool, gym and wellness facilities'],['Across Marsa','Clubhouses with outdoor pools'],['Central park','Runs all the way to the waterfront']],s:'Aldar, 22 July and 17 September 2026'},
+  {img:'m6',c:'slate',t:'3 schools planned inside, and more on the island',r:[['Schools nearby','Cranleigh, Harrow, Muna, ACS'],['Universities','NYU Abu Dhabi, Berklee Abu Dhabi'],['Healthcare','Part of the masterplan'],['Free time','Play areas and sports courts']],s:'Aldar, 22 July and 17 September 2026'},
+  {img:'m7',c:'dark',t:'More than 6,000 guests in one theatre, Dar al Funoon',r:[['Architect','Frank Gehry'],['On stage','Musicals and international productions'],['Opening','Expected in 2030'],['Where','Marsa’s own theatre district']],s:'Aldar and DCT Abu Dhabi, 2026'},
+  {img:'m8',last:1,c:'sand',t:'What is open now, and what comes next',r:[['On sale','Talay, since 23 September 2026'],['Still to come','Apartments, mansions, branded homes'],['When complete','More than 58,000 residents']],b:'Ask me which home fits your plan.',f:'Off-plan project by Aldar. Renders: Aldar, DCT Abu Dhabi. Lettering added to the renders with AI. Plans may change.'},
+ ],
+ f:[
+  {img:'f1',cover:1,ink:'dark',t:'What to know about<br>the island between<br>Yas and Saadiyat',b:'Six numbers, explained'},
+  {img:'f2',c:'slate',t:'6,000+ homes planned, starting on the beach',r:[['Beach Residences','7 buildings, 1 to 4 bedrooms'],['The Beach House','11 towers, studio to 3 bedrooms'],['Beach Terraces','The final beachfront release'],['Architects','Kengo Kuma, Koichi Takada, ACME, NAGA']],s:'Aldar, 2025 releases and project pages'},
+  {img:'f3',c:'sand',t:'Never more than a <span style="white-space:nowrap">5-minute</span> walk from the water',r:[['Coastline','11 km, with mangroves on one side'],['Beaches','4.6 km'],['Promenade','2 km of shops, dining and art'],['Island size','2.7 million m²']],s:'Aldar, 2 June 2025'},
+  {img:'f4',c:'dark',t:'A 10 km park that also shields the island from noise',r:[['Move','Running tracks and three cycling routes'],['Train','Fitness stops along the route'],['Rest','Water stations and shaded areas'],['Nature','30% of the masterplan']],s:'Aldar, 2 June 2025'},
+  {img:'f5',c:'sand',t:'King’s College School Wimbledon is due in September 2028',r:[['Campus','50,000 m² on the island'],['Places','Up to 2,220 students, K-12'],['Partner','Aldar Education'],['Status','Subject to regulatory approvals']],s:'Aldar, 9 June 2025'},
+  {img:'f6',c:'slate',t:'1st island in the world certified by Fitwel',r:[['Fitwel','Rates how design supports health'],['LEED','Platinum precertification'],['Estidama','Targeting 3 Pearls'],['On the ground','Shaded streets and footbridges']],s:'Aldar, 2 June 2025'},
+  {img:'f7',c:'dark',t:'67% of launch sales went to expats and overseas buyers',r:[['Launch week','More than AED 3.5 billion sold'],['Top buyers','UAE, Russia, UK, China'],['Under 45','42% of buyers'],['New to Aldar','67% of buyers']],s:'First two projects. Aldar, 20 June 2025'},
+  {img:'f8',last:1,c:'sand',t:'How far you are from everything',r:[['5 minutes','Yas Island'],['15 minutes','Saadiyat Island and the airport'],['20 minutes','Abu Dhabi city'],['50 minutes','Dubai']],b:'Ask me which home fits your plan.',f:'Off-plan projects by Aldar. Renders: Aldar. Drive times from Aldar. Lettering added to the renders with AI. Plans may change.'},
+ ]};
+if(typeof module!=='undefined')module.exports=S;

@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Your day at Marsa, your day on Fahid</title>
+<style>
+@font-face{font-family:B;font-weight:400 900;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2)}
+:root{--sand:#E6D5B8;--slate:#4B5563;--dark:#1F2937}
+*{box-sizing:border-box;margin:0}body{font-family:P,sans-serif;background:#888}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:40px;color:var(--sand)}
+.dk{background:var(--dark)}.sl{background:var(--slate)}.sa{background:var(--sand);color:var(--dark)}
+.im{position:absolute;background-size:cover}
+.d{position:absolute;font-family:B,serif;letter-spacing:-.03em;line-height:.93;white-space:nowrap}
+.p{position:absolute;font-size:38px;line-height:1.38;text-wrap:balance}
+.f{position:absolute;font-size:20px}
+</style><body><script>
+const im=(f,x,y,w,h,pos='50% 50%',size='cover')=>`<div class="im" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(photos/${f}.jpg);background-position:${pos};background-size:${size}"></div>`;
+const d=(t,x,y,s)=>`<div class="d" style="left:${x}px;top:${y}px;font-size:${s}px">${t}</div>`;
+const p=(t,x,y,w,o='')=>`<div class="p" style="left:${x}px;top:${y}px;width:${w}px;${o}">${t}</div>`;
+const f=(t,o='')=>`<div class="f" style="left:64px;bottom:40px;${o}">${t}</div>`;
+const S=(id,c,h)=>document.write(`<section class="s ${c}" id="${id}">${h}</section>`);
+const end=(n,img,pos,cr='Aldar')=>im(img,0,0,1080,760,pos)+d(`Ask me about<br>life ${n}`,56,810,140)+p('Abu Dhabi real estate investment advisory',64,1130,950,'font-weight:500;font-size:34px')+f(`Off-plan project by Aldar. Renders: ${cr}. Planned features may change.`);
+
+// Marsa: sand in the morning, slate in the afternoon, dark at night
+S('marsa-1','dk',im('m-couple',0,0,1080,930,'50% 62%')+d('Your day<br>at Marsa',56,968,176)+p('Saadiyat Island,<br>Abu Dhabi',716,1212,310,'font-size:31px;font-weight:500;text-align:right'));
+S('marsa-2','sa',im('m-bedroom',180,0,900,760,'62% 50%')+d('Wake up to<br>the garden',56,812,150)+p('Every Talay villa opens to its own private garden, with four, five or six bedrooms.',64,1140,900));
+S('marsa-3','sa',d('Swim before<br>lunch',56,72,150)+p('A community pool, a gym and 5.6 km of beaches nearby.',64,384,820)+im('m-pool',0,540,900,810,'34% 50%'));
+S('marsa-4','sl',im('m-marina',0,0,1080,800,'76% 50%')+d('Lunch beside<br>the yachts',56,848,150)+p('Waterfront restaurants, a yacht club and 350+ berths, some for superyachts.',64,1172,920));
+S('marsa-5','sl',d('Tea in<br>the majlis',56,72,150)+p('An outdoor pavilion for friends and family, beside water channels inspired by the falaj.',64,384,860)+im('m-majlis',180,560,900,790,'50% 50%'));
+S('marsa-6','dk',im('m-theatre',0,0,1080,800,'50% 60%')+d('An evening<br>at the theatre',56,848,150)+p('Dar al Funoon, designed by Frank Gehry, is expected to open in 2030.',64,1172,900));
+S('marsa-7','dk',end('at Marsa','m-garden','50% 60%','Aldar, DCT Abu Dhabi'));
+
+// Fahid
+S('fahid-1','sa',im('f-villa',0,0,1080,930,'78% 50%')+d('Your day<br>on Fahid',56,968,176)+p('Fahid Island,<br>Abu Dhabi',716,1212,310,'font-size:31px;font-weight:500;text-align:right'));
+S('fahid-2','sa',d('Walk before<br>breakfast',56,72,150)+p('Mangroves on one side, beach on the other. The water is never more than five minutes away on foot.',64,384,900)+im('f-boardwalk',180,560,900,790,'74% 50%'));
+S('fahid-3','sa',im('f-park',0,0,900,800,'78% 50%')+d('Run in<br>the shade',56,848,150)+p('A 10 km park with running tracks, water stations and shaded places to rest.',64,1172,880));
+S('fahid-4','sl',d('Midday on<br>the sand',56,72,150)+p('4.6 km of beaches, with paddle boarding and volleyball.',64,384,820)+im('f-residences',0,540,1080,810,'42% 50%'));
+S('fahid-5','sl',im('f-beach',0,0,1080,800,'-1250px -230px','2500px auto')+d('Catch the<br>afternoon wind',56,848,150)+p('Kite surfing is among the water sports planned for residents.',64,1172,860));
+S('fahid-6','dk',d('Swim<br>after<br>dark',50,60,300)+p('Illuminated night swimming, then dinner on the 2 km promenade.',64,960,860)+p('Coral Drive adds galleries, concept stores, cafés and a ballet school.',64,1120,860));
+S('fahid-7','dk',end('on Fahid','f-aerial','50% 50%'));
+</script></body></html>

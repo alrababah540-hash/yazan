@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Carousel</title>
+<style>
+@font-face{font-family:C;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:C;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2)}
+:root{--slate:#4B5563;--sand:#E6D5B8;--dark:#1F2937}
+*{box-sizing:border-box;margin:0}
+body{background:#999;font-family:P,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--dark);color:var(--sand);margin-bottom:40px}
+.ph{position:absolute;left:0;right:0;background-size:cover}
+h1,h2{font-family:C,serif;font-weight:600;letter-spacing:-.01em;line-height:.98;text-wrap:balance}
+h1{font-size:122px}h2{font-size:104px}
+p{font-size:36px;line-height:1.4}
+.b{position:absolute;left:72px;right:72px}
+.cr{position:absolute;right:28px;font-size:19px;color:#fff;background:rgba(31,41,55,.72);padding:5px 12px;border-radius:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px}
+.stats b{display:block;font-family:C,serif;font-weight:600;font-size:88px;line-height:1;font-variant-numeric:lining-nums}
+.stats span{font-size:32px;line-height:1.3;display:block;margin-top:8px}
+.rows>div{display:grid;grid-template-columns:330px 1fr;gap:28px;padding:21px 0;border-top:2px solid rgba(31,41,55,.22);font-size:33px;line-height:1.32;align-items:baseline}
+.rows b{font-family:C,serif;font-weight:600;font-size:50px;line-height:1;font-variant-numeric:lining-nums}
+.sand{background:var(--sand);color:var(--dark)}.slate{background:var(--slate)}
+</style>
+
+<section class="s" id="s1">
+ <div class="ph" style="top:0;height:485px;background-image:url(photos/marsa-promenade.jpg);background-position:50% 42%"></div>
+ <div class="ph" style="bottom:0;height:425px;background-image:url(photos/fahid-beach.jpg);background-position:35% 50%"></div>
+ <div class="ph slate" style="top:485px;height:440px"></div>
+ <div class="b" style="top:531px"><h1>Abu Dhabi’s next two waterfronts</h1><p style="margin-top:30px;font-weight:500">Marsa Al Saadiyat and Fahid Island, explained</p></div>
+ <div class="cr" style="top:28px">Render: DCT Abu Dhabi</div><div class="cr" style="bottom:28px">Render: Aldar</div>
+</section>
+
+<section class="s" id="s2">
+ <div class="ph" style="top:0;height:640px;background-image:url(photos/marsa-waterfront.jpg);background-position:72% 50%"></div>
+ <div class="cr" style="top:28px">Render: DCT Abu Dhabi</div>
+ <div class="b" style="top:694px"><h2>Marsa Al Saadiyat</h2><p style="margin:18px 0 44px">The final phase of Saadiyat Island, unveiled July 2026</p>
+ <div class="stats"><div><b>AED 100bn</b><span>development value</span></div><div><b>58,000+</b><span>residents planned</span></div><div><b>8 km</b><span>of coastline</span></div><div><b>5.6 km</b><span>of beaches</span></div></div></div>
+</section>
+
+<section class="s sand" id="s3">
+ <div class="ph" style="top:0;height:510px;background-image:url(photos/marsa-daralfunoon-night.jpg);background-position:50% 44%"></div>
+ <div class="cr" style="top:28px">Render: DCT Abu Dhabi</div>
+ <div class="b" style="top:552px"><h2 style="font-size:88px;margin-bottom:30px">What’s planned there</h2>
+ <div class="rows"><div><b>Marina</b><span>Abu Dhabi’s largest, with 350+ berths</span></div><div><b>Dar al Funoon</b><span>Performing arts for 6,000+ guests</span></div><div><b>Promenade</b><span>1 km of shops and dining, a yacht club and two hotels</span></div><div><b>Rail</b><span>Underground Etihad Rail high-speed station</span></div><div><b>Schools</b><span>Three within the masterplan</span></div></div></div>
+</section>
+
+<section class="s slate" id="s4">
+ <div class="ph" style="top:0;height:790px;background-image:url(photos/talay-villa.jpg);background-position:52% 50%"></div>
+ <div class="cr" style="top:28px">Render: Aldar</div>
+ <div class="b" style="top:838px"><h2>Talay: the first homes</h2>
+ <p style="margin-top:28px;font-size:40px;font-weight:500">351 standalone villas with 4, 5 and 6 bedrooms</p>
+ <p style="margin-top:20px">Built around a green spine with falaj-inspired water channels, with beach access for residents. Off-plan, on sale since 23 September 2026.</p></div>
+</section>
+
+<section class="s" id="s5">
+ <div class="ph" style="top:0;height:640px;background-image:url(photos/fahid-aerial.jpg);background-position:58% 50%"></div>
+ <div class="cr" style="top:28px">Render: Aldar</div>
+ <div class="b" style="top:694px"><h2>Fahid Island</h2><p style="margin:18px 0 44px">A wellness island between Yas and Saadiyat</p>
+ <div class="stats"><div><b>AED 40bn+</b><span>development value</span></div><div><b>6,000+</b><span>homes planned</span></div><div><b>11 km</b><span>of coastline</span></div><div><b>4.6 km</b><span>of beaches</span></div></div></div>
+</section>
+
+<section class="s sand" id="s6">
+ <div class="ph" style="top:0;height:510px;background-image:url(photos/fahid-park.jpg);background-position:88% 60%"></div>
+ <div class="cr" style="top:28px">Render: Aldar</div>
+ <div class="b" style="top:552px"><h2 style="font-size:88px;margin-bottom:30px">Designed for wellness</h2>
+ <div class="rows"><div><b>Certified</b><span>The world’s first Fitwel-certified island</span></div><div><b>Berm Park</b><span>10 km of running and cycling tracks</span></div><div><b>Nature</b><span>30% of the island is natural space</span></div><div><b>School</b><span>King’s College School Wimbledon, planned for September 2028</span></div><div><b>Location</b><span>Under 15 minutes to Zayed International Airport</span></div></div></div>
+</section>
+
+<section class="s slate" id="s7">
+ <div class="ph" style="top:0;height:600px;background-image:url(photos/fahid-residences.jpg);background-position:62% 50%"></div>
+ <div class="cr" style="top:28px">Render: Aldar</div>
+ <div class="b" style="top:644px"><h2 style="font-size:88px;margin-bottom:34px">Three launches so far</h2></div>
+ <div class="b sand rows" style="top:782px;border-radius:16px;padding:14px 40px"><div style="border:0;display:block;padding:24px 0"><b>Fahid Beach Residences</b><br>7 beachfront buildings, 65 homes in each</div><div style="display:block;padding:24px 0"><b>The Beach House</b><br>11 towers, from studios to 3 bedrooms + maid</div><div style="display:block;padding:24px 0"><b>Fahid Beach Terraces</b><br>501 homes in 6 buildings, designed by Koichi Takada</div></div>
+</section>
+
+<section class="s" id="s8">
+ <div class="b" style="top:76px"><h1 style="font-size:100px;white-space:nowrap">Which one suits you?</h1></div>
+ <div class="b sand" style="top:262px;height:400px;border-radius:16px;overflow:hidden"><div style="position:absolute;inset:0 0 0 auto;width:350px;background:url(photos/talay-villa.jpg) 56% 50%/cover"></div><div class="cr" style="bottom:20px;right:20px">Render: Aldar</div><div style="padding:44px 380px 0 44px"><h2 style="font-size:66px">Marsa Al Saadiyat</h2><p style="margin-top:22px">Off-plan villas, with a marina and theatre district planned nearby</p></div></div>
+ <div class="b sand" style="top:694px;height:400px;border-radius:16px;overflow:hidden"><div style="position:absolute;inset:0 0 0 auto;width:350px;background:url(photos/fahid-residences.jpg) 78% 50%/cover"></div><div class="cr" style="bottom:20px;right:20px">Render: Aldar</div><div style="padding:44px 380px 0 44px"><h2 style="font-size:66px">Fahid Island</h2><p style="margin-top:22px">Off-plan beach apartments, with parks and a King’s College school planned</p></div></div>
+ <div class="b" style="top:1138px"><p style="font-size:42px;font-weight:600">Save this and share it with someone choosing.</p><p style="font-size:23px;margin-top:20px">Both are developed by Aldar. Facts from Aldar releases, 2025–2026. Plans may change.</p></div>
+</section>
+</html>

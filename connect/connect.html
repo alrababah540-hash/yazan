@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>How close is everything?</title><script src="map.js"></script>
+<style>
+@font-face{font-family:B;font-weight:400 900;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2)}
+:root{--sand:#E6D5B8;--slate:#4B5563;--dark:#1F2937}
+*{box-sizing:border-box;margin:0}body{font-family:P,sans-serif;background:#888}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:40px;color:var(--sand)}
+.dk{background:var(--dark)}.sl{background:var(--slate)}.sa{background:var(--sand);color:var(--dark)}
+.a,.im{position:absolute}.im{background-size:cover}
+.d{position:absolute;font-family:B,serif;font-weight:400;letter-spacing:-.03em;line-height:.93;white-space:nowrap}
+.p,.n{text-wrap:balance}.p{position:absolute;font-size:34px;line-height:1.4}.n{position:absolute;font-size:27px;line-height:1.28}
+.st{font-size:31px}.st b{font-size:56px!important}.n b{display:block;font-weight:500;font-size:46px;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.f{position:absolute;font-size:20px;line-height:1.35}
+svg{position:absolute;inset:0}.r{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+<section class="s dk" id="s1">
+ <div class="im" style="left:0;top:655px;width:1080px;height:695px;background-image:url(photos/marsa-aerial-dusk.jpg);background-size:1300px auto;background-position:-40px -40px"></div>
+ <div class="d" style="left:56px;top:84px;font-size:180px">How close is<br>everything?</div>
+ <div class="p" style="left:64px;top:500px;font-weight:500">Marsa Al Saadiyat and Fahid Island, connected</div>
+ <svg width="1080" height="1350"><path class="r" stroke="#E6D5B8" d="M72 610H1080"/><circle cx="72" cy="610" r="17" fill="#1F2937" stroke="#E6D5B8" stroke-width="8"/></svg>
+</section>
+
+<section class="s sl" id="s2">
+ <svg width="1080" height="1350"><defs><linearGradient id="g" x2="0" y2="1"><stop offset=".36" stop-color="#000"/><stop offset=".5" stop-color="#fff"/></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350"><rect width="1080" height="1350" fill="url(#g)"/></mask></defs>
+ <path id="land" fill="#E6D5B8" mask="url(#m)"/><path id="sad" fill="#1F2937"/><path id="fah" fill="#1F2937"/>
+ <g id="mapline"></g></svg>
+ <div class="d" style="left:56px;top:72px;font-size:142px">One coast,<br>one corridor</div>
+ <div class="p" style="left:64px;top:372px;width:900px">Saadiyat, Fahid and Yas sit in a row, with the airport just beyond.</div>
+ <div id="ml"></div>
+ <div class="f" style="left:0;bottom:0;padding:8px 20px 10px 64px;background:#1F2937">Route is schematic. Map data © OpenStreetMap contributors, Overture Maps (ODbL)</div>
+</section>
+
+<section class="s dk" id="s3">
+ <div class="im" style="left:0;top:0;width:1080px;height:600px;background-image:url(photos/marsa-cultural-dusk.jpg);background-position:50% 60%"></div>
+ <div class="d" style="left:56px;top:648px;font-size:128px">Rail, road, bridge</div>
+ <div class="n" style="left:64px;top:826px;width:270px"><b>Rail</b>An underground Etihad Rail high-speed station</div>
+ <div class="n" style="left:376px;top:826px;width:270px"><b>Road</b>New roads and tunnels to Reem and Umm Yifeenah</div>
+ <div class="n" style="left:688px;top:826px;width:250px"><b>Bridge</b>A link to a new island off Saadiyat</div>
+ <div class="p" style="left:64px;top:1070px;font-weight:500">Planned for Marsa Al Saadiyat</div>
+ <svg width="1080" height="1350"><path class="r" stroke="#E6D5B8" d="M0 1200H950Q1010 1200 1010 1140V860Q1010 800 1070 800H1080"/></svg>
+</section>
+
+<section class="s sa" id="s4">
+ <div class="im" style="left:0;top:0;width:1080px;height:430px;background-image:url(photos/talay-entrance.jpg);background-position:50% 52%"></div>
+ <div class="d" style="left:56px;top:480px;font-size:120px">From Talay’s door</div>
+ <svg width="1080" height="1350" id="ruler"></svg><div id="rl"></div>
+ <div class="p" style="left:64px;top:1090px;font-size:38px;width:930px">The first villas at Marsa Al Saadiyat, with daily life planned inside a 1.5 km line.</div>
+ <div class="f" style="left:64px;bottom:44px">Drawn to scale. Approximate distances; they vary by villa.</div>
+</section>
+
+<section class="s sl" id="s5">
+ <div class="d" style="left:56px;top:72px;font-size:142px">Leave the<br>car at home</div>
+ <div class="im" style="left:330px;top:396px;width:690px;height:690px;border-radius:50%;background-image:url(photos/talay-gardens.jpg);background-position:62% 50%"></div>
+ <svg width="1080" height="1350"><path class="r" stroke="#E6D5B8" d="M0 800H60Q120 800 120 860V1046Q120 1106 180 1106H675M1035 800H1080"/><circle class="r" stroke="#E6D5B8" cx="675" cy="741" r="365"/></svg>
+ <div class="n" style="left:64px;top:470px;width:230px"><b style="font-size:72px">46 km</b>cycling loop at Marsa Al Saadiyat</div>
+ <div class="n" style="left:160px;top:930px;width:200px"><b style="font-size:56px">140 km</b>of walking paths</div>
+ <div class="p" style="left:64px;top:1190px;font-weight:500">Every home planned within 150 m of the loop</div>
+</section>
+
+<section class="s dk" id="s6">
+ <div class="im" style="left:0;top:0;width:1080px;height:430px;background-image:url(photos/fahid-aerial.jpg);background-position:50% 62%"></div>
+ <div class="d" style="left:56px;top:480px;font-size:116px">From Fahid, by car</div>
+ <svg width="1080" height="1350" id="clock"></svg><div id="cl"></div>
+ <div class="p" style="left:64px;top:1090px;font-size:38px;width:930px">The island sits on the E12 highway, between Yas and Saadiyat.</div>
+ <div class="f" style="left:64px;bottom:44px">Drawn to scale. Drive times published by Aldar; traffic will change them.</div>
+</section>
+
+<section class="s sa" id="s7">
+ <div class="im" style="left:0;top:0;width:1080px;height:600px;background-image:url(photos/fahid-boardwalk.jpg);background-position:70% 78%"></div>
+ <svg width="1080" height="1350"><path class="r" stroke="#1F2937" d="M0 800H10Q40 800 40 830V1180Q40 1240 100 1240H980Q1040 1240 1040 1180V760Q1040 675 1080 675"/></svg>
+ <div class="d" style="left:88px;top:648px;font-size:128px">Fahid on foot</div>
+ <div class="n" style="left:96px;top:826px;width:270px"><b>5 minutes</b>at most to the water’s edge, from anywhere</div>
+ <div class="n" style="left:408px;top:826px;width:270px"><b>10 km</b>park with running and cycling routes</div>
+ <div class="n" style="left:720px;top:826px;width:270px"><b>Bridges</b>for pedestrians, joining both sides of the island</div>
+ <div class="p" style="left:96px;top:1080px;width:880px;font-weight:500">The cycling routes join Abu Dhabi’s wider cycle loop</div>
+</section>
+
+<section class="s dk" id="s8">
+ <div class="d" style="left:56px;top:64px;font-size:142px">Which journey<br>is yours?</div>
+ <div class="im" style="left:300px;top:380px;width:780px;height:300px;background-image:url(photos/marsa-marina.jpg);background-position:30% 48%"></div>
+ <div class="im" style="left:300px;top:790px;width:780px;height:300px;background-image:url(photos/fahid-villa.jpg);background-position:50% 60%"></div>
+ <svg width="1080" height="1350"><path class="r" stroke="#E6D5B8" d="M0 675H60Q120 675 120 615V590Q120 530 180 530H262M60 675Q120 675 120 735V880Q120 940 180 940H262"/><circle cx="262" cy="530" r="17" fill="#1F2937" stroke="#E6D5B8" stroke-width="8"/><circle cx="262" cy="940" r="17" fill="#1F2937" stroke="#E6D5B8" stroke-width="8"/></svg>
+ <div class="p" style="left:300px;top:694px;font-weight:500;font-size:32px">Culture, city and rail: Marsa Al Saadiyat</div>
+ <div class="p" style="left:300px;top:1104px;font-weight:500;font-size:32px">Yas, beach and airport: Fahid Island</div>
+ <div class="p" style="left:64px;top:1206px;font-weight:500">Abu Dhabi real estate investment advisory</div>
+ <div class="f" style="left:64px;bottom:44px">Off-plan projects by Aldar. Renders: Aldar. Planned links and details may change.</div>
+</section>
+<script>
+for(const k of['land','sad','fah'])document.getElementById(k).setAttribute('d',MAP[k]);
+
+const $=i=>document.getElementById(i);
+// Slide 2: schematic route through the real map
+const R='M0 610H116Q176 610 176 670V852L630 902L867 999L1020 1200H1080';
+const M=[[176,852,'Marsa Al Saadiyat',206,770],[630,902,'Fahid Island',520,806],[867,999,'Yas Island',800,908],[1020,1200,'Airport',846,1176]];
+$('mapline').innerHTML=`<path class="r" stroke="#1F2937" style="stroke-width:21" d="${R}"/><path class="r" stroke="#E6D5B8" d="${R}"/>`+M.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="17" fill="#1F2937" stroke="#E6D5B8" stroke-width="8"/>`).join('');
+$('ml').innerHTML=M.map(s=>`<div class="a" style="left:${s[3]}px;top:${s[4]}px;padding:5px 15px 8px;background:#1F2937;font-size:29px;font-weight:500;white-space:nowrap">${s[2]}</div>`).join('');
+// Slides 4 and 6: stops placed to scale. [value, big, small, up?, align]
+function line(svg,lab,k,st,c,bg){
+ $(svg).innerHTML=`<path class="r" stroke="${c}" d="M0 800H1080"/>`+[[0],...st].map(s=>{const x=64+s[0]*k;return `<path d="M${x} 800V${s[3]?745:855}" stroke="${s.length>1?c:'none'}" stroke-width="3"/><circle cx="${x}" cy="800" r="17" fill="${bg}" stroke="${c}" stroke-width="8"/>`}).join('');
+ $(lab).innerHTML=st.map(s=>{const x=64+s[0]*k,pos=s[4]?`right:${1080-x-20}px;text-align:right`:`left:${x-17}px`;return `<div class="n st" style="${pos};${s[3]?'bottom:612px':'top:862px'};white-space:nowrap"><b>${s[1]}</b>${s[2]}</div>`}).join('');
+}
+line('ruler','rl',.6,[[100,'100 m','mosque',1],[300,'300 m','school',0],[650,'650 m','beach club',1],[1000,'1 km','marina',0],[1500,'1.5 km','Etihad Rail station',1,1]],'#1F2937','#E6D5B8');
+line('clock','cl',18.4,[[5,'5 min','Yas Island',1],[15,'15 min','Saadiyat Island<br>Zayed International Airport',0],[20,'20 min','Abu Dhabi city',1],[50,'50 min','Dubai',1,1]],'#E6D5B8','#1F2937');
+
+</script></html>

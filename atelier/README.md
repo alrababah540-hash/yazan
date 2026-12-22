@@ -1,0 +1,13 @@
+# Atelier: the number is the picture
+
+Each slide is one full-bleed composition. The subject itself forms the number (moored yachts, a wake, bronze on wet sand); a short line of type sits in its calm area. No panels.
+
+1. `node atelier/guides.js`: places each number in the project typeface over the render or a tone (`guide/`)
+2. Higgsfield turns the guide into the scene (`gen/<id>.png`)
+3. `slides.js` holds every layout and all copy; `node atelier/render.js` writes 1080x1350 PNG and 2160x2700 JPG
+4. `node atelier/boards.js`: concept board and before/after sheet
+
+Type: Marsa in Antic Didone and Jost, Fahid in Viaoda Libre and Hanken Grotesk (all SIL Open Font License). Marsa is finished; Fahid is a draft.
+Real renders: Marsa 1, 5, 7, 8. The other Marsa scenes (2, 3, 4, 6) are symbolic and show no project design.
+Facts: Aldar, 22 July and 17 September 2026. The AED 100 billion value is dated on the slide because Aldar's results release of 27 October 2026 gives AED 60 billion.
+Renders, generated scenes and finished slides are not committed: the repo is public and the pictures belong to Aldar and DCT Abu Dhabi.

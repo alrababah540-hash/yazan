@@ -21,6 +21,12 @@ const G={
  fc:{p:['f-residences',330,700,0],bg:'#457',w:['4.6',900,720,1000,'#ffffff88']},
  mb:{bg:'#e9e6e1',w:['350+',560,720,900,'#ffffff']},
  mc:{bg:'#0e1c2e',w:['8',1700,720,900,'#b98d52']},
+ // Marsa on the renders supplied by the client, lettering in brand Sand
+ mA:{p:['u-marina',700,1050,246],bg:'#4b6d92',w:['MARSA',415,720,690,'#e6d5b8']},
+ mB:{p:['u-beach',110,1218,474],bg:'#4c6480',w:['5.6',900,720,500,'#e6d5b8']},
+ mC:{p:['u-pool',609,1015,202],bg:'#27303f',w:['After dark',290,720,1000,'#e6d5b8']},
+ mD:{p:['u-garden',946,1182,174],bg:'#1c3f86',w:['351',760,690,390,'#e6d5b8']},
+ mE:{p:['u-promenade',477,1113,136],bg:'#5f97d0',w:['8',1130,850,470,'#e6d5b8']},
 };
 module.exports=G;
 if(require.main===module)(async()=>{const b=await chromium.launch(),ids=process.argv.slice(2),f=n=>'data:font/woff2;base64,'+fs.readFileSync(path.join(__dirname,'fonts',n)).toString('base64');

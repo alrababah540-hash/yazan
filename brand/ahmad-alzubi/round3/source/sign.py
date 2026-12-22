@@ -34,8 +34,8 @@ def ob(p): return p[-1].bounds
 def fin(ps,rot): return [(T(U(*ps),rot=rot),0)]
 def s1(): # classic pen
     a=word('mrs-saint-delafield','Ahmad');b=word('mrs-saint-delafield','Alzu’bi',close=150,flick=dict(h=190,w=38,dy=30));dx=ob(a)[2]-b[0].bounds[0]-150
-    b=[T(p,dx) for p in b];e=ob(b);x,y=max((q for _,v in b[-1].segments for q in v),key=lambda q:q[0]);x-=9;y-=7   # where the pen leaves the i
-    f=stroke([[(x,y),(x+75,y+72),(x+300,y+110),(x+180,y-80)],[(x-50,y-390),(x-1200,y-330),(x-2050,y-300)]],28,8,40,(.0,.45))
+    b=[T(p,dx) for p in b];e=ob(b);x,y=max((q for _,v in b[-1].segments for q in v if q),key=lambda q:q[0]);x-=24;y-=8   # where the pen leaves the i
+    f=stroke([[(x,y),(x+85,y+88),(x+300,y+125),(x+180,y-80)],[(x-50,y-390),(x-1200,y-330),(x-2050,y-300)]],28,14,40,(.0,.45))
     return fin(a+b+[f],5)
 def s2(): # everyday hand
     n='nothing-you-could-do';a=word(n,'Ahmad');b=word(n,'Alzu’bi',close=20,flick=dict(h=210,w=52,dy=40));dx=ob(a)[2]-b[0].bounds[0]-40;b=[T(p,dx) for p in b];e=ob(b)

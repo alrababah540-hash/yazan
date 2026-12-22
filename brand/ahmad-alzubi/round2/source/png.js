@@ -1,0 +1,2 @@
+// node png.js jobs.json <output root>
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();for(const j of JSON.parse(fs.readFileSync(process.argv[2]))){await p.setViewportSize({width:j.w,height:j.h||2400});await p.setContent('<style>body{margin:0}</style>'+j.svg);const h=j.h||Math.ceil(await p.evaluate(()=>document.body.firstElementChild.getBoundingClientRect().height));await p.screenshot({path:process.argv[3]+'/'+j.out,omitBackground:true,clip:{x:0,y:0,width:j.w,height:h}})}await b.close()})()

@@ -21,6 +21,11 @@ const G={
  fc:{p:['f-residences',330,700,0],bg:'#457',w:['4.6',900,720,1000,'#ffffff88']},
  mb:{bg:'#e9e6e1',w:['350+',560,720,900,'#ffffff']},
  mc:{bg:'#0e1c2e',w:['8',1700,720,900,'#b98d52']},
+ // Fahid on the Fahid Beach Terraces brochure renders
+ fA:{p:['b-shore',850,1500,434],bg:'#8fa3bd',w:['Fahid',600,720,500,'#e6d5b8']},
+ fB:{p:['b-tower',1750,1500,436],bg:'#a9c6e2',w:['6',1130,390,740,'#e6d5b8']},
+ fC:{p:['b-living',900,1138,0],bg:'#fff',w:['5',900,1030,410,'#e6d5b8']},
+ fD:{p:['b-spa',389,1134,0],bg:'#fff',w:['Salt',560,720,590,'#e6d5b8']},
  // Marsa on the renders supplied by the client, lettering in brand Sand
  mA:{p:['u-marina',700,1050,246],bg:'#4b6d92',w:['MARSA',415,720,690,'#e6d5b8']},
  mB:{p:['u-beach',110,1218,474],bg:'#4c6480',w:['5.6',900,720,500,'#e6d5b8']},

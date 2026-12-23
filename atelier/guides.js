@@ -30,6 +30,14 @@ const G={
  fiF:{p:['f-residences',150,700,0],bg:'#fff',w:['5',1050,720,520,'#ffffff']},
  fiG:{bg:'#5b6a45',w:['10',1180,720,830,'#d9c9a8']},
  fiH:{p:['i-plan',400,1138,0],bg:'#fff',w:['12',520,1090,1250,'#e6d5b8']},
+ // Fahid, wellness and vision
+ fwA:{p:['i-plan',400,1138,0],bg:'#fff',w:[`<svg viewBox="0 0 1440 1800" style="width:1440px;height:1800px;fill:#e6d5b8;display:block"><path transform="translate(1290 890)" d="M0,-125 31,-42 119,-39 49,16 73,101 0,52 -73,101 -49,16 -119,-39 -31,-42Z"/><path transform="translate(1120 1115)" d="M0,-125 31,-42 119,-39 49,16 73,101 0,52 -73,101 -49,16 -119,-39 -31,-42Z"/><path transform="translate(935 1340)" d="M0,-125 31,-42 119,-39 49,16 73,101 0,52 -73,101 -49,16 -119,-39 -31,-42Z"/></svg>`,100,720,900,'#e6d5b8']},
+ fwB:{bg:'#47584a',w:['60%',720,720,800,'#f3ecdd']},
+ fwC:{p:['f-beach',500,1000,543],bg:'#8b9cb4',w:['Vision',500,720,470,'#e6d5b8']},
+ fwD:{p:['f-boardwalk',1000,922,0],bg:'#fff',w:['7,000',540,740,500,'#e6d5b8']},
+ fwE:{bg:'#7d8c7c',w:['13%',800,720,780,'#f3ecdd']},
+ fwF:{bg:'#d5c4a6',w:['Platinum',350,720,760,'#f4f4f2']},
+ fwG:{bg:'#cdbda2',w:['Firs&zwnj;t',640,720,760,'#f6efe1']},
  // Fahid on the Fahid Beach Terraces brochure renders
  fA:{p:['b-shore',850,1500,434],bg:'#8fa3bd',w:['Fahid',600,720,500,'#e6d5b8']},
  fB:{p:['b-tower',1750,1500,436],bg:'#a9c6e2',w:['6',1130,390,740,'#e6d5b8']},

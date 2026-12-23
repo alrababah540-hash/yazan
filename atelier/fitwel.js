@@ -1,0 +1,6 @@
+// node atelier/fitwel.js -> out/Fahid-Island-three-Fitwel-stars.pdf (pictures in out/fitwel/ first, see README)
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:794,height:1123}});await p.goto('file://'+__dirname+'/fitwel.html');await p.evaluate(()=>document.fonts.ready);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('section')].flatMap((s,i)=>{const r=s.getBoundingClientRect(),f=s.querySelector('.foot'),w=s.querySelectorAll('.w'),l=w.length&&w[w.length-1].getBoundingClientRect();return f?[`p${i+1} free above footer ${Math.round(f.getBoundingClientRect().top-l.bottom)}px`]:[]}).join('\n')));
+await p.pdf({path:__dirname+'/out/Fahid-Island-three-Fitwel-stars.pdf',width:'794px',height:'1123px',printBackground:true,tagged:true});await b.close();
+// trim the sub-pixel white edge
+require('child_process').execFileSync('python3',['-c',`import sys\nfrom pypdf import PdfReader,PdfWriter\nw=PdfWriter(clone_from=sys.argv[1])\nfor p in w.pages:\n  for b in (p.mediabox,p.cropbox):b.lower_left=(0,1.5);b.upper_right=(594.5,float(p.mediabox.top))\nw.add_metadata({'/Title':'Why Fahid Island earned three Fitwel stars'});w.write(sys.argv[1])`,__dirname+'/out/Fahid-Island-three-Fitwel-stars.pdf'])})()

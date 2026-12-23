@@ -18,4 +18,4 @@ Marsa facts: Aldar, 22 July and 17 September 2026. The AED 100 billion value is 
 Renders, generated scenes and finished slides are not committed: the repo is public and the pictures belong to Aldar and DCT Abu Dhabi.
 Contact details live in `contact.js`, which is not committed: `const ME={name:'...',company:'...',phone:'...'};`
 
-`fitwel.html` + `node fitwel.js` make the eight-page Fitwel guide PDF. Its pictures are copies of `gen/fwA.png`, `gen/f8.png` and the park, boardwalk and beach renders, lightly graded, in `out/fitwel/`. Points come from the Fitwel Community v2.1 checklist; the match to Fahid is our own reading of Aldar's published facts, not the official scorecard.
+`fitwel.html` + `node fitwel.js` make the ten-page Fitwel guide PDF, one idea per 4:5 page so it reads on a phone. Its pictures are lightly graded copies of `gen/fwA.png`, `gen/f8.png`, a crop of `gen/fiA.png` and the park, aerial, boardwalk and beachfront renders, in `out/fitwel/`. Requirements come from the Fitwel Community v2.1 guide; the match to Fahid is our own reading of Aldar's published facts, not the official scorecard.

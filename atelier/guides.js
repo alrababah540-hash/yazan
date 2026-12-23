@@ -21,6 +21,15 @@ const G={
  fc:{p:['f-residences',330,700,0],bg:'#457',w:['4.6',900,720,1000,'#ffffff88']},
  mb:{bg:'#e9e6e1',w:['350+',560,720,900,'#ffffff']},
  mc:{bg:'#0e1c2e',w:['8',1700,720,900,'#b98d52']},
+ // Fahid, the island itself: Aldar island renders. w[6]: css transform, for lettering that lies on the ground or water
+ fiA:{p:['f-aerial',0,1066,648],bg:'linear-gradient(#5d6f86,#b9c4c0 36%)',w:['Fahid',560,720,445,'#e6d5b8'],behind:1},
+ fiB:{p:['f-beach',500,1000,543],bg:'#d9dcdf',w:['11',620,760,1440,'#f3ecdd',0,'perspective(2600px) rotateX(24deg)']},
+ fiC:{p:['i-kayak',310,1138,0],bg:'#fff',w:['Now',540,740,330,'#e6d5b8']},
+ fiD:{p:['f-boardwalk',1000,922,0],bg:'#fff',w:['3',1150,560,560,'#e6d5b8']},
+ fiE:{p:['f-park',560,922,0],bg:'#fff',w:['250',600,700,1420,'#f6ecd8',0,'perspective(1700px) rotateX(44deg)']},
+ fiF:{p:['f-residences',150,700,0],bg:'#fff',w:['5',1050,720,520,'#ffffff']},
+ fiG:{bg:'#5b6a45',w:['10',1180,720,830,'#d9c9a8']},
+ fiH:{p:['i-plan',400,1138,0],bg:'#fff',w:['12',520,1090,1250,'#e6d5b8']},
  // Fahid on the Fahid Beach Terraces brochure renders
  fA:{p:['b-shore',850,1500,434],bg:'#8fa3bd',w:['Fahid',600,720,500,'#e6d5b8']},
  fB:{p:['b-tower',1750,1500,436],bg:'#a9c6e2',w:['6',1130,390,740,'#e6d5b8']},
@@ -38,7 +47,7 @@ if(require.main===module)(async()=>{const b=await chromium.launch(),ids=process.
  await Promise.all(Object.entries(G).filter(([k])=>!ids.length||ids.includes(k)).map(async([k,g])=>{
   const pg=await b.newPage({viewport:{width:1440,height:1800}});let img='';
   if(g.p){const [n,x,w,top]=g.p,s=1440/w;img=`<div style="position:absolute;left:0;top:${top}px;width:1440px;height:${1800-top}px;overflow:hidden"><img data-s=${s} style="position:absolute;top:0;left:${-x*s}px" src="data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname,'../merge/src',n+'.jpg')).toString('base64')}"></div>`}
-  const word=g.w?`<div style="position:absolute;left:${g.w[2]}px;top:${g.w[3]}px;transform:translate(-50%,-50%) rotate(${g.w[5]||0}deg);font:${g.w[1]}px/1 T;color:${g.w[4]};white-space:nowrap">${g.w[0]}</div>`:'';
+  const word=g.w?`<div style="position:absolute;left:${g.w[2]}px;top:${g.w[3]}px;transform:translate(-50%,-50%) rotate(${g.w[5]||0}deg) ${g.w[6]||''};font:${g.w[1]}px/1 T;color:${g.w[4]};white-space:nowrap">${g.w[0]}</div>`:'';
   await pg.setContent(`<style>@font-face{font-family:T;src:url(${f(k[0]=='f'?'viaoda.woff2':'antic.woff2')})}*{margin:0}body{width:1440px;height:1800px;overflow:hidden;position:relative;background:${g.bg}}</style>`+(g.behind?word+img:img+word));
   await pg.evaluate(async()=>{await document.fonts.ready;for(const i of document.images){await i.decode();i.style.width=i.naturalWidth*i.dataset.s+'px'}});
   await pg.screenshot({path:path.join(__dirname,'guide',k+'.jpg'),type:'jpeg',quality:93});await pg.close()}));await b.close()})();

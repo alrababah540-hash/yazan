@@ -39,6 +39,8 @@ const G={
  fwF:{bg:'#d5c4a6',w:['Platinum',350,720,760,'#f4f4f2']},
  fwG:{bg:'#cdbda2',w:['Firs&zwnj;t',640,720,760,'#f6efe1']},
  fwH:{bg:'linear-gradient(#a58f74 0px 110px,#5b6675 110px 380px,#a58f74 380px 416px,#dccaa9 416px 686px,#a58f74 686px 722px,#7d8c7c 722px 992px,#a58f74 992px 1028px,#ece2d0 1028px 1298px,#a58f74 1298px)',w:['<div style="height:306px;line-height:306px;text-align:center;color:#e6d5b8">Evie Richards</div><div style="height:306px;line-height:306px;text-align:center;color:#374151">Kino MacGregor</div><div style="height:306px;line-height:306px;text-align:center;color:#e6d5b8">Gisela Pulido</div><div style="height:306px;line-height:306px;text-align:center;color:#374151">S&zwnj;teve Harvey</div>',168,720,704,'#e6d5b8']},
+ fwV:{W:3200,p:['f-beach',0,2048,436],bg:'linear-gradient(#6f86ad,#8fa3c4 436px)',w:['<div style="display:flex"><div style="width:1500px;text-align:right">Vis</div><div style="width:1500px">ion</div></div>',800,1600,428,'#e6d5b8']},
+ fwP:{bg:'#66745c',w:['7,000',560,720,640,'#e6d5b8']},
  // Fahid on the Fahid Beach Terraces brochure renders
  fA:{p:['b-shore',850,1500,434],bg:'#8fa3bd',w:['Fahid',600,720,500,'#e6d5b8']},
  fB:{p:['b-tower',1750,1500,436],bg:'#a9c6e2',w:['6',1130,390,740,'#e6d5b8']},
@@ -54,9 +56,9 @@ const G={
 module.exports=G;
 if(require.main===module)(async()=>{const b=await chromium.launch(),ids=process.argv.slice(2),f=n=>'data:font/woff2;base64,'+fs.readFileSync(path.join(__dirname,'fonts',n)).toString('base64');
  await Promise.all(Object.entries(G).filter(([k])=>!ids.length||ids.includes(k)).map(async([k,g])=>{
-  const pg=await b.newPage({viewport:{width:1440,height:1800}});let img='';
-  if(g.p){const [n,x,w,top]=g.p,s=1440/w;img=`<div style="position:absolute;left:0;top:${top}px;width:1440px;height:${1800-top}px;overflow:hidden"><img data-s=${s} style="position:absolute;top:0;left:${-x*s}px" src="data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname,'../merge/src',n+'.jpg')).toString('base64')}"></div>`}
+  const pg=await b.newPage({viewport:{width:g.W||1440,height:1800}});let img='';
+  if(g.p){const [n,x,w,top]=g.p,s=(g.W||1440)/w;img=`<div style="position:absolute;left:0;top:${top}px;width:${g.W||1440}px;height:${1800-top}px;overflow:hidden"><img data-s=${s} style="position:absolute;top:0;left:${-x*s}px" src="data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname,'../merge/src',n+'.jpg')).toString('base64')}"></div>`}
   const word=g.w?`<div style="position:absolute;left:${g.w[2]}px;top:${g.w[3]}px;transform:translate(-50%,-50%) rotate(${g.w[5]||0}deg) ${g.w[6]||''};font:${g.w[1]}px/1 T;color:${g.w[4]};white-space:nowrap">${g.w[0]}</div>`:'';
-  await pg.setContent(`<style>@font-face{font-family:T;src:url(${f(k[0]=='f'?'viaoda.woff2':'antic.woff2')})}*{margin:0}body{width:1440px;height:1800px;overflow:hidden;position:relative;background:${g.bg}}</style>`+(g.behind?word+img:img+word));
+  await pg.setContent(`<style>@font-face{font-family:T;src:url(${f(k[0]=='f'?'viaoda.woff2':'antic.woff2')})}*{margin:0}body{width:${g.W||1440}px;height:1800px;overflow:hidden;position:relative;background:${g.bg}}</style>`+(g.behind?word+img:img+word));
   await pg.evaluate(async()=>{await document.fonts.ready;for(const i of document.images){await i.decode();i.style.width=i.naturalWidth*i.dataset.s+'px'}});
   await pg.screenshot({path:path.join(__dirname,'guide',k+'.jpg'),type:'jpeg',quality:93});await pg.close()}));await b.close()})();

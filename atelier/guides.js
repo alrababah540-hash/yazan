@@ -38,6 +38,7 @@ const G={
  fwE:{bg:'#7d8c7c',w:['13%',800,720,780,'#f3ecdd']},
  fwF:{bg:'#d5c4a6',w:['Platinum',350,720,760,'#f4f4f2']},
  fwG:{bg:'#cdbda2',w:['Firs&zwnj;t',640,720,760,'#f6efe1']},
+ fwH:{bg:'linear-gradient(#a58f74 0px 110px,#5b6675 110px 380px,#a58f74 380px 416px,#dccaa9 416px 686px,#a58f74 686px 722px,#7d8c7c 722px 992px,#a58f74 992px 1028px,#ece2d0 1028px 1298px,#a58f74 1298px)',w:['<div style="height:306px;line-height:306px;text-align:center;color:#e6d5b8">Evie Richards</div><div style="height:306px;line-height:306px;text-align:center;color:#374151">Kino MacGregor</div><div style="height:306px;line-height:306px;text-align:center;color:#e6d5b8">Gisela Pulido</div><div style="height:306px;line-height:306px;text-align:center;color:#374151">S&zwnj;teve Harvey</div>',168,720,704,'#e6d5b8']},
  // Fahid on the Fahid Beach Terraces brochure renders
  fA:{p:['b-shore',850,1500,434],bg:'#8fa3bd',w:['Fahid',600,720,500,'#e6d5b8']},
  fB:{p:['b-tower',1750,1500,436],bg:'#a9c6e2',w:['6',1130,390,740,'#e6d5b8']},

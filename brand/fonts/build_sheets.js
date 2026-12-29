@@ -1,57 +1,54 @@
 // Renders the font-choice sheets (PNG) from live Google Fonts. Usage: node build_sheets.js
 const { chromium } = require('playwright');
 const path = require('path');
-const AR = 'بيتك الجديد يبدأ من هنا', EN = 'Your next home starts here';
-const SUB_AR = 'شقق وفلل للبيع · غرفتين وصالة · 1,250,000 درهم', SUB_EN = 'Apartments & villas · 2 bedrooms · AED 1,250,000';
-// [family, headline weight, body weight, size, note]
+const EN = 'Your next home starts here', SUB_EN = 'Apartments & villas · 2 bedrooms · AED 1,250,000';
+// f: [family, headline weight, body weight, size, note]   sets: [signature,size, heading,weight,size, body,weight, note]
 const sheets = [
- { code:'A', file:'A_arabic_modern', title:'عربي مودرن', sub:'للعناوين والنصوص اليومية', ar:1, f:[
-  ['Alexandria',600,300,50,'عريض وواثق'],['IBM Plex Sans Arabic',600,400,54,'مهني ومرتب'],['Readex Pro',600,300,50,'ناعم وواضح'],['Tajawal',700,400,58,'خفيف وبسيط'],
-  ['Almarai',700,400,52,'مألوف وسهل القراءة'],['Noto Kufi Arabic',600,400,46,'كوفي رسمي'],['Cairo',700,400,52,'عملي وقوي'],['Zain',700,400,62,'ودود ومدوّر']]},
- { code:'B', file:'B_arabic_elegant', title:'عربي فخم', sub:'للعناوين الكبيرة والاسم', ar:1, f:[
-  ['El Messiri',600,400,54,'أنيق وفيه لمسة خط'],['Reem Kufi',600,400,54,'كوفي فني'],['Amiri',700,400,56,'نسخ كلاسيكي'],['Markazi Text',600,400,58,'صحفي راقي'],
-  ['Noto Naskh Arabic',600,400,50,'نسخ حديث'],['Aref Ruqaa',700,400,54,'رقعة بخط اليد'],['Lateef',600,400,62,'نسخ خفيف ومنساب'],['Mirza',600,400,62,'ناعم وضيّق']]},
- { code:'C', file:'C_english_serif', title:'إنجليزي فخم', sub:'Serif للعناوين والاسم', f:[
-  ['Cormorant Garamond',500,500,60,'رفيع وراقي'],['Playfair Display',500,400,56,'مجلات وفخامة'],['Bodoni Moda',500,400,54,'أزياء وتباين عالي'],['Marcellus',400,400,56,'هادي ومعماري'],
-  ['Cinzel',500,400,48,'حروف كبيرة ملكية'],['Instrument Serif',400,400,58,'عصري وضيّق'],['Fraunces',500,400,54,'دافي وله شخصية'],['Gilda Display',400,400,56,'كلاسيكي ناعم']]},
- { code:'D', file:'D_english_sans', title:'إنجليزي مودرن', sub:'Sans للعناوين والنصوص', f:[
-  ['Manrope',600,400,54,'نظيف ومهني'],['Outfit',500,300,56,'هندسي وبسيط'],['Jost',500,400,58,'كلاسيكي هندسي'],['Montserrat',600,400,50,'عريض ومعروف'],
-  ['Plus Jakarta Sans',600,400,52,'عصري وودود'],['Urbanist',600,400,56,'خفيف وأنيق'],['Tenor Sans',400,400,52,'فخم بدون زوائد'],['Syne',700,400,50,'جريء ومختلف']]},
- { code:'E', file:'E_signature', title:'ستايل السيجنتشر', sub:'اختاروا روح التوقيع، والاسم الحقيقي بنركّبه بعدين', sig:1, f:[
+ { code:'C', file:'C_luxury_serif', title:'Luxury serif', sub:'Headlines and name', f:[
+  ['Cormorant Garamond',500,500,60,'Fine, refined'],['Playfair Display',500,400,56,'Magazine luxury'],['Bodoni Moda',500,400,54,'Fashion, high contrast'],['Marcellus',400,400,56,'Calm, architectural'],
+  ['Cinzel',500,400,48,'All-caps, regal'],['Instrument Serif',400,400,58,'Contemporary, narrow'],['Fraunces',500,400,54,'Warm, characterful'],['Gilda Display',400,400,56,'Soft classic']]},
+ { code:'D', file:'D_modern_sans', title:'Modern sans', sub:'Headlines and text', f:[
+  ['Manrope',600,400,54,'Clean, professional'],['Outfit',500,300,56,'Simple geometric'],['Jost',500,400,58,'Classic geometric'],['Montserrat',600,400,50,'Wide, familiar'],
+  ['Plus Jakarta Sans',600,400,52,'Fresh, friendly'],['Urbanist',600,400,56,'Light, elegant'],['Tenor Sans',400,400,52,'Quiet luxury'],['Syne',700,400,50,'Bold, unusual']]},
+ { code:'E', file:'E_signature', title:'Signature', sub:'Pick the feel. The real name goes in later', sig:1, f:[
   ['Mrs Saint Delafield',400,400,104],['Herr Von Muellerhoff',400,400,104],['Mr De Haviland',400,400,112],['Monsieur La Doulaise',400,400,72],
   ['WindSong',400,400,66],['Ms Madi',400,400,84],['Kristi',400,400,104],['Whisper',400,400,104],['Pinyon Script',400,400,80],['Homemade Apple',400,400,50]]},
- { code:'F', file:'F_pairs', title:'أزواج جاهزة', sub:'عربي وإنجليزي راكبين مع بعض', pairs:[
-  ['Alexandria',600,44,'Outfit',500,46,'مودرن وواثق'],['IBM Plex Sans Arabic',600,48,'Manrope',600,44,'مهني ومرتب'],['El Messiri',600,48,'Marcellus',400,48,'فخم ومعماري'],
-  ['Markazi Text',600,60,'Cormorant Garamond',500,56,'راقي وكلاسيكي'],['Tajawal',700,52,'Playfair Display',500,46,'مجلة عقارية'],['Reem Kufi',600,48,'Tenor Sans',400,44,'فني وهادي']]},
+ { code:'H', file:'H_statement', title:'Statement', sub:'Big headlines, reel covers', f:[
+  ['Italiana',400,400,62,'Thin, high fashion'],['Forum',400,400,60,'Roman, timeless'],['Bebas Neue',400,400,68,'Tall caps, strong'],['Oswald',500,300,54,'Condensed, direct'],
+  ['Unbounded',500,300,42,'Wide, confident'],['Michroma',400,400,40,'Wide, technical'],['Space Grotesk',600,400,54,'Tech, sharp'],['Bricolage Grotesque',600,400,54,'Lively, current']]},
+ { code:'G', file:'G_full_sets', title:'Full sets', sub:'Signature + headline + text', sets:[
+  ['Herr Von Muellerhoff',84,'Marcellus',400,46,'Manrope',400,'Calm, architectural'],['Whisper',84,'Cormorant Garamond',500,52,'Jost',400,'Refined, classic'],
+  ['Mrs Saint Delafield',84,'Playfair Display',500,44,'Montserrat',400,'Magazine luxury'],['Ms Madi',70,'Outfit',500,46,'Outfit',300,'Modern, friendly'],
+  ['Mr De Haviland',88,'Tenor Sans',400,44,'Tenor Sans',400,'Quiet luxury'],['Kristi',84,'Bebas Neue',400,58,'Urbanist',400,'Bold, young']]},
 ];
-const UI='IBM Plex Sans Arabic';
+const UI='Inter';
 const css = `*{box-sizing:border-box;margin:0;font-synthesis:none}
-body{width:1080px;height:1350px;background:#fff;color:#141414;font-family:'${UI}';padding:56px 64px 48px;display:flex;flex-direction:column}
-header{display:flex;align-items:baseline;gap:20px;padding-bottom:24px;border-bottom:3px solid #141414}
-h1{font-size:46px;font-weight:600}header p{font-size:25px;color:#5a5a5a}
+body{width:1080px;height:1350px;background:#F7F1E8;color:#604735;font-family:'${UI}';padding:56px 64px 48px;display:flex;flex-direction:column}
+header{display:flex;align-items:baseline;gap:20px;padding-bottom:24px;border-bottom:3px solid #604735}
+h1{font-size:46px;font-weight:600}header p{font-size:25px;color:#604735}
 main{flex:1;display:grid;min-height:0}
-.r{display:grid;grid-template-columns:84px 1fr;align-items:center;border-bottom:1px solid #d4d4d4;min-height:0}
+.r{display:grid;grid-template-columns:84px 1fr;align-items:center;border-bottom:1px solid #D7C1A3;min-height:0}
 .r:last-child{border-bottom:0}
-.c{font:600 34px '${UI}';direction:ltr;text-align:right;padding-left:20px}
-.m{display:flex;justify-content:space-between;font-size:21px;color:#5a5a5a;line-height:1.3}
-.h{line-height:1.25;white-space:nowrap}.s{font-size:25px;line-height:1.35;color:#333;white-space:nowrap}
+.c{font:600 34px '${UI}';color:#A66B50}
+.m{display:flex;justify-content:space-between;font-size:21px;color:#604735;line-height:1.3}
+.h{line-height:1.25;white-space:nowrap}.s{font-size:25px;line-height:1.35;color:#604735;white-space:nowrap}
 .ltr{direction:ltr;text-align:left}
 .g{grid-template-columns:1fr 1fr;column-gap:40px}
-.g .r{grid-template-columns:1fr;grid-template-rows:auto 1fr;border-bottom:1px solid #d4d4d4;padding:16px 0}
+.g .r{grid-template-columns:1fr;grid-template-rows:auto 1fr;border-bottom:1px solid #D7C1A3;padding:16px 0}
 .g .h{text-align:center;align-self:center;direction:ltr;line-height:1.3}
-.g .m{color:#5a5a5a;align-items:baseline}.g .m b{font-size:32px;font-weight:600;color:#141414}
-.p{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}`;
+.g .m{color:#604735;align-items:baseline}.g .m b{font-size:32px;font-weight:600;color:#A66B50}
+.p{display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:center}.sg{text-align:center;white-space:nowrap;line-height:1.25}`;
 const row=(s,f,i)=>{const [n,w,b,z,note]=f;
- if(s.sig)return `<div class=r><div class=m><b dir=ltr>${s.code}${i+1}</b><span dir=ltr>${n}</span></div><div class=h style="font:${w} ${z}px '${n}'">Your Name</div></div>`;
- return `<div class=r><div class=c>${s.code}${i+1}</div><div><div class=m><span>${note}</span><span dir=ltr>${n}</span></div><div class="h ${s.ar?'':'ltr'}" style="font-family:'${n}';font-weight:${w};font-size:${z}px">${s.ar?AR:EN}</div><div class="s ${s.ar?'':'ltr'}" style="font-family:'${n}';font-weight:${b}">${s.ar?SUB_AR:SUB_EN}</div></div></div>`};
-const pair=(s,p,i)=>`<div class=r><div class=c>${s.code}${i+1}</div><div><div class=m><span>${p[6]}</span><span dir=ltr>${p[0]} + ${p[3]}</span></div><div class=p><div class=h style="font-family:'${p[0]}';font-weight:${p[1]};font-size:${p[2]}px">بيتك يبدأ هنا</div><div class="h ltr" style="font-family:'${p[3]}';font-weight:${p[4]};font-size:${p[5]}px">Find your home</div></div></div></div>`;
+ if(s.sig)return `<div class=r><div class=m><b>${s.code}${i+1}</b><span>${n}</span></div><div class=h style="font:${w} ${z}px '${n}'">Your Name</div></div>`;
+ return `<div class=r><div class=c>${s.code}${i+1}</div><div><div class=m><span>${n}</span><span>${note}</span></div><div class=h style="font-family:'${n}';font-weight:${w};font-size:${z}px">${EN}</div><div class=s style="font-family:'${n}';font-weight:${b}">${SUB_EN}</div></div></div>`};
+const pair=(s,p,i)=>`<div class=r><div class=c>${s.code}${i+1}</div><div><div class=m><span>${[...new Set([p[0],p[2],p[5]])].join(' + ')}</span><span>${p[7]}</span></div><div class=p><div><div class=h style="font-family:'${p[2]}';font-weight:${p[3]};font-size:${p[4]}px">Find your next home</div><div class=s style="font-family:'${p[5]}';font-weight:${p[6]};font-size:23px">2 bedrooms · AED 1,250,000</div></div><div class="h sg" style="font-family:'${p[0]}';font-size:${p[1]}px">Your Name</div></div></div></div>`;
 (async()=>{const b=await chromium.launch();let bad=0;
  for(const s of sheets){
   const need={};const add=(n,w)=>(need[n]??=new Set()).add(w);[400,600].forEach(w=>add(UI,w));
-  (s.f||[]).forEach(f=>{add(f[0],f[1]);add(f[0],f[2])});(s.pairs||[]).forEach(p=>{add(p[0],p[1]);add(p[3],p[4])});
+  (s.f||[]).forEach(f=>{add(f[0],f[1]);add(f[0],f[2])});(s.sets||[]).forEach(p=>{add(p[0],400);add(p[2],p[3]);add(p[5],p[6])});
   const links=Object.entries(need).map(([n,w])=>`<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=${n.replace(/ /g,'+')}:wght@${[...w].sort().join(';')}">`).join('');
-  const n=(s.f||s.pairs).length;
-  const html=`<!doctype html><html dir=rtl lang=ar><meta charset=utf-8>${links}<style>${css}</style><body><header><h1>${s.title}</h1><p>${s.sub}</p></header><main class="${s.sig?'g':''}" style="grid-template-rows:repeat(${s.sig?n/2:n},1fr)">${s.f?s.f.map((f,i)=>row(s,f,i)).join(''):s.pairs.map((p,i)=>pair(s,p,i)).join('')}</main></body></html>`;
+  const n=(s.f||s.sets).length;
+  const html=`<!doctype html><html lang=en><meta charset=utf-8>${links}<style>${css}</style><body><header><h1>${s.title}</h1><p>${s.sub}</p></header><main class="${s.sig?'g':''}" style="grid-template-rows:repeat(${s.sig?n/2:n},1fr)">${s.f?s.f.map((f,i)=>row(s,f,i)).join(''):s.sets.map((p,i)=>pair(s,p,i)).join('')}</main></body></html>`;
   const pg=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});
   await pg.setContent(html,{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
   const rep=await pg.evaluate(({need,ar})=>{const out=[];

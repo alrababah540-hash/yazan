@@ -24,20 +24,20 @@ const sheets = [
 ];
 const UI='Inter';
 const css = `*{box-sizing:border-box;margin:0;font-synthesis:none}
-body{width:1080px;height:1350px;background:#F7F1E8;color:#604735;font-family:'${UI}';padding:56px 64px 48px;display:flex;flex-direction:column}
-header{display:flex;align-items:baseline;gap:20px;padding-bottom:24px;border-bottom:3px solid #604735}
-h1{font-size:46px;font-weight:600}header p{font-size:25px;color:#604735}
+body{width:1080px;height:1350px;background:#F7F1E8;color:#4A4D2E;font-family:'${UI}';padding:56px 64px 48px;display:flex;flex-direction:column}
+header{display:flex;align-items:baseline;gap:20px;padding-bottom:24px;border-bottom:3px solid #4A4D2E}
+h1{font-size:46px;font-weight:600}header p{font-size:25px;color:#4A4D2E}
 main{flex:1;display:grid;min-height:0}
 .r{display:grid;grid-template-columns:84px 1fr;align-items:center;border-bottom:1px solid #D7C1A3;min-height:0}
 .r:last-child{border-bottom:0}
 .c{font:600 34px '${UI}';color:#A66B50}
-.m{display:flex;justify-content:space-between;font-size:21px;color:#604735;line-height:1.3}
-.h{line-height:1.25;white-space:nowrap}.s{font-size:25px;line-height:1.35;color:#604735;white-space:nowrap}
+.m{display:flex;justify-content:space-between;font-size:21px;color:#4A4D2E;line-height:1.3}
+.h{line-height:1.25;white-space:nowrap}.s{font-size:25px;line-height:1.35;color:#4A4D2E;white-space:nowrap}
 .ltr{direction:ltr;text-align:left}
 .g{grid-template-columns:1fr 1fr;column-gap:40px}
 .g .r{grid-template-columns:1fr;grid-template-rows:auto 1fr;border-bottom:1px solid #D7C1A3;padding:16px 0}
 .g .h{text-align:center;align-self:center;direction:ltr;line-height:1.3}
-.g .m{color:#604735;align-items:baseline}.g .m b{font-size:32px;font-weight:600;color:#A66B50}
+.g .m{color:#4A4D2E;align-items:baseline}.g .m b{font-size:32px;font-weight:600;color:#A66B50}
 .p{display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:center}.sg{text-align:center;white-space:nowrap;line-height:1.25}`;
 const row=(s,f,i)=>{const [n,w,b,z,note]=f;
  if(s.sig)return `<div class=r><div class=m><b>${s.code}${i+1+(s.start||0)}</b><span>${n}</span></div><div class=h style="font:${w} ${z}px '${n}'">Saeed Hinnawi</div></div>`;

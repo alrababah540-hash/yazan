@@ -1,4 +1,4 @@
-# Builds the vector signature (Mr De Haviland, OFL) with the d linked into the H. Needs: fonttools uharfbuzz skia-pathops
+# Builds the vector signature (Whisper, OFL). Needs: fonttools uharfbuzz skia-pathops
 import json
 import uharfbuzz as hb, pathops
 from fontTools.ttLib import TTFont
@@ -17,7 +17,7 @@ def svg(d,b,c,pad=.04):
     w,h=b[2]-b[0],b[3]-b[1];m=w*pad
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{b[0]-m:.0f} {b[1]-m:.0f} {w+2*m:.0f} {h+2*m:.0f}" role="img" aria-label="Saeed Hinnawi"><path fill="{c}" d="{d}"/></svg>'
 if __name__=='__main__':
-    P=json.load(open('palette.json'));T='signature/MrDeHaviland-Regular.ttf'
+    P=json.load(open('palette.json'));T='signature/Whisper-Regular.ttf'
     for t,n in (('Saeed Hinnawi','signature'),('S','initial')):
         d,b=build(T,t)
-        for k in ('brown','ivory','terracotta'): open(f'signature/{n}_{k}.svg','w').write(svg(d,b,P[k]).replace('Saeed Hinnawi',t))
+        for k in ('olive','ivory','terracotta'): open(f'signature/{n}_{k}.svg','w').write(svg(d,b,P[k]).replace('Saeed Hinnawi',t))

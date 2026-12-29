@@ -90,10 +90,10 @@ def enc(name,pix,args):
     return subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt',pix,'-s',f'{W}x{H}','-r',str(FPS),'-i','-',*args,name],stdin=subprocess.PIPE)
 if __name__=='__main__':
     X264=['-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','14','-preset','slow','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart']
-    jobs=[('olive',P['olive'],P['ivory']),('ivory',P['ivory'],P['olive']),('terracotta',P['terracotta'],P['ivory']),('black_for_screen_blend','#000000',P['ivory'])]
+    jobs=[('dark_green',P['dark_green'],P['beige']),('beige',P['beige'],P['deep_green']),('deep_green',P['deep_green'],P['beige']),('black_for_screen_blend','#000000',P['beige'])]
     pr=[(enc(f'video/outro_{n}.mp4','rgb24',X264),rgb(bg),rgb(fg)) for n,bg,fg in jobs]
     mov=enc('video/outro_transparent.mov','rgba',['-vf','scale=out_color_matrix=bt709','-c:v','prores_ks','-profile:v','4444','-pix_fmt','yuva444p10le','-qscale:v','9','-vendor','apl0','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709'])
-    fg=rgb(P['ivory'])
+    fg=rgb(P['beige'])
     for i in range(int(T_END*FPS)):
         A=full(i/FPS)[...,None]
         for q,b,f in pr: q.stdin.write((b+(f-b)*A).round().astype(np.uint8).tobytes())

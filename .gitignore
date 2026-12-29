@@ -18,3 +18,7 @@ audio/build_reel2/*.wav
 frames_reel3/
 audio/build_reel3/*.wav
 __pycache__/
+
+# Photos of a real person: keep off the public repository
+brand/posts/photos/
+brand/posts/*.png

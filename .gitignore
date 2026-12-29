@@ -21,4 +21,4 @@ __pycache__/
 
 # Photos of a real person: keep off the public repository
 brand/posts/photos/
-brand/posts/*.png
+brand/posts/**/*.png

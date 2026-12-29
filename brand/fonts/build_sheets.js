@@ -10,16 +10,17 @@ const sheets = [
  { code:'D', file:'D_modern_sans', title:'Modern sans', sub:'Headlines and text', f:[
   ['Manrope',600,400,54,'Clean, professional'],['Outfit',500,300,56,'Simple geometric'],['Jost',500,400,58,'Classic geometric'],['Montserrat',600,400,50,'Wide, familiar'],
   ['Plus Jakarta Sans',600,400,52,'Fresh, friendly'],['Urbanist',600,400,56,'Light, elegant'],['Tenor Sans',400,400,52,'Quiet luxury'],['Syne',700,400,50,'Bold, unusual']]},
- { code:'E', file:'E_signature', title:'Signature', sub:'Pick the feel. The real name goes in later', sig:1, f:[
-  ['Mrs Saint Delafield',400,400,104],['Herr Von Muellerhoff',400,400,104],['Mr De Haviland',400,400,112],['Monsieur La Doulaise',400,400,72],
-  ['WindSong',400,400,66],['Ms Madi',400,400,84],['Kristi',400,400,104],['Whisper',400,400,104],['Pinyon Script',400,400,80],['Homemade Apple',400,400,50]]},
+ { code:'E', file:'E1_signature', title:'Signature 1', sub:'Saeed Hinnawi · pen signatures', sig:1, f:[
+  ['Mrs Saint Delafield',400,400,88],['Herr Von Muellerhoff',400,400,88],['Mr De Haviland',400,400,88],['Monsieur La Doulaise',400,400,62],['WindSong',400,400,50],['Ms Madi',400,400,66],['Kristi',400,400,84],['Whisper',400,400,82],['Pinyon Script',400,400,64],['Homemade Apple',400,400,38]]},
+ { code:'E', start:10, file:'E2_signature', title:'Signature 2', sub:'Saeed Hinnawi · handwriting', sig:1, f:[
+  ['Allison',400,400,88],['Fuggles',400,400,84],['Waterfall',400,400,76],['Licorice',400,400,72],['Qwigley',400,400,84],['Hurricane',400,400,70],['Square Peg',400,400,84],['Oooh Baby',400,400,56],['Sacramento',400,400,66],['La Belle Aurore',400,400,54]]},
  { code:'H', file:'H_statement', title:'Statement', sub:'Big headlines, reel covers', f:[
   ['Italiana',400,400,62,'Thin, high fashion'],['Forum',400,400,60,'Roman, timeless'],['Bebas Neue',400,400,68,'Tall caps, strong'],['Oswald',500,300,54,'Condensed, direct'],
   ['Unbounded',500,300,42,'Wide, confident'],['Michroma',400,400,40,'Wide, technical'],['Space Grotesk',600,400,54,'Tech, sharp'],['Bricolage Grotesque',600,400,54,'Lively, current']]},
  { code:'G', file:'G_full_sets', title:'Full sets', sub:'Signature + headline + text', sets:[
-  ['Herr Von Muellerhoff',84,'Marcellus',400,46,'Manrope',400,'Calm, architectural'],['Whisper',84,'Cormorant Garamond',500,52,'Jost',400,'Refined, classic'],
-  ['Mrs Saint Delafield',84,'Playfair Display',500,44,'Montserrat',400,'Magazine luxury'],['Ms Madi',70,'Outfit',500,46,'Outfit',300,'Modern, friendly'],
-  ['Mr De Haviland',88,'Tenor Sans',400,44,'Tenor Sans',400,'Quiet luxury'],['Kristi',84,'Bebas Neue',400,58,'Urbanist',400,'Bold, young']]},
+  ['Herr Von Muellerhoff',60,'Marcellus',400,46,'Manrope',400,'Calm, architectural'],['Whisper',60,'Cormorant Garamond',500,52,'Jost',400,'Refined, classic'],
+  ['Mrs Saint Delafield',60,'Playfair Display',500,44,'Montserrat',400,'Magazine luxury'],['Ms Madi',54,'Outfit',500,46,'Outfit',300,'Modern, friendly'],
+  ['Mr De Haviland',70,'Tenor Sans',400,44,'Tenor Sans',400,'Quiet luxury'],['Kristi',68,'Bebas Neue',400,58,'Urbanist',400,'Bold, young']]},
 ];
 const UI='Inter';
 const css = `*{box-sizing:border-box;margin:0;font-synthesis:none}
@@ -39,9 +40,9 @@ main{flex:1;display:grid;min-height:0}
 .g .m{color:#604735;align-items:baseline}.g .m b{font-size:32px;font-weight:600;color:#A66B50}
 .p{display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:center}.sg{text-align:center;white-space:nowrap;line-height:1.25}`;
 const row=(s,f,i)=>{const [n,w,b,z,note]=f;
- if(s.sig)return `<div class=r><div class=m><b>${s.code}${i+1}</b><span>${n}</span></div><div class=h style="font:${w} ${z}px '${n}'">Your Name</div></div>`;
+ if(s.sig)return `<div class=r><div class=m><b>${s.code}${i+1+(s.start||0)}</b><span>${n}</span></div><div class=h style="font:${w} ${z}px '${n}'">Saeed Hinnawi</div></div>`;
  return `<div class=r><div class=c>${s.code}${i+1}</div><div><div class=m><span>${n}</span><span>${note}</span></div><div class=h style="font-family:'${n}';font-weight:${w};font-size:${z}px">${EN}</div><div class=s style="font-family:'${n}';font-weight:${b}">${SUB_EN}</div></div></div>`};
-const pair=(s,p,i)=>`<div class=r><div class=c>${s.code}${i+1}</div><div><div class=m><span>${[...new Set([p[0],p[2],p[5]])].join(' + ')}</span><span>${p[7]}</span></div><div class=p><div><div class=h style="font-family:'${p[2]}';font-weight:${p[3]};font-size:${p[4]}px">Find your next home</div><div class=s style="font-family:'${p[5]}';font-weight:${p[6]};font-size:23px">2 bedrooms · AED 1,250,000</div></div><div class="h sg" style="font-family:'${p[0]}';font-size:${p[1]}px">Your Name</div></div></div></div>`;
+const pair=(s,p,i)=>`<div class=r><div class=c>${s.code}${i+1}</div><div><div class=m><span>${[...new Set([p[0],p[2],p[5]])].join(' + ')}</span><span>${p[7]}</span></div><div class=p><div><div class=h style="font-family:'${p[2]}';font-weight:${p[3]};font-size:${p[4]}px">Find your next home</div><div class=s style="font-family:'${p[5]}';font-weight:${p[6]};font-size:23px">2 bedrooms · AED 1,250,000</div></div><div class="h sg" style="font-family:'${p[0]}';font-size:${p[1]}px">Saeed Hinnawi</div></div></div></div>`;
 (async()=>{const b=await chromium.launch();let bad=0;
  for(const s of sheets){
   const need={};const add=(n,w)=>(need[n]??=new Set()).add(w);[400,600].forEach(w=>add(UI,w));

@@ -36,7 +36,8 @@ h1{font-weight:400;font-size:100px;line-height:1.02;letter-spacing:-.045em}
 ${blocks.map(([a, b, c]) => `<div class="b" style="left:${a}px;width:${b - a}px;background:${c === 'g' ? `url(assets/plaster-long.jpg) ${-a}px 0/${W}px ${H}px` : c}"></div>`).join('')}
 ${frames.map(photo).join('')}
 ${t(80, 112, 380, '<h1>A new<br>centre<br>for Abu<br>Dhabi</h1>')}
-${t(80, 1120, 340, 'AlMarkaz<br>by Modon in<br>five numbers', 's')}
+${t(82, 560, 340, 'AlMarkaz<br>by Modon in<br>five numbers', 's')}
+<img src="assets/signature.svg" alt="yazan assets" style="position:absolute;width:270px;bottom:88px;left:80px">
 ${num(1310, 130, 330, '1.3')}${t(1322, 440, 660, 'million square metres<br>in the heart of Abu Dhabi', 'u')}
 ${num(2290, 925, 440, '6', 'dark')}${t(2610, 1064, 560, 'kilometres of waterfront<br>and a 70-berth marina', 'u dark')}
 ${num(3560, 122, 200, '120,000')}${t(3568, 318, 760, 'sqm of offices at L’IMAD Towers', 'u', 'font-size:42px')}

@@ -32,6 +32,7 @@ h1{font-weight:400;font-size:122px;line-height:1.02;letter-spacing:-.045em}
 <div class="line"></div><div class="end"></div>
 ${[0, 1, 2, 3, 4, 5].map(i => `<div class="stop" style="left:${S * i + m}px"></div>`).join('')}
 ${box(0, 116, '<h1>A new centre<br>for Abu Dhabi</h1>')}
+<img src="assets/signature-beige.svg" alt="yazan assets" style="position:absolute;width:190px;top:384px;left:790px">
 ${slides.map((s, i) => box(i + 1, 112, `<b class="n" style="font-size:${s[0].length > 4 ? 200 : 250}px">${s[0]}</b>`) + box(i + 1, 328, `<div class="u">${s[1]}</div>`)).join('')}
 ${box(6, 100, '<h1 style="font-size:84px">AlMarkaz in short</h1>', 'w')}
 ${box(6, 250, rows.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join(''), 'r w')}

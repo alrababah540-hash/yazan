@@ -1,0 +1,122 @@
+{
+  "en": {
+    "cover": {
+      "h": "A new centre<br>for Abu Dhabi",
+      "tag": "AlMarkaz by Modon in five numbers"
+    },
+    "slides": [
+      {
+        "n": "1.3",
+        "h": "million square metres",
+        "p": "In the heart of Abu Dhabi: three connected districts for more than 50,000 residents."
+      },
+      {
+        "n": "6",
+        "h": "kilometres of waterfront",
+        "p": "With a 70-berth marina and an elevated green corridor 1.5 kilometres long."
+      },
+      {
+        "n": "120,000",
+        "h": "square metres of offices",
+        "p": "L’IMAD Towers anchor the business district, with the headquarters of L’IMAD and Modon."
+      },
+      {
+        "n": "30",
+        "h": "minutes to Dubai",
+        "p": "A planned high-speed Etihad Rail link to Dubai International Financial Centre."
+      },
+      {
+        "n": "14,000+",
+        "h": "homes",
+        "p": "Plus seven hotels and resorts, including the UAE’s first Equinox-branded hotel and residences."
+      }
+    ],
+    "recap": {
+      "h": "AlMarkaz in short",
+      "rows": [
+        [
+          "1.3 million",
+          "sqm in the heart of Abu Dhabi"
+        ],
+        [
+          "6 km",
+          "of waterfront, with a marina"
+        ],
+        [
+          "120,000",
+          "sqm of offices"
+        ],
+        [
+          "30 min",
+          "to Dubai by train, as planned"
+        ],
+        [
+          "14,000+",
+          "homes"
+        ]
+      ],
+      "ask": "Comment MARKAZ for the details",
+      "source": "Source: Abu Dhabi Media Office,<br>7 December 2026. Photos show the<br>project’s scale model."
+    }
+  },
+  "ar": {
+    "cover": {
+      "h": "مركز جديد<br>لأبوظبي",
+      "tag": "«المركز» من مدن في خمسة أرقام"
+    },
+    "slides": [
+      {
+        "n": "1.3",
+        "h": "مليون متر مربع",
+        "p": "في قلب أبوظبي: ثلاث مناطق مترابطة تتسع لأكثر من 50 ألف ساكن."
+      },
+      {
+        "n": "6",
+        "h": "كيلومترات على الماء",
+        "p": "ومعها مرسى يتسع لـ70 قاربًا، وممر أخضر مرتفع بطول 1.5 كيلومتر."
+      },
+      {
+        "n": "120",
+        "h": "ألف متر مربع من المكاتب",
+        "p": "أبراج «لِعماد»، محور منطقة الأعمال، وفيها المقران الرئيسيان لـ«لِعماد» و«مدن»."
+      },
+      {
+        "n": "30",
+        "h": "دقيقة إلى دبي",
+        "p": "رحلة مخطط لها إلى مركز دبي المالي العالمي على قطار الاتحاد فائق السرعة."
+      },
+      {
+        "n": "14",
+        "h": "ألف وحدة سكنية وأكثر",
+        "p": "وسبعة فنادق ومنتجعات، منها أول فندق ووحدات سكنية بعلامة «إكوينوكس» في الإمارات."
+      }
+    ],
+    "recap": {
+      "h": "«المركز» باختصار",
+      "rows": [
+        [
+          "1.3",
+          "مليون متر مربع في قلب أبوظبي"
+        ],
+        [
+          "6",
+          "كيلومترات من الواجهة المائية"
+        ],
+        [
+          "120",
+          "ألف متر مربع من المكاتب"
+        ],
+        [
+          "30",
+          "دقيقة إلى دبي بالقطار، حسب المخطط"
+        ],
+        [
+          "14",
+          "ألف وحدة سكنية وأكثر"
+        ]
+      ],
+      "ask": "للتفاصيل، اكتب «المركز» في التعليقات",
+      "source": "المصدر: مكتب أبوظبي الإعلامي،<br>7 ديسمبر 2026. الصور لمجسّم المشروع."
+    }
+  }
+}

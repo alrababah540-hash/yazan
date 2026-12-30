@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Marsa View location film</title>
+<style>
+@font-face{font-family:Jost;font-weight:200;src:url(/node_modules/@fontsource/jost/files/jost-latin-200-normal.woff2)}
+@font-face{font-family:Jost;font-weight:300;src:url(/node_modules/@fontsource/jost/files/jost-latin-300-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}#w{position:relative;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#o{position:absolute;inset:0;color:#fff;font-family:Jost;text-align:center;-webkit-font-smoothing:antialiased}
+#o>*{position:absolute;left:120px;right:120px;opacity:0}
+#num{top:300px;font-weight:200;font-size:190px;line-height:1;letter-spacing:-.01em;text-shadow:0 0 60px rgba(0,0,0,.35)}#num small{font-size:64px;font-weight:300;letter-spacing:.04em;margin-left:18px}
+#sub{top:512px;font-weight:300;font-size:48px;letter-spacing:.05em;text-shadow:0 0 30px rgba(0,0,0,.6)}
+#q{top:330px;font-weight:200;font-size:118px;letter-spacing:.01em}
+#hero{inset:0!important;left:0;right:0}#hero img{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#logo{top:300px}#logo img{width:640px}#close{top:470px;font-weight:300;font-size:46px;letter-spacing:.05em;text-shadow:0 0 30px rgba(30,20,20,.5)}
+#shade{left:0!important;right:0!important;top:0;height:760px;background:linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,0))}
+</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head>
+<body><div id="w"><canvas id="c" width="1080" height="1920"></canvas><div id="o"><div id="hero"><img id="himg"></div><div id="shade"></div><div id="num"></div><div id="sub"></div><div id="q"></div><div id="logo"><img id="limg"></div><div id="close"></div></div></div>
+<script type="module" src="/scene/location/main.js"></script></body></html>

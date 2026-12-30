@@ -17,3 +17,7 @@ frames_reel2/
 audio/build_reel2/*.wav
 frames_reel3/
 audio/build_reel3/*.wav
+# IMKAN render material: kept out of the public repo until the client decides
+scene/location_pearl/assets/hero_comp.jpg
+docs/location_film/stills_concept2/6_hero_logo.jpg
+docs/location_film/stills_concept2/contact_sheet.jpg

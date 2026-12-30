@@ -20,3 +20,7 @@ Start point: Makers District entrance, 54.4152 E, 24.5063 N.
 
 ## Rebuild the stills
 `python3 tools/location/pull_overture.py <type> <dir>` → `python3 tools/location/fetch_routes.py routes.json` → `python3 tools/location/prep_city.py <dir> routes.json data/location` → `node render/render_location.js --dir out --stills 3.5,9,12,21.5,27.2,31.5`
+
+## Concept 2, "The Pearl"
+Same facts, towers and hero camera; ivory daylight model, contour-band sea, brass route, one pearl. The sea bands show distance from the shore, not measured depth. Brass rings are decoration, not travel-time zones.
+`python3 tools/location/prep_pearl.py data/location data/location_pearl` → `python3 tools/location/hero_plate.py <fact-sheet render> scene/location_pearl/assets/hero_comp.jpg` → `node render/render_location.js --scene location_pearl --dir out --stills 3.5,9,12,21.5,27.2,31.5`

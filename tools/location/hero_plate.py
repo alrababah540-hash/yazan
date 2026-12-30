@@ -18,5 +18,5 @@ yy,xx=np.mgrid[0:H,0:W].astype(np.float32); w=(np.clip(376-(xx/k+X0-280)*.1,347,
 r=rng.random((H//3,W//24)).astype(np.float32); r=cv2.resize(cv2.GaussianBlur(r,(0,0),1.2),(W,H),interpolation=cv2.INTER_CUBIC)-.5; amp=np.clip(dy/500,0,1)
 mx=xx+r*120*amp; my=w-dy*1.02+r*170*amp; still=out.copy(); bx=slice(int((590-X0)*k),W); still[int((225-Y0)*k):int((300-Y0)*k),bx]=cv2.GaussianBlur(out,(0,0),40)[int((225-Y0)*k):int((300-Y0)*k),bx]
 ref=cv2.remap(still,np.clip(mx,0,W-1),np.clip(my,0,H-1),cv2.INTER_LINEAR); ref=cv2.GaussianBlur(ref,(0,0),3.2,sigmaY=5)
-ref=ref*np.array([.86,.76,.72])*(.80-.34*np.clip(dy/600,0,1))[...,None]; edge=np.where(xx/k+X0>480,371,382); a=np.clip((yy-(edge-Y0)*k+26)/34,0,1)*(dy>0); a=a[...,None]; out=out*(1-a)+ref*a
+ref=ref*(1-np.clip(dy/260,0,1)[...,None]*(1-np.array([.86,.78,.74])))*(.96-.44*np.clip(dy/620,0,1))[...,None]; edge=np.where(xx/k+X0>480,371,382); a=np.clip((yy-(edge-Y0)*k+26)/62,0,1)*(dy>0); a=a[...,None]; out=out*(1-a)+ref*a
 cv2.imwrite(sys.argv[2],np.clip(out*255,0,255).astype(np.uint8),[1,94])

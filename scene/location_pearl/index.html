@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Marsa View: The Pearl</title><style>
+@font-face{font-family:Cor;font-weight:300;src:url(/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2)}
+@font-face{font-family:Jost;font-weight:300;src:url(/node_modules/@fontsource/jost/files/jost-latin-300-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}#w{position:relative;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#o{position:absolute;inset:0;color:#2c2622;text-align:center;-webkit-font-smoothing:antialiased}#o>*{position:absolute;left:120px;right:120px;opacity:0}
+#num{top:270px;height:330px}#num svg{position:absolute;left:50%;top:0;margin-left:-165px}#num .d{position:absolute;left:50%;top:0;margin-left:-165px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,252,246,.93),rgba(250,241,228,.84) 60%,rgba(238,226,210,.80));box-shadow:0 26px 60px rgba(70,45,25,.22)}
+#n{position:absolute;left:0;right:0;top:50px;font:300 190px/1 Cor;letter-spacing:-.02em;font-feature-settings:"lnum"}#num i{position:absolute;left:0;right:0;top:232px;font:300 34px/1 Jost;letter-spacing:.22em;text-indent:.22em}
+#sub{top:634px}#sub,#close{font:300 44px/1.2 Jost;letter-spacing:.05em}#sub{left:0!important;right:0!important;text-shadow:0 0 26px rgba(255,248,236,.95),0 0 12px rgba(255,248,236,.9),0 0 50px rgba(255,248,236,.9)}
+#q{top:330px;font:300 150px/1 Cor}#hero{inset:0!important}#hero img{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sun{left:auto!important;right:auto!important;width:150px;height:150px;transform:translate(700px,1130px);border-radius:50%;background:radial-gradient(circle at 40% 34%,#fffaf0 0,#fff0da 40%,#ffdcb6 68%,#f8cdaa 100%);box-shadow:0 0 46px 10px rgba(255,222,180,.6),0 0 240px 120px rgba(255,200,140,.30);filter:blur(1.2px)}
+#logo{top:300px}#logo img{width:640px}#close{top:470px;color:#fff;text-shadow:0 0 30px rgba(30,40,60,.45)}
+</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><div id="w"><canvas id="c" width="1080" height="1920"></canvas><div id="o"><div id="hero"><img id="himg"></div><div id="sun"></div>
+<div id="num"><div class="d"></div><svg width="330" height="330" viewBox="0 0 330 330"><circle cx="165" cy="165" r="158" fill="none" stroke="#b98d55" stroke-opacity=".28" stroke-width="1.5"/><circle id="arc" cx="165" cy="165" r="158" fill="none" stroke="#a87838" stroke-width="4" stroke-linecap="round" transform="rotate(-90 165 165)"/></svg><div id="n"></div><i>MIN</i></div>
+<div id="sub"></div><div id="q"></div><div id="logo"><img id="limg"></div><div id="close"></div></div></div><script type="module" src="/scene/location_pearl/main.js"></script></body></html>

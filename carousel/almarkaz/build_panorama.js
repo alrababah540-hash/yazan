@@ -7,10 +7,10 @@ const slides = [
   ['1.3', 'million square metres<br>in the heart of Abu Dhabi'],
   ['6', 'kilometres of waterfront<br>and a 70-berth marina'],
   ['120,000', 'square metres of offices<br>at L’IMAD Towers'],
-  ['30', 'minutes to Dubai<br>by high-speed train, as planned'],
+  ['40,000+', 'employees planned, and space<br>for more than 2,000 companies'],
   ['14,000+', 'homes, plus seven<br>hotels and resorts'],
 ];
-const rows = [['1.3 million', 'sqm in the heart of Abu Dhabi'], ['6 km', 'of waterfront, with a marina'], ['120,000', 'sqm of offices'], ['30 min', 'to Dubai by train, as planned'], ['14,000+', 'homes']];
+const rows = [['1.3 million', 'sqm in the heart of Abu Dhabi'], ['6 km', 'of waterfront, with a marina'], ['120,000', 'sqm of offices'], ['40,000+', 'employees, as planned'], ['14,000+', 'homes']];
 const box = (i, y, h, c = '') => `<div class="t ${c}" style="left:${S * i + m}px;top:${y}px;width:${S - 2 * m}px">${h}</div>`;
 const html = `<!doctype html><html lang="en"><meta charset="utf-8"><style>
 @font-face{font-family:DM;src:url(assets/dm-sans-latin.woff2);font-weight:100 1000}

@@ -6,7 +6,7 @@ SH = np.float32([15, 19, 13])                      # brand Shadow, BGR
 sm = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 # photo, source width, x, width, y offset, dark until y, photo fully visible from y
 P = [('5467', 960, 0, 1180, 155, 325, 385), ('5469', 960, 990, 1260, 164, 440, 500), ('5473', 720, 2025, 1305, -617, 472, 660),
-     ('5471', 960, 3150, 1260, 174, 390, 440), ('5472', 720, 4230, 1260, 150, 410, 640), ('5470', 960, 5310, 1260, 60, 250, 388)]
+     ('5471', 960, 3150, 1260, 174, 390, 440), ('5472', 720, 4230, 1260, -417, 425, 600), ('5470', 960, 5310, 1260, 60, 250, 388)]
 # where each photo hands over to the next: centre, half width (kept clear of logos and towers)
 J = [(1080, 80), (2085, 52), (3240, 85), (4320, 85), (5452, 36)]
 yy = np.arange(H, dtype=np.float32)[:, None, None]; xx = np.arange(W, dtype=np.float32)[None, :, None]
